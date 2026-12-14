@@ -187,6 +187,37 @@ def test_boltzmann_proximity_and_nasa_credibility_card() -> None:
     assert card_red.placard_level == "RED"
 
 
+def test_credibility_card_accepts_mapping_and_oracle_tier_sequence() -> None:
+    card_red = CredibilityEvidenceCard.evaluate_placard(
+        design_id="d_dict_unresolved",
+        oracle_statuses={
+            OracleTier.L: SolverStatus.RESOLVED_PASS,
+            OracleTier.H1: SolverStatus.UNRESOLVED_NUMERICAL,
+        },
+        local_mach=0.07,
+        min_reynolds=400_000.0,
+        k_max_tilde=0.80,
+        verified_tiers=(OracleTier.L, OracleTier.H1),
+    )
+    assert card_red.placard_level == "RED"
+    assert any("INCONCLUSIVE" in flag for flag in card_red.flags)
+    assert card_red.coverage_ledger.verified_tiers_executed == ["L", "H1"]
+
+    card_green = CredibilityEvidenceCard.evaluate_placard(
+        design_id="d_dict_pass",
+        oracle_statuses={
+            OracleTier.L: SolverStatus.RESOLVED_PASS,
+            OracleTier.H1: SolverStatus.RESOLVED_PASS,
+        },
+        local_mach=0.07,
+        min_reynolds=400_000.0,
+        k_max_tilde=0.8,
+        verified_tiers=(OracleTier.L, OracleTier.H1),
+    )
+    assert card_green.placard_level == "GREEN"
+    assert card_green.coverage_ledger.verified_tiers_executed == ["L", "H1"]
+
+
 def test_budget_ledger_provenance_and_protocol() -> None:
     from veriaero.physics.tier_l_uav import TierLUAVOracle
 

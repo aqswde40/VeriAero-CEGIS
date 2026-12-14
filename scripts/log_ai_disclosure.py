@@ -28,6 +28,7 @@ COLUMNS = [
 ]
 PENDING_SENTINEL = "NO_STUDENT_RESPONSE_YET"
 DEFAULT_LOG_PATH = Path(__file__).resolve().parents[1] / "docs" / "ai_disclosure_log.csv"
+DEFAULT_DECISIONS_PATH = Path(__file__).resolve().parents[1] / "docs" / "student_decisions.md"
 
 
 def _utc_now_iso() -> str:
@@ -190,9 +191,44 @@ def cmd_status(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_decision(args: argparse.Namespace) -> int:
+    decisions_path: Path = args.decisions_file
+    decisions_path.parent.mkdir(parents=True, exist_ok=True)
+    if not decisions_path.is_file():
+        decisions_path.write_text(
+            "# VeriAero-CEGIS v3.2 — Student Decision, Hypothesis & Explain-Back Ledger\n\n"
+            "## Live Decisions, Predictions & Explain-Backs\n",
+            encoding="utf-8",
+        )
+    date_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ref = args.ref or _current_git_sha(decisions_path.resolve().parents[1])
+    lines = [f"\n### {date_str} — {args.title.strip()} *(Ref: `{ref}`)*"]
+    if args.prediction:
+        lines.append(f"- **Pre-Run Prediction (`α`):** {args.prediction.strip()}")
+    if args.edge_case:
+        lines.append(f"- **Adversarial Edge-Case Probe (`α`):** {args.edge_case.strip()}")
+    if args.explain_back:
+        lines.append(f"- **2-Sentence Explain-Back (`β`):** {args.explain_back.strip()}")
+    if args.decision:
+        lines.append(f"- **Student Decision (`γ`):** {args.decision.strip()}")
+    if args.rationale:
+        lines.append(f"- **Why / Continuity Link:** {args.rationale.strip()}")
+    if len(lines) == 1:
+        print(
+            "Nothing to append (pass --prediction, --edge-case, --explain-back, --decision, or --rationale).",
+            file=sys.stderr,
+        )
+        return 1
+    with decisions_path.open("a", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(lines) + "\n")
+    print(f"Appended decision entry '{args.title.strip()}' to {decisions_path} (ref={ref}).")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Manage VeriAero-CEGIS AI disclosure log")
     parser.add_argument("--log-file", type=Path, default=DEFAULT_LOG_PATH)
+    parser.add_argument("--decisions-file", type=Path, default=DEFAULT_DECISIONS_PATH)
     sub = parser.add_subparsers(dest="command", required=True)
 
     p_app = sub.add_parser("append", help="Append a new AI assistance entry with pending sentinels")
@@ -217,6 +253,16 @@ def main() -> int:
     p_stat = sub.add_parser("status", help="Inspect log completeness")
     p_stat.add_argument("--strict", action="store_true", help="Exit nonzero if placeholders remain")
     p_stat.set_defaults(func=cmd_status)
+
+    p_dec = sub.add_parser("decision", help="Append student prediction/probe/explain-back/decision to student_decisions.md")
+    p_dec.add_argument("--title", required=True)
+    p_dec.add_argument("--prediction", default=None)
+    p_dec.add_argument("--edge-case", dest="edge_case", default=None)
+    p_dec.add_argument("--explain-back", dest="explain_back", default=None)
+    p_dec.add_argument("--decision", default=None)
+    p_dec.add_argument("--rationale", default=None)
+    p_dec.add_argument("--ref", default=None)
+    p_dec.set_defaults(func=cmd_decision)
 
     args = parser.parse_args()
     return int(args.func(args))

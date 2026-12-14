@@ -22,7 +22,11 @@ Enforces objective, non-negotiable engineering standards across current and futu
 from __future__ import annotations
 
 import ast
+import importlib.util
+import json
 import math
+import subprocess
+import sys
 import time
 import typing
 from pathlib import Path
@@ -48,6 +52,7 @@ from veriaero.physics.tier_h1_uav import (
 )
 from veriaero.physics.tier_l_uav import (
     TierLUAVOracle,
+    compute_battery_electrothermal,
     compute_geometry,
     compute_mass_and_bom,
     compute_root_bending_stress,
@@ -57,6 +62,7 @@ from veriaero.solvers.su2_runner import (
     evaluate_su2_dual_pass_gate,
     generate_airfoil_cgrid_su2_with_metrics,
     parse_su2_surface_yplus,
+    write_su2_rans_cfg,
 )
 from veriaero.solvers.xfoil_runner import XFoilRunner
 
@@ -458,6 +464,67 @@ def test_l2_su2_yplus_gate_strictness_and_re_adaptive_cgrid(tmp_path: Path) -> N
         assert rep.min_scaled_jacobian >= 0.20
         assert rep.estimated_yplus is not None and rep.estimated_yplus <= 1.0
 
+    # 4. Regression test for premature low-Mach false pass (NACA 0012 bug):
+    #    rms[Rho] = -6.5 and y+ = 0.5 look converged, BUT rms[RhoU] = -2.0 is stalled!
+    hist_false_pass = tmp_path / "history_stalled_rhou.csv"
+    hist_false_pass.write_text(
+        "\n".join(
+            ['"Iteration","rms[Rho]","rms[RhoU]","CL","CD"']
+            + [f"{i},-6.5,-2.0,0.00000,0.01258" for i in range(150)]
+        ),
+        encoding="utf-8",
+    )
+    rep_stalled = evaluate_su2_dual_pass_gate(hist_false_pass, mean_yplus=0.5)
+    assert rep_stalled.passed is False
+    assert rep_stalled.gate_tier == "UNRESOLVED_NUMERICAL"
+    assert rep_stalled.final_log10_rms_rhou == pytest.approx(-2.0)
+
+    # 5. Converged momentum residual passes STRICT_PASS cleanly
+    hist_true_pass = tmp_path / "history_converged_rhou.csv"
+    rows_true = ['"Iteration","rms[Rho]","rms[RhoU]","CL","CD"']
+    for i in range(150):
+        rhou_val = -0.3 if i == 1 else -5.5
+        rows_true.append(f"{i},-6.5,{rhou_val},0.00000,0.00819")
+    hist_true_pass.write_text("\n".join(rows_true), encoding="utf-8")
+    rep_true = evaluate_su2_dual_pass_gate(hist_true_pass, mean_yplus=0.5)
+    assert rep_true.passed is True
+    assert rep_true.gate_tier == "STRICT_PASS"
+    assert rep_true.final_log10_rms_rhou == pytest.approx(-5.5)
+
+    # 6. Subsonic multigrid config enables MGLEVEL=3 + RMS_MOMENTUM-X + locked Section 6.5 keys
+    cfg_sub = tmp_path / "rans_subsonic.cfg"
+    write_su2_rans_cfg(cfg_sub, "mesh.su2", mach=0.06, reynolds=2.0e5, alpha_deg=4.0)
+    cfg_txt = cfg_sub.read_text(encoding="utf-8")
+    assert "MGLEVEL= 3" in cfg_txt
+    assert "MGCYCLE= V_CYCLE" in cfg_txt
+    assert "SLOPE_LIMITER_FLOW= VENKATAKRISHNAN" in cfg_txt
+    assert "RMS_MOMENTUM-X" in cfg_txt
+    assert "CONV_FIELD= ( DRAG, LIFT )" in cfg_txt
+    assert "CONV_CAUCHY_EPS= 4.0E-07" in cfg_txt
+    for locked_kw in (
+        "TIME_DOMAIN= NO",
+        "SOLVER= RANS",
+        "KIND_TURB_MODEL= SST",
+        "KIND_TRANS_MODEL= LM",
+        "CONV_NUM_METHOD_FLOW= L2ROE",
+        "CONV_NUM_METHOD_TURB= BOUNDED_SCALAR",
+        "NUM_METHOD_GRAD= WEIGHTED_LEAST_SQUARES",
+    ):
+        assert locked_kw in cfg_txt
+
+    # 7. Exact column name priority in evaluate_su2_dual_pass_gate (CDp before CD must read CD)
+    hist_col_order = tmp_path / "history_col_order.csv"
+    hist_col_order.write_text(
+        "\n".join(
+            ['"Iteration","rms[Rho]","rms[RhoU]","CDp","CL","CD"']
+            + [f"{i},-6.5,-5.0,0.00200,0.75000,0.01250" for i in range(150)]
+        ),
+        encoding="utf-8",
+    )
+    rep_col = evaluate_su2_dual_pass_gate(hist_col_order, mean_yplus=0.5)
+    assert rep_col.passed is True
+    assert rep_col.cd_final == pytest.approx(0.01250)
+
 
 def test_l2_fuzz_100_sobol_designs_no_crashes(schema: ProblemSchema) -> None:
     """Fuzz 100 Sobol designs across full 26-D bounds: zero uncaught errors, < 5% unresolved."""
@@ -512,3 +579,280 @@ def test_l2_live_xfoil_parity_when_binary_present(schema: ProblemSchema) -> None
     assert len(res_h1.diagnostics["xfoil_gl8_stations"]) == 8
     assert 10.5 <= res_h1.diagnostics["l_over_d_h1"] <= 15.0
     assert elapsed < 6.0, f"Live Tier-H1 too slow: {elapsed:.2f}s"
+
+
+def test_l2_validation_provenance_and_parity_plot_smoke(tmp_path: Path) -> None:
+    """All SU2 validation cases carry strict ref_kind provenance (Re >= 150k) & parity plot renders cleanly."""
+    val_script = REPO_ROOT / "scripts" / "validate_su2_e387.py"
+    spec = importlib.util.spec_from_file_location("validate_su2_e387_audit", val_script)
+    assert spec is not None and spec.loader is not None
+    val_mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = val_mod
+    spec.loader.exec_module(val_mod)
+
+    allowed_ref_kinds = {"wind_tunnel", "xfoil_ncrit9"}
+    all_cases = tuple(val_mod.ALL_CASES)
+    ext_cases = tuple(val_mod.EXTENSION_CASES)
+    assert len(all_cases) == 5
+    assert len(ext_cases) == 2
+    assert {c.case_name for c in ext_cases} == {"naca4415_re1e6_a4", "naca2412_re1e6_a4"}
+
+    for case in all_cases + ext_cases:
+        assert case.ref_kind in allowed_ref_kinds, (
+            f"Invalid ref_kind={case.ref_kind!r} on ValidationCase {case.case_name}"
+        )
+        assert len(case.ref_source.strip()) >= 10, f"Missing ref_source on {case.case_name}"
+        assert case.reynolds >= 150_000.0, (
+            f"Out-of-envelope low-Re case detected ({case.case_name}: Re={case.reynolds}); Re=50k must be excluded"
+        )
+
+    assert len(val_mod._select_cases("all")) == 5
+    assert len(val_mod._select_cases("naca_ext")) == 2
+    assert len(val_mod._select_cases("all_with_naca")) == 7
+
+    # Verify NACA extension JSON artifact provenance & physical gate schema when present
+    ext_json = REPO_ROOT / "data" / "validation" / "su2_naca_ext.json"
+    if ext_json.is_file():
+        ext_payload = json.loads(ext_json.read_text(encoding="utf-8"))
+        assert len(ext_payload["cases"]) == 2
+        for entry in ext_payload["cases"]:
+            assert entry.get("ref_kind") in allowed_ref_kinds
+            assert entry.get("wind_tunnel_ref", {}).get("ref_kind") in allowed_ref_kinds
+            assert float(entry["reynolds"]) >= 150_000.0
+            assert entry.get("mean_yplus") is not None and float(entry["mean_yplus"]) <= 1.5
+            assert entry.get("gate_tier") in {"STRICT_PASS", "LSB_DAMPED_PASS", "UNRESOLVED_NUMERICAL"}
+
+    # Smoke-test plot_tier_h2_validation.py into tmp_path
+    plot_script = REPO_ROOT / "scripts" / "plot_tier_h2_validation.py"
+    parity_json = REPO_ROOT / "data" / "validation" / "su2_day3_parity.json"
+    assert plot_script.is_file() and parity_json.is_file()
+
+    cmd = [
+        sys.executable,
+        str(plot_script),
+        "--parity-json",
+        str(parity_json),
+        "--out-dir",
+        str(tmp_path),
+        "--dpi",
+        "100",
+    ]
+    if ext_json.is_file():
+        cmd.extend(["--extra-json", str(ext_json)])
+
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, f"plot_tier_h2_validation.py failed:\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}"
+    out_png = tmp_path / "tier_h2_parity_comparison.png"
+    assert out_png.is_file(), f"Expected smoke-test PNG missing at {out_png}"
+    png_bytes = out_png.read_bytes()
+    assert len(png_bytes) > 10_000, f"Smoke-test PNG unexpectedly small ({len(png_bytes)} bytes)"
+    assert png_bytes.startswith(b"\x89PNG\r\n\x1a\n"), "Output file is not a valid PNG"
+
+
+def test_l1_three_stage_esc_tie_break_snapping(schema: ProblemSchema) -> None:
+    """Verify 3-stage ESC tie-break cascade (compat -> demand -> policy) and NaN guard."""
+    idx = {v.name: v.index for v in schema.variables}
+    x_base = schema.baseline_vector()
+
+    # Stage 1 (Hard Compatibility): 16S + (0.96, 105 C) drops 14S APD_80F3X -> E400_HV
+    x16 = x_base.copy()
+    x16[idx["batt_n_series"]] = 16.0
+    x16[idx["drive_elec_eff"]] = 0.96
+    x16[idx["esc_thermal_t_max_c"]] = 105.0
+    ir16 = schema.snap_design(x16, design_id="esc_stage1_16s")
+    assert ir16.selected_skus["esc"] == "ESC_ALLIED_EPROPELLED_E400_HV"
+
+    # Stage 2 (Required Spec / Demand): 12S + (0.96, 105 C) + i_max_a >= 90 A -> E400_HV (100 A)
+    x12 = x_base.copy()
+    x12[idx["batt_n_series"]] = 12.0
+    x12[idx["drive_elec_eff"]] = 0.96
+    x12[idx["esc_thermal_t_max_c"]] = 105.0
+    ir12_req = schema.snap_design(
+        x12,
+        design_id="esc_stage2_12s",
+        min_required_specs={"esc": {"i_max_a": 90.0}},
+    )
+    assert ir12_req.selected_skus["esc"] == "ESC_ALLIED_EPROPELLED_E400_HV"
+
+    # Stage 3 (Multi-Metric Tie-Break): 12S + (0.96, 105 C) -> cost selects APD_80F3X ($145 vs $295)
+    ir12_cost = schema.snap_design(x12, design_id="esc_stage3_cost_12s", tie_break_policy="cost")
+    assert ir12_cost.selected_skus["esc"] == "ESC_ALLIED_APD_80F3X"
+    ir12_hr = schema.snap_design(x12, design_id="esc_stage3_hr_12s", tie_break_policy="headroom")
+    assert ir12_hr.selected_skus["esc"] == "ESC_ALLIED_EPROPELLED_E400_HV"
+
+    # Stage 3 (Cost vs Mass on tied 14S PRC ESCs): (0.94, 95 C)
+    x14 = x_base.copy()
+    x14[idx["batt_n_series"]] = 14.0
+    x14[idx["drive_elec_eff"]] = 0.94
+    x14[idx["esc_thermal_t_max_c"]] = 95.0
+    ir14_cost = schema.snap_design(x14, design_id="esc_stage3_cost_14s", tie_break_policy="cost")
+    assert ir14_cost.selected_skus["esc"] == "ESC_PRC_HOBBYWING_XROTOR_80HV"
+    ir14_mass = schema.snap_design(x14, design_id="esc_stage3_mass_14s", tie_break_policy="mass")
+    assert ir14_mass.selected_skus["esc"] == "ESC_PRC_TMOTOR_FLAME_80HV"
+
+    # Non-finite (NaN) catalog feature input must raise ValueError rather than empty candidate list
+    with pytest.raises(ValueError):
+        schema.catalog.snap_feature_candidates(
+            "esc",
+            {"drive_elec_eff": float("nan"), "esc_thermal_t_max_c": 105.0},
+        )
+    with pytest.raises(ValueError):
+        schema.catalog.snap_feature_vector(
+            "esc",
+            {"drive_elec_eff": float("nan"), "esc_thermal_t_max_c": 105.0},
+        )
+    x_nan = x_base.copy()
+    x_nan[idx["drive_elec_eff"]] = float("nan")
+    with pytest.raises(ValueError):
+        schema.snap_design(x_nan, design_id="esc_nan")
+
+
+def test_l1_unbiased_integer_denormalization(schema: ProblemSchema) -> None:
+    """denormalize(..., unbiased_ints=True) samples all integer buckets uniformly; snap_design keeps round()."""
+    idx = {v.name: v.index for v in schema.variables}
+    ns_idx = idx["batt_n_series"]
+    np_idx = idx["batt_n_parallel"]
+
+    # 630 = 7 * 9 * 10 gives uniform sampling across both 7-state N_s [10..16] and 9-state N_p [4..12]
+    u_grid = np.linspace(0.0, 1.0, 630)
+    ns_counts = {k: 0 for k in range(10, 17)}
+    np_counts = {k: 0 for k in range(4, 13)}
+
+    for u_val in u_grid:
+        u_vec = np.full(schema.dim, 0.5, dtype=float)
+        u_vec[ns_idx] = float(u_val)
+        u_vec[np_idx] = float(u_val)
+        x_denorm = schema.denormalize(u_vec, unbiased_ints=True)
+        ns_val = int(x_denorm[ns_idx])
+        np_val = int(x_denorm[np_idx])
+        assert x_denorm[ns_idx] == float(ns_val)
+        assert x_denorm[np_idx] == float(np_val)
+        assert 10 <= ns_val <= 16
+        assert 4 <= np_val <= 12
+        ns_counts[ns_val] += 1
+        np_counts[np_val] += 1
+
+    assert all(cnt > 0 for cnt in ns_counts.values()), f"Missing N_s buckets: {ns_counts}"
+    assert all(cnt > 0 for cnt in np_counts.values()), f"Missing N_p buckets: {np_counts}"
+    assert max(ns_counts.values()) - min(ns_counts.values()) <= 1, f"Biased N_s counts: {ns_counts}"
+    assert max(np_counts.values()) - min(np_counts.values()) <= 1, f"Biased N_p counts: {np_counts}"
+
+    # Default denormalize(..., unbiased_ints=False) preserves continuous linear mapping
+    u_quarter = np.full(schema.dim, 0.25, dtype=float)
+    x_lin = schema.denormalize(u_quarter)
+    assert x_lin[ns_idx] == pytest.approx(10.0 + 0.25 * 6.0)
+    assert x_lin[np_idx] == pytest.approx(4.0 + 0.25 * 8.0)
+
+    # snap_design() keeps int(round(...)) intact
+    x_base = schema.baseline_vector()
+    x_up = x_base.copy()
+    x_up[ns_idx] = 11.51
+    x_dn = x_base.copy()
+    x_dn[ns_idx] = 11.49
+    assert schema.snap_design(x_up, design_id="int_round_up").topology["batt_n_series"] == 12
+    assert schema.snap_design(x_dn, design_id="int_round_dn").topology["batt_n_series"] == 11
+
+
+def test_l2_mission_physics_payload_and_headwind_sensitivity(schema: ProblemSchema) -> None:
+    """Mission payload_kg and headwind_mps drive exact physical deltas, defaults, and None guards."""
+    assert schema.scenario_defaults["payload_kg"] == pytest.approx(4.0)
+    assert schema.scenario_defaults["headwind_mps"] == pytest.approx(0.0)
+    bmf_var = next(v for v in schema.variables if v.name == "batt_mass_frac")
+    assert bmf_var.lower == pytest.approx(0.08)
+    assert bmf_var.upper == pytest.approx(0.48)
+    assert bmf_var.baseline == pytest.approx(0.27)
+
+    oracle = TierLUAVOracle(schema=schema)
+    ir = schema.snap_design(schema.baseline_vector(), design_id="mission_sens_base")
+
+    # 1. Payload sensitivity: 2.0 kg vs 4.5 kg shifts m_total_kg and mass_excess_kg by exact 2.500 kg
+    res_p20 = oracle.evaluate(ir, scenario={"payload_kg": 2.0})
+    res_p45 = oracle.evaluate(ir, scenario={"payload_kg": 4.5})
+    assert res_p20.status in (SolverStatus.RESOLVED_PASS, SolverStatus.RESOLVED_VIOLATION)
+    assert res_p45.status in (SolverStatus.RESOLVED_PASS, SolverStatus.RESOLVED_VIOLATION)
+    m_20 = res_p20.diagnostics["mass_breakdown"]["m_total_kg"]
+    m_45 = res_p45.diagnostics["mass_breakdown"]["m_total_kg"]
+    assert abs((m_45 - m_20) - 2.5) < 1e-9
+    assert abs((res_p45.constraints["mass_excess_kg"] - res_p20.constraints["mass_excess_kg"]) - 2.5) < 1e-9
+
+    # 2. Headwind sensitivity: 8.0 m/s vs 0.0 m/s at 24.0 m/s -> v_ground_mps == 16.0, range -1/3
+    res_still = oracle.evaluate(ir, scenario={"cruise_speed_mps": 24.0, "headwind_mps": 0.0})
+    res_hw = oracle.evaluate(ir, scenario={"cruise_speed_mps": 24.0, "headwind_mps": 8.0})
+    assert res_still.status == SolverStatus.RESOLVED_PASS
+    assert res_hw.status in (SolverStatus.RESOLVED_PASS, SolverStatus.RESOLVED_VIOLATION)
+    assert res_still.diagnostics["electrothermal"]["v_ground_mps"] == pytest.approx(24.0)
+    assert res_hw.diagnostics["electrothermal"]["v_ground_mps"] == pytest.approx(16.0)
+    r_still = res_still.objectives["verified_range_km"]
+    r_hw = res_hw.objectives["verified_range_km"]
+    assert r_still > 0.0
+    assert abs((r_hw / r_still) - (2.0 / 3.0)) < 1e-9
+
+    # 3. scenario=None and explicit None values fall back safely; extreme headwind clamps >= 0
+    skus = {c: schema.catalog.get(sid) for c, sid in ir.selected_skus.items()}
+    geom = compute_geometry(ir.params, airfoil_cst=ir.airfoil_cst)
+    mass_none_scen = compute_mass_and_bom(ir.params, geom, skus, scenario=None)
+    mass_none_val = compute_mass_and_bom(
+        ir.params, geom, skus, scenario={"payload_kg": None}  # type: ignore[dict-item]
+    )
+    assert mass_none_scen["m_payload_kg"] == pytest.approx(4.0)
+    assert mass_none_val["m_payload_kg"] == pytest.approx(4.0)
+
+    scen_none_hw = dict(schema.scenario_defaults)
+    scen_none_hw["headwind_mps"] = None  # type: ignore[assignment]
+    scen_none_hw["cruise_speed_mps"] = None  # type: ignore[assignment]
+    el_none = compute_battery_electrothermal(
+        params=ir.params,
+        mass_info=mass_none_scen,
+        p_cruise_elec_w=res_still.diagnostics["aero"]["p_elec_cruise_w"],
+        p_oei_elec_w=res_still.diagnostics["oei_trim"]["p_oei_elec_w"],
+        selected_skus=skus,
+        scenario=scen_none_hw,
+    )
+    assert el_none["v_ground_mps"] == pytest.approx(24.0)
+    assert el_none["range_km"] == pytest.approx(r_still, rel=1e-9)
+
+    res_clamp = oracle.evaluate(ir, scenario={"cruise_speed_mps": 24.0, "headwind_mps": 30.0})
+    assert res_clamp.diagnostics["electrothermal"]["v_ground_mps"] == pytest.approx(0.0)
+    assert res_clamp.objectives["verified_range_km"] == pytest.approx(0.0)
+
+
+def test_l2_oracle_evaluate_none_scenario_values_regression(schema: ProblemSchema) -> None:
+    """Passing explicit None scenario fields to Tier-L/Tier-H1 evaluate() must fall back to defaults."""
+    from types import SimpleNamespace
+
+    ir = schema.snap_design(schema.baseline_vector(), design_id="none_scen_reg")
+    none_scen: dict[str, float] = {
+        "payload_kg": None,  # type: ignore[dict-item]
+        "headwind_mps": None,  # type: ignore[dict-item]
+        "cruise_speed_mps": None,  # type: ignore[dict-item]
+    }
+
+    oracle_l = TierLUAVOracle(schema=schema)
+    res_base_l = oracle_l.evaluate(ir)
+    res_none_l = oracle_l.evaluate(ir, scenario=none_scen)
+    assert res_none_l.status == SolverStatus.RESOLVED_PASS, (
+        f"TierLUAVOracle.evaluate failed with None scenario values: {res_none_l.failure_reason}"
+    )
+    assert res_none_l.objectives["verified_range_km"] == pytest.approx(
+        res_base_l.objectives["verified_range_km"], rel=1e-9
+    )
+
+    class _StubXFoil:
+        def run_polar(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+            cl_targets = kwargs.get("cl_targets")
+            cl_val = float(cl_targets[0]) if cl_targets else 0.65
+            pts = [SimpleNamespace(cl=cl_val, cd=0.012, alpha_deg=3.0)]
+            if kwargs.get("aseq") is not None:
+                pts.append(SimpleNamespace(cl=1.45, cd=0.025, alpha_deg=12.0))
+            return SimpleNamespace(status=SolverStatus.RESOLVED_PASS, points=pts, failure_reason=None)
+
+    oracle_h1 = TierH1UAVOracle(schema=schema, xfoil_runner=_StubXFoil())  # type: ignore[arg-type]
+    res_base_h1 = oracle_h1.evaluate(ir)
+    res_none_h1 = oracle_h1.evaluate(ir, scenario=none_scen)
+    assert res_none_h1.status != SolverStatus.UNRESOLVED_NUMERICAL, (
+        f"TierH1UAVOracle.evaluate crashed with None scenario values: {res_none_h1.failure_reason}"
+    )
+    assert res_none_h1.objectives["verified_range_km"] == pytest.approx(
+        res_base_h1.objectives["verified_range_km"], rel=1e-9
+    )
+

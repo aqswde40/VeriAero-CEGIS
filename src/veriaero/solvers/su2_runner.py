@@ -145,6 +145,7 @@ class SU2ConvergenceReport:
     mean_yplus: float | None
     iterations_completed: int
     reason: str
+    final_log10_rms_rhou: float | None = None
 
 
 def default_su2_binary() -> Path:
@@ -357,19 +358,64 @@ def write_su2_rans_cfg(
     reynolds: float,
     alpha_deg: float,
     reynolds_length: float = 1.0,
-    max_iter: int = 10000,
+    max_iter: int = 8000,
     temperature_k: float = 288.15,
     turb2lam_visc_ratio: float = 5.0,
+    enable_transition: bool = True,
+    restart_sol: bool = False,
+    solution_filename: str = "restart.dat",
+    cfl_init: float = 5.0,
+    cfl_max: float = 50.0,
+    cfl_reduction_turb: float = 1.0,
+    mg_level: int = 3,
+    mg_cycle: str = "V_CYCLE",
+    linear_solver_iter: int = 20,
+    linear_solver_error: float = 1.0e-5,
+    conv_minval: float = -6.0,
+    conv_cauchy_elems: int = 250,
+    conv_cauchy_eps: float = 4.0e-7,
+    conv_startiter: int = 2000,
 ) -> Path:
-    """Write locked VeriAero-CEGIS v3.2 Section 6.5 steady-state SST-LM RANS SU2 config."""
+    """Write locked VeriAero-CEGIS v3.2 Section 6.5 steady-state SST-LM RANS SU2 config.
+
+    Uses 3-level V-cycle multigrid (`MGLEVEL= 3`) with `VENKATAKRISHNAN (0.05)`
+    (required for numerical stability with low-Mach `L2ROE` flux preconditioning)
+    to accelerate viscous boundary-layer development across stretched `y+ <= 1`
+    C-grids. Monitors `CONV_FIELD= ( DRAG, LIFT )` with `CONV_CAUCHY_EPS= 4.0E-7`
+    over 250 elements (matching <= 1e-4 peak-to-peak force span, since SU2's
+    Cauchy metric is the per-iteration mean |Delta F| rather than max-min span;
+    omitting `RMS_DENSITY` prevents premature low-Mach exit), while logging
+    `RMS_MOMENTUM-X` for strict post-run enforcement in `evaluate_su2_dual_pass_gate()`.
+    """
+    trans_model = "LM" if enable_transition else "NONE"
+    restart_block = (
+        f"RESTART_SOL= YES\nSOLUTION_FILENAME= {solution_filename}\n"
+        if restart_sol
+        else "RESTART_SOL= NO\n"
+    )
+    if mg_level > 0:
+        pre_smooth = ", ".join(["1"] + ["2"] * mg_level)
+        zeros = ", ".join(["0"] * (mg_level + 1))
+        mg_block = (
+            f"MGLEVEL= {mg_level}\n"
+            f"MGCYCLE= {mg_cycle}\n"
+            f"MG_PRE_SMOOTH= ( {pre_smooth} )\n"
+            f"MG_POST_SMOOTH= ( {zeros} )\n"
+            f"MG_CORRECTION_SMOOTH= ( {zeros} )\n"
+            "MG_DAMP_RESTRICTION= 0.75\n"
+            "MG_DAMP_PROLONGATION= 0.75\n"
+        )
+    else:
+        mg_block = "MGLEVEL= 0\n"
+
     cfg_text = f"""% VeriAero-CEGIS v3.2 Tier-H2 Steady-State RANS Configuration (Locked Section 6.5)
 SOLVER= RANS
 KIND_TURB_MODEL= SST
 SST_OPTIONS= NONE
-KIND_TRANS_MODEL= LM
+KIND_TRANS_MODEL= {trans_model}
 TIME_DOMAIN= NO
 MATH_PROBLEM= DIRECT
-
+{restart_block}
 MACH_NUMBER= {mach:.6f}
 AOA= {alpha_deg:.6f}
 FREESTREAM_TEMPERATURE= {temperature_k:.4f}
@@ -391,10 +437,13 @@ MARKER_PLOTTING= ( airfoil )
 MARKER_MONITORING= ( airfoil )
 
 NUM_METHOD_GRAD= WEIGHTED_LEAST_SQUARES
-CFL_NUMBER= 2.0
+TIME_DISCRE_FLOW= EULER_IMPLICIT
+TIME_DISCRE_TURB= EULER_IMPLICIT
+CFL_NUMBER= {cfl_init:.2f}
 CFL_ADAPT= YES
-CFL_ADAPT_PARAM= ( 0.5, 1.5, 2.0, 35.0 )
-ITER= {max_iter}
+CFL_ADAPT_PARAM= ( 0.5, 1.2, 5.0, {cfl_max:.1f}, 0.05 )
+CFL_REDUCTION_TURB= {cfl_reduction_turb:.2f}
+{mg_block}ITER= {max_iter}
 
 CONV_NUM_METHOD_FLOW= L2ROE
 MUSCL_FLOW= YES
@@ -406,26 +455,30 @@ MUSCL_TURB= NO
 
 LINEAR_SOLVER= FGMRES
 LINEAR_SOLVER_PREC= ILU
-LINEAR_SOLVER_ERROR= 1E-6
-LINEAR_SOLVER_ITER= 15
+LINEAR_SOLVER_ERROR= {linear_solver_error:.1E}
+LINEAR_SOLVER_ITER= {linear_solver_iter}
 
-CONV_FIELD= ( RMS_DENSITY, DRAG, LIFT )
-CONV_RESIDUAL_MINVAL= -6
-CONV_CAUCHY_ELEMS= 100
-CONV_CAUCHY_EPS= 1E-4
-CONV_STARTITER= 500
+CONV_FIELD= ( DRAG, LIFT )
+CONV_RESIDUAL_MINVAL= {conv_minval:.2f}
+CONV_CAUCHY_ELEMS= {conv_cauchy_elems}
+CONV_CAUCHY_EPS= {conv_cauchy_eps:.1E}
+CONV_STARTITER= {conv_startiter}
 
 MESH_FILENAME= {mesh_filename}
 MESH_FORMAT= SU2
 OUTPUT_FILES= ( RESTART, PARAVIEW_MULTIBLOCK, SURFACE_CSV )
 HISTORY_OUTPUT= ( ITER, RMS_RES, AERO_COEFF )
 CONV_FILENAME= history
-SCREEN_OUTPUT= ( INNER_ITER, RMS_DENSITY, LIFT, DRAG )
-SCREEN_WRT_FREQ_INNER= 50
+SCREEN_OUTPUT= ( INNER_ITER, RMS_DENSITY, RMS_MOMENTUM-X, LIFT, DRAG, AVG_CFL )
+SCREEN_WRT_FREQ_INNER= 250
 """
     path = Path(cfg_path)
     path.write_text(cfg_text, encoding="utf-8")
     return path
+
+
+def _to_log10_rms(val: float) -> float:
+    return val if val <= 0.0 else math.log10(max(val, 1e-30))
 
 
 def evaluate_su2_dual_pass_gate(
@@ -435,7 +488,9 @@ def evaluate_su2_dual_pass_gate(
     """Evaluate Section 6.5 Dual Low-Re Pass Gate (`STRICT_PASS` / `LSB_DAMPED_PASS`).
 
     Never defaults `mean_yplus` to a passing value: missing or > 1.5 wall y+ always
-    returns `UNRESOLVED_NUMERICAL`.
+    returns `UNRESOLVED_NUMERICAL`. When `rms[RhoU]` is present in `history.csv`
+    (all real SU2 v8.6 runs), enforces momentum residual convergence and monotonic
+    drag stability so low-Mach `rms[Rho]` scaling cannot trigger false passes.
     """
     path = Path(history_csv_path)
     if not path.is_file():
@@ -450,14 +505,23 @@ def evaluate_su2_dual_pass_gate(
             mean_yplus=mean_yplus,
             iterations_completed=0,
             reason="SU2 history.csv not found",
+            final_log10_rms_rhou=None,
         )
 
     rows: list[dict[str, float]] = []
     with path.open("r", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         for row in reader:
-            cleaned = {k.strip().strip('"'): float(v) for k, v in row.items() if k and v}
-            rows.append(cleaned)
+            cleaned: dict[str, float] = {}
+            for k, v in row.items():
+                if not k or not v:
+                    continue
+                try:
+                    cleaned[k.strip().strip('"')] = float(v)
+                except ValueError:
+                    continue
+            if cleaned:
+                rows.append(cleaned)
 
     if len(rows) < 100:
         return SU2ConvergenceReport(
@@ -471,26 +535,58 @@ def evaluate_su2_dual_pass_gate(
             mean_yplus=mean_yplus,
             iterations_completed=len(rows),
             reason=f"Only {len(rows)} iterations completed (< 100 minimum)",
+            final_log10_rms_rhou=None,
         )
 
     def _col(name_candidates: tuple[str, ...]) -> list[float]:
+        for cand in name_candidates:
+            if cand in rows[0]:
+                return [r[cand] for r in rows]
         for key in rows[0]:
             for cand in name_candidates:
                 if cand in key:
                     return [r[key] for r in rows]
         raise KeyError(f"Missing any of columns {name_candidates} in SU2 history")
 
+    def _opt_col(name_candidates: tuple[str, ...]) -> list[float] | None:
+        for cand in name_candidates:
+            if cand in rows[0]:
+                return [r[cand] for r in rows]
+        for key in rows[0]:
+            for cand in name_candidates:
+                if cand in key:
+                    return [r[key] for r in rows]
+        return None
+
     rms_vals = _col(("rms[Rho]", "RMS_DENSITY"))
+    rhou_vals = _opt_col(("rms[RhoU]", "RMS_MOMENTUM-X"))
     cl_vals = _col(("CL", "LIFT"))
     cd_vals = _col(("CD", "DRAG"))
 
-    raw_rms = float(rms_vals[-1])
-    log10_rms = raw_rms if raw_rms <= 0.0 else math.log10(max(raw_rms, 1e-30))
+    log10_rms = _to_log10_rms(float(rms_vals[-1]))
+    final_rhou: float | None = None
+    peak_rhou: float | None = None
+    rhou_drop: float | None = None
+    if rhou_vals is not None:
+        # SU2 writes log10(rms[RhoU]) directly (may be positive at high Re, e.g. +0.5)
+        rhou_series = [float(v) for v in rhou_vals]
+        final_rhou = rhou_series[-1]
+        # Skip iter 0 (uniform-field zero residual) when finding initial peak residual
+        peak_slice = rhou_series[1:] if len(rhou_series) > 1 else rhou_series
+        peak_rhou = max(peak_slice)
+        rhou_drop = peak_rhou - final_rhou
+
     cl_final = float(cl_vals[-1])
     cd_final = float(cd_vals[-1])
 
     yplus_ok = mean_yplus is not None and math.isfinite(mean_yplus) and mean_yplus <= 1.5
-    finite_ok = math.isfinite(log10_rms) and math.isfinite(cl_final) and math.isfinite(cd_final)
+    rhou_finite = final_rhou is None or math.isfinite(final_rhou)
+    finite_ok = (
+        math.isfinite(log10_rms)
+        and math.isfinite(cl_final)
+        and math.isfinite(cd_final)
+        and rhou_finite
+    )
     if not (finite_ok and yplus_ok):
         reason_msg = (
             "Missing or non-finite mean y+ (surface_flow.csv not verified)"
@@ -508,6 +604,7 @@ def evaluate_su2_dual_pass_gate(
             mean_yplus=mean_yplus,
             iterations_completed=len(rows),
             reason=reason_msg,
+            final_log10_rms_rhou=final_rhou,
         )
 
     def _span(vals: list[float], w: int) -> tuple[float, float]:
@@ -516,8 +613,23 @@ def evaluate_su2_dual_pass_gate(
 
     cl_d100, _ = _span(cl_vals, 100)
     cd_d100, _ = _span(cd_vals, 100)
+    cd_drift_50 = abs(float(np.mean(cd_vals[-50:])) - float(np.mean(cd_vals[-100:-50])))
 
-    if log10_rms <= -6.0 and cl_d100 <= 1.0e-4 and cd_d100 <= 1.0e-4:
+    rhou_strict_ok = True
+    rhou_lsb_ok = True
+    if final_rhou is not None and peak_rhou is not None and rhou_drop is not None:
+        # Reject stalled momentum (e.g. constant -2.0 or old NACA 0012 drop=1.78 at -2.05)
+        rhou_strict_ok = (final_rhou <= -4.5) or (rhou_drop >= 3.0 and final_rhou <= -3.0)
+        rhou_lsb_ok = (final_rhou <= -3.5) or (rhou_drop >= 2.2 and final_rhou <= -2.5)
+
+    if (
+        log10_rms <= -6.0
+        and cl_d100 <= 1.0e-4
+        and cd_d100 <= 1.0e-4
+        and cd_drift_50 <= 1.0e-4
+        and rhou_strict_ok
+    ):
+        rhou_note = f", rms[RhoU]={final_rhou:.2f}" if final_rhou is not None else ""
         return SU2ConvergenceReport(
             gate_tier="STRICT_PASS",
             passed=True,
@@ -528,13 +640,21 @@ def evaluate_su2_dual_pass_gate(
             cd_delta_window=cd_d100,
             mean_yplus=mean_yplus,
             iterations_completed=len(rows),
-            reason="STRICT_PASS: rms[Rho] <= -6.0 and 100-iter Cauchy delta <= 1e-4",
+            reason=f"STRICT_PASS: rms[Rho] <= -6.0{rhou_note} and 100-iter Cauchy delta <= 1e-4",
+            final_log10_rms_rhou=final_rhou,
         )
 
     if len(rows) >= 250:
         cl_d250, _ = _span(cl_vals, 250)
         cd_d250, _ = _span(cd_vals, 250)
-        if log10_rms <= -4.5 and cl_d250 <= 1.0e-4 and cd_d250 <= 1.0e-4:
+        if (
+            log10_rms <= -4.5
+            and cl_d250 <= 1.0e-4
+            and cd_d250 <= 1.0e-4
+            and cd_drift_50 <= 1.0e-4
+            and rhou_lsb_ok
+        ):
+            rhou_note = f", rms[RhoU]={final_rhou:.2f}" if final_rhou is not None else ""
             return SU2ConvergenceReport(
                 gate_tier="LSB_DAMPED_PASS",
                 passed=True,
@@ -545,12 +665,14 @@ def evaluate_su2_dual_pass_gate(
                 cd_delta_window=cd_d250,
                 mean_yplus=mean_yplus,
                 iterations_completed=len(rows),
-                reason="LSB_DAMPED_PASS: rms[Rho] <= -4.5 and 250-iter Cauchy delta <= 1e-4",
+                reason=f"LSB_DAMPED_PASS: rms[Rho] <= -4.5{rhou_note} and 250-iter Cauchy delta <= 1e-4",
+                final_log10_rms_rhou=final_rhou,
             )
         cl_delta_out, cd_delta_out = cl_d250, cd_d250
     else:
         cl_delta_out, cd_delta_out = cl_d100, cd_d100
 
+    rhou_str = f", log10(rms[RhoU])={final_rhou:.2f}" if final_rhou is not None else ""
     return SU2ConvergenceReport(
         gate_tier="UNRESOLVED_NUMERICAL",
         passed=False,
@@ -562,9 +684,10 @@ def evaluate_su2_dual_pass_gate(
         mean_yplus=mean_yplus,
         iterations_completed=len(rows),
         reason=(
-            f"Failed dual low-Re gate: log10(rms[Rho])={log10_rms:.2f}, "
-            f"dCL={cl_delta_out:.2e}, dCD={cd_delta_out:.2e}"
+            f"Failed dual low-Re gate: log10(rms[Rho])={log10_rms:.2f}{rhou_str}, "
+            f"dCL={cl_delta_out:.2e}, dCD={cd_delta_out:.2e}, cd_drift50={cd_drift_50:.2e}"
         ),
+        final_log10_rms_rhou=final_rhou,
     )
 
 
@@ -584,6 +707,55 @@ class SU2Runner:
     def is_available(self) -> bool:
         return self.binary_path.is_file() and os.access(self.binary_path, os.X_OK)
 
+    def _run_subprocess(
+        self,
+        work: Path,
+        cfg_filename: str,
+    ) -> tuple[bool, str | None]:
+        try:
+            proc = subprocess.run(
+                [str(self.binary_path), "-t", str(self.omp_threads), cfg_filename],
+                cwd=str(work),
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_s,
+                check=False,
+            )
+        except subprocess.TimeoutExpired:
+            return False, f"SU2 timed out after {self.timeout_s}s"
+        except Exception as exc:
+            return False, f"SU2 execution error: {exc}"
+
+        if proc.returncode != 0:
+            err_tail = (proc.stderr or proc.stdout or "").strip().splitlines()[-5:]
+            detail = " | ".join(err_tail) if err_tail else ""
+            return False, f"SU2 exited with code {proc.returncode}" + (f": {detail}" if detail else "")
+        return True, None
+
+    def _collect_yplus(self, work: Path) -> float | None:
+        surface_candidates = [
+            work / "surface_flow.csv",
+            work / "surface.csv",
+            *sorted(work.glob("surface_flow*.csv")),
+            *sorted(work.glob("surface*.csv")),
+        ]
+        for surf_path in surface_candidates:
+            if surf_path.is_file():
+                parsed = parse_su2_surface_yplus(surf_path)
+                if parsed is not None:
+                    return parsed
+
+        vtu_candidates = [
+            *sorted(work.glob("vol_solution/**/airfoil.vtu")),
+            *sorted(work.glob("*airfoil*.vtu")),
+        ]
+        for vtu_path in vtu_candidates:
+            if vtu_path.is_file():
+                parsed = parse_su2_vtu_yplus(vtu_path)
+                if parsed is not None:
+                    return parsed
+        return None
+
     def run_case(
         self,
         workdir: str | Path,
@@ -597,47 +769,89 @@ class SU2Runner:
             )
 
         work = Path(workdir)
-        try:
-            proc = subprocess.run(
-                [str(self.binary_path), "-t", str(self.omp_threads), cfg_filename],
-                cwd=str(work),
-                capture_output=True,
-                text=True,
-                timeout=self.timeout_s,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            return SolverStatus.UNRESOLVED_NUMERICAL, None, f"SU2 timed out after {self.timeout_s}s"
-        except Exception as exc:
-            return SolverStatus.UNRESOLVED_NUMERICAL, None, f"SU2 execution error: {exc}"
+        ok, err = self._run_subprocess(work, cfg_filename)
+        if not ok:
+            return SolverStatus.UNRESOLVED_NUMERICAL, None, err
 
-        if proc.returncode != 0:
-            return SolverStatus.UNRESOLVED_NUMERICAL, None, f"SU2 exited with code {proc.returncode}"
-
-        surface_candidates = [
-            work / "surface_flow.csv",
-            work / "surface.csv",
-            *sorted(work.glob("surface_flow*.csv")),
-            *sorted(work.glob("surface*.csv")),
-        ]
-        parsed_yplus: float | None = None
-        for surf_path in surface_candidates:
-            if surf_path.is_file():
-                parsed_yplus = parse_su2_surface_yplus(surf_path)
-                if parsed_yplus is not None:
-                    break
-
-        if parsed_yplus is None:
-            vtu_candidates = [
-                *sorted(work.glob("vol_solution/**/airfoil.vtu")),
-                *sorted(work.glob("*airfoil*.vtu")),
-            ]
-            for vtu_path in vtu_candidates:
-                if vtu_path.is_file():
-                    parsed_yplus = parse_su2_vtu_yplus(vtu_path)
-                    if parsed_yplus is not None:
-                        break
-
+        parsed_yplus = self._collect_yplus(work)
         report = evaluate_su2_dual_pass_gate(work / "history.csv", mean_yplus=parsed_yplus)
         status = SolverStatus.RESOLVED_PASS if report.passed else SolverStatus.UNRESOLVED_NUMERICAL
         return status, report, None if report.passed else report.reason
+
+    def run_case_with_continuation(
+        self,
+        workdir: str | Path,
+        mesh_filename: str,
+        mach: float,
+        reynolds: float,
+        alpha_deg: float,
+        reynolds_length: float = 1.0,
+        turb2lam_visc_ratio: float = 5.0,
+        warmstart_iters: int = 2500,
+        max_iter: int = 3500,
+        cfl_max: float = 50.0,
+        skip_phase1_if_restart_exists: bool = False,
+    ) -> tuple[SolverStatus, SU2ConvergenceReport | None, str | None]:
+        """2-phase locked SST-LM continuation: Phase 1 MGLEVEL=3 flow setup -> Phase 2 MGLEVEL=0 polish.
+
+        Both phases keep locked `KIND_TRANS_MODEL= LM` (4-equation SST-LM) so the binary
+        `restart.dat` variable count matches identically (restarting 4-eq SST-LM from a
+        2-eq `KIND_TRANS_MODEL= NONE` restart diverges with NaN on iter 0 in SU2 v8.6.0).
+        Disabling multigrid in Phase 2 removes coarse-grid perturbations from low-Re laminar
+        separation bubbles while polishing lift/drag within the Section 6.5 Cauchy gate.
+        """
+        if not self.is_available():
+            return (
+                SolverStatus.UNRESOLVED_NUMERICAL,
+                None,
+                f"SU2_CFD binary not found/executable at '{self.binary_path}'. Run scripts/bootstrap_wsl2.sh on C2-WSL2.",
+            )
+
+        work = Path(workdir)
+        restart_file = work / "restart.dat"
+        if not (skip_phase1_if_restart_exists and restart_file.is_file()):
+            phase1_cfg = work / "rans_phase1_mg3.cfg"
+            write_su2_rans_cfg(
+                cfg_path=phase1_cfg,
+                mesh_filename=mesh_filename,
+                mach=mach,
+                reynolds=reynolds,
+                alpha_deg=alpha_deg,
+                reynolds_length=reynolds_length,
+                max_iter=warmstart_iters,
+                turb2lam_visc_ratio=turb2lam_visc_ratio,
+                enable_transition=True,
+                restart_sol=False,
+                mg_level=3,
+                mg_cycle="V_CYCLE",
+                cfl_max=cfl_max,
+                conv_minval=-7.0,
+                conv_startiter=max(warmstart_iters, 500),
+            )
+            ok1, err1 = self._run_subprocess(work, phase1_cfg.name)
+            if not ok1:
+                return SolverStatus.UNRESOLVED_NUMERICAL, None, f"Phase-1 MG3 SST-LM setup failed: {err1}"
+
+        phase2_cfg = work / "rans_steady.cfg"
+        write_su2_rans_cfg(
+            cfg_path=phase2_cfg,
+            mesh_filename=mesh_filename,
+            mach=mach,
+            reynolds=reynolds,
+            alpha_deg=alpha_deg,
+            reynolds_length=reynolds_length,
+            max_iter=max_iter,
+            turb2lam_visc_ratio=turb2lam_visc_ratio,
+            enable_transition=True,
+            restart_sol=True,
+            solution_filename="restart.dat",
+            mg_level=0,
+            cfl_init=5.0,
+            cfl_max=cfl_max,
+            linear_solver_iter=25,
+            conv_minval=-6.0,
+            conv_cauchy_elems=250,
+            conv_cauchy_eps=4.0e-7,
+            conv_startiter=500,
+        )
+        return self.run_case(workdir=work, cfg_filename=phase2_cfg.name)

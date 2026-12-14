@@ -1,7 +1,9 @@
 {
-  "generated_utc": "2026-11-27T18:34:45Z",
+  "generated_utc": "2026-12-03T00:03:57Z",
   "coarse": false,
   "mesh_only": false,
+  "workers": 2,
+  "omp_threads": 4,
   "host_provenance": {
     "host_id": "C2-WSL2",
     "hostname": "C2-Desktop",
@@ -16,10 +18,10 @@
     "cuda_available": true,
     "cuda_version": "12.8",
     "python_version": "3.12.16",
-    "openblas_num_threads": "1",
+    "openblas_num_threads": null,
     "worker_count": 8,
-    "git_commit": "0b6eca9",
-    "captured_at_utc": "2026-11-27T18:34:47.077194+00:00"
+    "git_commit": "7ef9841",
+    "captured_at_utc": "2026-12-03T00:03:59.231360+00:00"
   },
   "cases": [
     {
@@ -28,20 +30,46 @@
       "alpha_deg": 4.0,
       "reynolds": 200000.0,
       "mach": 0.06,
+      "turb2lam_visc_ratio": 5.0,
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": true,
       "mesh_n_quads": 51852,
       "mesh_min_scaled_jacobian": 0.965600998396775,
       "mesh_est_yplus": 0.49999927916083353,
+      "wind_tunnel_ref": {
+        "source": "NASA TM-4062 LTPT & UIUC Vol 1 E387A.DRG (Re=202.3k, interp a=4.0 deg)",
+        "cl": 0.738,
+        "cd": 0.013,
+        "cl_band": [
+          0.65,
+          0.85
+        ],
+        "cd_band": [
+          0.0085,
+          0.02
+        ]
+      },
+      "xfoil_ref": {
+        "cl": 0.8377,
+        "cd": 0.01232,
+        "top_xtr": 0.6101,
+        "bot_xtr": 1.0
+      },
       "status": "UNRESOLVED_NUMERICAL",
-      "wall_time_s": 344.77,
-      "note": "Failed dual low-Re gate: log10(rms[Rho])=-7.18, dCL=5.31e-02, dCD=9.42e-03",
+      "wall_time_s": 1307.06,
+      "note": "Failed dual low-Re gate: log10(rms[Rho])=-8.43, log10(rms[RhoU])=-4.38, dCL=1.62e-03, dCD=2.25e-04, cd_drift50=6.60e-05",
       "gate_tier": "UNRESOLVED_NUMERICAL",
-      "final_log10_rms_rho": -7.176540415,
-      "mean_yplus": 0.5536675632573091,
-      "cl_final": 0.7159574074,
-      "cd_final": 0.03877755823,
-      "cl_delta_window": 0.05313474929999995,
-      "cd_delta_window": 0.009422416840000003,
-      "iterations_completed": 4908
+      "final_log10_rms_rho": -8.42821956,
+      "final_log10_rms_rhou": -4.377298137,
+      "mean_yplus": 0.26228267637869485,
+      "cl_final": 0.8286678352,
+      "cd_final": 0.01354041375,
+      "cl_delta_window": 0.0016247550000000333,
+      "cd_delta_window": 0.00022465415000000148,
+      "iterations_completed": 2500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": 4.16
     },
     {
       "case_name": "naca0012_tmr_re6e6_a0",
@@ -49,20 +77,187 @@
       "alpha_deg": 0.0,
       "reynolds": 6000000.0,
       "mach": 0.15,
+      "turb2lam_visc_ratio": 100.0,
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": false,
       "mesh_n_quads": 51852,
       "mesh_min_scaled_jacobian": 0.9545059215543552,
       "mesh_est_yplus": 0.49999947197275124,
+      "wind_tunnel_ref": {
+        "source": "NASA TMR 2DN00 NACA 0012 (Re=6.0e6, a=0.0 deg; free-trans N_crit=9 XFoil=0.00511; fully-turb SST=0.00819)",
+        "cl": 0.0,
+        "cd": 0.00511,
+        "cl_band": [
+          -0.005,
+          0.005
+        ],
+        "cd_band": [
+          0.0048,
+          0.0095
+        ]
+      },
+      "xfoil_ref": {
+        "cl": -0.0,
+        "cd": 0.00511,
+        "top_xtr": 0.4091,
+        "bot_xtr": 0.4091
+      },
       "status": "RESOLVED_PASS",
-      "wall_time_s": 130.59,
+      "wall_time_s": 672.44,
       "note": null,
-      "gate_tier": "STRICT_PASS",
-      "final_log10_rms_rho": -6.000175878,
-      "mean_yplus": 0.46681767379912065,
-      "cl_final": -2.008235792e-07,
-      "cd_final": 0.01257633198,
-      "cl_delta_window": 6.240747608000001e-07,
-      "cd_delta_window": 6.65062600000016e-05,
-      "iterations_completed": 1805
+      "gate_tier": "LSB_DAMPED_PASS",
+      "final_log10_rms_rho": -5.564790397,
+      "final_log10_rms_rhou": -2.724262608,
+      "mean_yplus": 0.29941767822019755,
+      "cl_final": 4.634400077e-05,
+      "cd_final": 0.005146845463,
+      "cl_delta_window": 1.873824861e-05,
+      "cd_delta_window": 6.296642099999986e-05,
+      "iterations_completed": 3500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": 0.72
+    },
+    {
+      "case_name": "sd7062_re4e5_a3",
+      "airfoil": "sd7062",
+      "alpha_deg": 3.0,
+      "reynolds": 400000.0,
+      "mach": 0.07,
+      "turb2lam_visc_ratio": 5.0,
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": true,
+      "mesh_n_quads": 51852,
+      "mesh_min_scaled_jacobian": 0.9634846508606638,
+      "mesh_est_yplus": 0.499999991000917,
+      "wind_tunnel_ref": {
+        "source": "UIUC Vol 3 SD7062B.DRG (Re=399.9k, interp a=3.0 deg; UAV baseline)",
+        "cl": 0.806,
+        "cd": 0.0105,
+        "cl_band": [
+          0.7,
+          0.92
+        ],
+        "cd_band": [
+          0.0075,
+          0.0155
+        ]
+      },
+      "xfoil_ref": {
+        "cl": 0.7828,
+        "cd": 0.00939,
+        "top_xtr": 0.4624,
+        "bot_xtr": 1.0
+      },
+      "status": "UNRESOLVED_NUMERICAL",
+      "wall_time_s": 1328.85,
+      "note": "Failed dual low-Re gate: log10(rms[Rho])=-6.15, log10(rms[RhoU])=-3.73, dCL=7.64e-03, dCD=5.62e-05, cd_drift50=1.74e-05",
+      "gate_tier": "UNRESOLVED_NUMERICAL",
+      "final_log10_rms_rho": -6.147903876,
+      "final_log10_rms_rhou": -3.72902919,
+      "mean_yplus": 0.24582038735970854,
+      "cl_final": 0.7843459154,
+      "cd_final": 0.01021945323,
+      "cl_delta_window": 0.007639303000000042,
+      "cd_delta_window": 5.615198999999946e-05,
+      "iterations_completed": 2500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": -2.67
+    },
+    {
+      "case_name": "sd7037_re3e5_a3",
+      "airfoil": "sd7037",
+      "alpha_deg": 3.0,
+      "reynolds": 300000.0,
+      "mach": 0.06,
+      "turb2lam_visc_ratio": 5.0,
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": true,
+      "mesh_n_quads": 51852,
+      "mesh_min_scaled_jacobian": 0.9644185925351226,
+      "mesh_est_yplus": 0.49999986943995184,
+      "wind_tunnel_ref": {
+        "source": "UIUC Vol 1 SD7037A.DRG (Re=302.1k, a=3.01 deg)",
+        "cl": 0.595,
+        "cd": 0.008,
+        "cl_band": [
+          0.5,
+          0.76
+        ],
+        "cd_band": [
+          0.0055,
+          0.013
+        ]
+      },
+      "xfoil_ref": {
+        "cl": 0.696,
+        "cd": 0.00843,
+        "top_xtr": 0.5895,
+        "bot_xtr": 1.0
+      },
+      "status": "UNRESOLVED_NUMERICAL",
+      "wall_time_s": 1289.02,
+      "note": "Failed dual low-Re gate: log10(rms[Rho])=-7.82, log10(rms[RhoU])=-4.11, dCL=1.98e-03, dCD=9.95e-06, cd_drift50=8.93e-07",
+      "gate_tier": "UNRESOLVED_NUMERICAL",
+      "final_log10_rms_rho": -7.818550179,
+      "final_log10_rms_rhou": -4.111453744,
+      "mean_yplus": 0.2545687614295345,
+      "cl_final": 0.689224493,
+      "cd_final": 0.01006143913,
+      "cl_delta_window": 0.0019805173000000398,
+      "cd_delta_window": 9.94609999999986e-06,
+      "iterations_completed": 2500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": 25.77
+    },
+    {
+      "case_name": "clarky_re4e5_a3p2",
+      "airfoil": "clarky",
+      "alpha_deg": 3.2,
+      "reynolds": 400000.0,
+      "mach": 0.07,
+      "turb2lam_visc_ratio": 5.0,
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": true,
+      "mesh_n_quads": 51852,
+      "mesh_min_scaled_jacobian": 0.9634369850500945,
+      "mesh_est_yplus": 0.499999991000917,
+      "wind_tunnel_ref": {
+        "source": "UIUC Vol 3 CLARKYB.DRG (Re=399.9k, a=3.21 deg)",
+        "cl": 0.696,
+        "cd": 0.0086,
+        "cl_band": [
+          0.6,
+          0.84
+        ],
+        "cd_band": [
+          0.0065,
+          0.013
+        ]
+      },
+      "xfoil_ref": {
+        "cl": 0.7591,
+        "cd": 0.00832,
+        "top_xtr": 0.5662,
+        "bot_xtr": 1.0
+      },
+      "status": "UNRESOLVED_NUMERICAL",
+      "wall_time_s": 1018.16,
+      "note": "Failed dual low-Re gate: log10(rms[Rho])=-5.99, log10(rms[RhoU])=-3.68, dCL=5.24e-04, dCD=5.57e-05, cd_drift50=2.21e-05",
+      "gate_tier": "UNRESOLVED_NUMERICAL",
+      "final_log10_rms_rho": -5.989416437,
+      "final_log10_rms_rhou": -3.682751956,
+      "mean_yplus": 0.23157001331161994,
+      "cl_final": 0.720108355,
+      "cd_final": 0.01034570684,
+      "cl_delta_window": 0.0005238747999999349,
+      "cd_delta_window": 5.566018999999915e-05,
+      "iterations_completed": 2500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": 20.3
     }
   ]
 }

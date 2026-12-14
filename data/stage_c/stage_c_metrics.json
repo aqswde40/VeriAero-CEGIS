@@ -1,0 +1,2826 @@
+{
+  "generated_utc": "2026-12-06T22:33:01Z",
+  "schema_id": "uav25kg_v3.2",
+  "host_provenance": {
+    "host_id": "C2-WSL2",
+    "hostname": "C2-Desktop",
+    "os_platform": "Linux",
+    "os_release": "6.18.58.1-microsoft-standard-WSL2",
+    "is_wsl2": true,
+    "cpu_model": "x86_64",
+    "cpu_logical_cores": 10,
+    "ram_total_gb": 23.47,
+    "gpu_name": "NVIDIA GeForce RTX 3080",
+    "gpu_vram_gb": 10.0,
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "python_version": "3.12.16",
+    "openblas_num_threads": "1",
+    "worker_count": 8,
+    "git_commit": "7ef9841",
+    "captured_at_utc": "2026-12-06T22:33:01.593578+00:00"
+  },
+  "checkpoint_path": "outputs/stage_c/stage_c_v32.pt",
+  "checkpoint_sha256": "f182a647d46ef9aba14f2c55be1cbb5eeaa141a8f8de8bccfaac92552fa62144",
+  "model_params": 1243354,
+  "model_config": {
+    "state_dim": 26,
+    "mission_dim": 7,
+    "sku_feat_dim": 32,
+    "n_categories": 4,
+    "hidden_dim": 256,
+    "num_blocks": 4,
+    "time_embed_dim": 64,
+    "cat_embed_dim": 64,
+    "dropout": 0.05
+  },
+  "train_config": {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "eta_min": 1e-05,
+    "grad_clip": 1.0,
+    "ema_decay": 0.995,
+    "cfg_drop_prob": 0.12,
+    "batch_size": 512,
+    "epochs": 150,
+    "seed": 42,
+    "dropout_min": 0.2,
+    "dropout_max": 0.6,
+    "cegis_lr": 0.0001,
+    "cegis_epochs": 20
+  },
+  "train_stats": {
+    "n_rows": 40000,
+    "n_feasible": 8040,
+    "n_near_boundary": 9667,
+    "n_deep_violation": 22293,
+    "feasible_weight_mass": 0.4999999999999999,
+    "counterexample_weight_mass": 0.5,
+    "near_vs_deep_weight_ratio": 2.0
+  },
+  "val_stats": {
+    "n_rows": 5000,
+    "n_feasible": 974,
+    "n_near_boundary": 1212,
+    "n_deep_violation": 2814,
+    "feasible_weight_mass": 0.49999999999999983,
+    "counterexample_weight_mass": 0.49999999999999994,
+    "near_vs_deep_weight_ratio": 2.0000000000000004
+  },
+  "train_history": {
+    "epochs": 150,
+    "best_epoch": 149,
+    "best_val_loss": 0.643686376953125,
+    "final_train_loss": 0.5963138818740845,
+    "wall_time_s": 279.65495779702906,
+    "train_loss": [
+      0.8375803257942199,
+      0.729011677646637,
+      0.7161676968574524,
+      0.7049534200668335,
+      0.6955285537719726,
+      0.6903806195259095,
+      0.6883654766082764,
+      0.68201841173172,
+      0.6770826756477356,
+      0.6732097876548767,
+      0.6724054208755493,
+      0.6689570451736451,
+      0.6650986491203308,
+      0.665450050354004,
+      0.6648175251960754,
+      0.661955316066742,
+      0.6623768826484681,
+      0.6568956483840942,
+      0.6562038389205933,
+      0.6578601132392883,
+      0.6537595580101013,
+      0.6529099432945251,
+      0.6543217510223389,
+      0.649778199672699,
+      0.6529856785774231,
+      0.6474227093696594,
+      0.6471025790214538,
+      0.6466829260826111,
+      0.6479585913658142,
+      0.6451913228034973,
+      0.643683927154541,
+      0.6442367456436158,
+      0.6404486823081971,
+      0.6414680674552917,
+      0.6399760161399841,
+      0.6376851866722107,
+      0.6394738946914673,
+      0.6332110629081726,
+      0.6366453333854676,
+      0.6325177667617797,
+      0.633758900642395,
+      0.6313483583450318,
+      0.6328173179626465,
+      0.6309975781440735,
+      0.631825484752655,
+      0.6302873595237732,
+      0.6283862411499024,
+      0.631236661529541,
+      0.6309717208862304,
+      0.6295567038536072,
+      0.6286163683891296,
+      0.627014050579071,
+      0.6272423066139221,
+      0.6261597495079041,
+      0.624044294643402,
+      0.6259089188575745,
+      0.6262096163749695,
+      0.6212576130867005,
+      0.6189530633926391,
+      0.6227428871154785,
+      0.619877299785614,
+      0.6238695662498475,
+      0.6212595931053162,
+      0.6184880165100097,
+      0.6212020159721374,
+      0.6180908080101013,
+      0.6200482893943786,
+      0.6206091941833496,
+      0.6162421479225159,
+      0.6200159840583801,
+      0.6179196878433227,
+      0.6176136954307556,
+      0.6157396210670472,
+      0.6174703701019287,
+      0.6152783518791198,
+      0.617977873802185,
+      0.614987355518341,
+      0.6170610591888428,
+      0.6150062756538391,
+      0.6153193096160888,
+      0.6119935541152954,
+      0.611961904335022,
+      0.6124639561653137,
+      0.6115593208312988,
+      0.6120537289619445,
+      0.6109984516143799,
+      0.6097560917854309,
+      0.6096893666267394,
+      0.6080708450317382,
+      0.6121044484138489,
+      0.6086825189590455,
+      0.6090265498161316,
+      0.6068151260375977,
+      0.6091207307815552,
+      0.6081160224914551,
+      0.6089601738929749,
+      0.606832414150238,
+      0.6046061510086059,
+      0.6065427481651307,
+      0.6033896383285522,
+      0.6066426413536071,
+      0.6033157943725586,
+      0.6043455456733704,
+      0.6042747932434082,
+      0.6052629838943482,
+      0.6027373159408569,
+      0.6031305737495423,
+      0.6011458730697632,
+      0.6031379908561707,
+      0.6037162013053894,
+      0.6019075346946716,
+      0.6021170650482178,
+      0.6039380208015442,
+      0.6015280760765076,
+      0.6018839525222779,
+      0.6018266297340393,
+      0.5988116564750672,
+      0.5998408938407898,
+      0.5988420394897461,
+      0.5994690486907959,
+      0.5960781347274781,
+      0.5986620306015015,
+      0.6032911183357239,
+      0.5994007689476013,
+      0.6033744640350341,
+      0.6004370119094848,
+      0.5983827858924866,
+      0.5984267837524414,
+      0.5976127064704895,
+      0.600113094329834,
+      0.5990307706832886,
+      0.5983593116760254,
+      0.5996762234687805,
+      0.5974475239753723,
+      0.5983582902908325,
+      0.5973713983535767,
+      0.5984546748161316,
+      0.598590479183197,
+      0.5985113334655762,
+      0.5985538430213928,
+      0.5969410124778748,
+      0.5957189162254334,
+      0.5971990134239197,
+      0.5957970469474793,
+      0.5971470486640931,
+      0.5957858458518982,
+      0.5973360786437988,
+      0.5991277723312378,
+      0.5971014705657959,
+      0.5963138818740845
+    ],
+    "val_loss": [
+      1.0269819030761718,
+      0.8825468811035156,
+      0.8084577941894531,
+      0.7676824584960937,
+      0.7429034912109375,
+      0.7271683837890625,
+      0.7163058471679687,
+      0.7082382751464844,
+      0.702114794921875,
+      0.6975683288574219,
+      0.6939753295898438,
+      0.6912729858398438,
+      0.6890165710449219,
+      0.6869626708984375,
+      0.6855765319824219,
+      0.6840307189941406,
+      0.6824531555175781,
+      0.6811757629394531,
+      0.6798680419921875,
+      0.6787850280761719,
+      0.6777055541992187,
+      0.6765373596191406,
+      0.6753128662109374,
+      0.6744326599121093,
+      0.6736661865234375,
+      0.6727681884765625,
+      0.6720300109863281,
+      0.6710423278808594,
+      0.6701706298828125,
+      0.6692730773925781,
+      0.6684713928222656,
+      0.6675002624511719,
+      0.6666630340576172,
+      0.6657843872070313,
+      0.6649927429199218,
+      0.6641053161621093,
+      0.6634135162353516,
+      0.6626579376220703,
+      0.6621795654296875,
+      0.6618265991210938,
+      0.6613582092285156,
+      0.6608225189208984,
+      0.6603149658203125,
+      0.6597545013427735,
+      0.6592092651367187,
+      0.6586573669433594,
+      0.6581007598876953,
+      0.6575589782714844,
+      0.6572284484863281,
+      0.6566110443115234,
+      0.6562263275146485,
+      0.6558194946289062,
+      0.6553362121582031,
+      0.654850894165039,
+      0.6545354858398438,
+      0.6540759338378906,
+      0.6535074829101563,
+      0.6531491912841797,
+      0.652855517578125,
+      0.6527513336181641,
+      0.6526548034667968,
+      0.6523787689208984,
+      0.6522552307128906,
+      0.6517557403564453,
+      0.6515436401367187,
+      0.6516616821289063,
+      0.6515158355712891,
+      0.6512739044189453,
+      0.6508633056640625,
+      0.6505750579833984,
+      0.650288021850586,
+      0.650153466796875,
+      0.6497070373535156,
+      0.649440576171875,
+      0.6493034057617187,
+      0.6494011444091797,
+      0.6493284240722657,
+      0.6494413879394532,
+      0.64928828125,
+      0.64931171875,
+      0.6490864196777344,
+      0.6490021484375,
+      0.6490050231933594,
+      0.6489486328125,
+      0.648819271850586,
+      0.6486102416992188,
+      0.6482348388671875,
+      0.6480294464111328,
+      0.6477927124023437,
+      0.6474052886962891,
+      0.6472096008300782,
+      0.6471137939453125,
+      0.6468352355957031,
+      0.6465666412353516,
+      0.6465384490966797,
+      0.6465897888183594,
+      0.6466616088867188,
+      0.6464235992431641,
+      0.6463257080078125,
+      0.6462024810791016,
+      0.6461133880615234,
+      0.6460103820800781,
+      0.6459255920410156,
+      0.6459100463867188,
+      0.6458078491210938,
+      0.6456139434814453,
+      0.6453766235351562,
+      0.645390185546875,
+      0.6452587097167969,
+      0.6453144836425782,
+      0.6452981353759766,
+      0.6453678283691406,
+      0.6451781555175782,
+      0.6452219757080078,
+      0.6453091796875,
+      0.6451853149414063,
+      0.6451397338867187,
+      0.6449937835693359,
+      0.6449766357421876,
+      0.6448978057861328,
+      0.6448928253173828,
+      0.6450250366210938,
+      0.6450526306152343,
+      0.6450628387451172,
+      0.6450226440429687,
+      0.6449513549804687,
+      0.6448715454101562,
+      0.6448069366455078,
+      0.6447223785400391,
+      0.6446827880859375,
+      0.644666748046875,
+      0.6445314208984375,
+      0.6444160705566406,
+      0.6443246398925782,
+      0.6443170532226562,
+      0.6442472595214844,
+      0.6441984924316406,
+      0.644154525756836,
+      0.6440387878417969,
+      0.6439706787109375,
+      0.6440104431152344,
+      0.643989111328125,
+      0.643967138671875,
+      0.6438790008544922,
+      0.6437981811523438,
+      0.6437733612060547,
+      0.6437429290771485,
+      0.643744515991211,
+      0.643686376953125,
+      0.6436958923339844
+    ],
+    "val_feas_loss": [
+      0.9871072318764438,
+      0.8348661017368951,
+      0.7633906761968405,
+      0.7231912015644677,
+      0.6985682197664798,
+      0.6833229613255182,
+      0.6728381092298692,
+      0.6652396591781835,
+      0.6600606465976097,
+      0.6558919579586209,
+      0.6527102008247767,
+      0.6503750450557262,
+      0.6478958090717543,
+      0.6459110395129946,
+      0.6447060485150535,
+      0.6436510977069455,
+      0.6425819729877449,
+      0.6419162808992045,
+      0.6409207369512601,
+      0.6397896165475708,
+      0.6387095656972647,
+      0.637536394522665,
+      0.6364858057464662,
+      0.6361329540824499,
+      0.6357356273173307,
+      0.635312640446657,
+      0.6346554893242995,
+      0.6338969265900598,
+      0.6332563492306938,
+      0.6323538766504558,
+      0.631737232208252,
+      0.6312005632467094,
+      0.6308241712973592,
+      0.6301915728825563,
+      0.6300394794534608,
+      0.6295820036463179,
+      0.6290464528532244,
+      0.6287602663529727,
+      0.6285469223586441,
+      0.6282003528038824,
+      0.6271895295051089,
+      0.6269285987290024,
+      0.6266853461764921,
+      0.6263737032300882,
+      0.6263463237691954,
+      0.6260593950870835,
+      0.6257352045674098,
+      0.6251388085696242,
+      0.6251798733548707,
+      0.6247618438282052,
+      0.6244783499402432,
+      0.624043292333458,
+      0.6238629695571178,
+      0.6233981316584092,
+      0.6233053491345666,
+      0.6229276999800601,
+      0.6224178954561144,
+      0.622608348329454,
+      0.6226087820848155,
+      0.6225007525214914,
+      0.6224049248979322,
+      0.6216526237111807,
+      0.6218678437219264,
+      0.6215223267337869,
+      0.6216910791103355,
+      0.6224191458073485,
+      0.6226104926279683,
+      0.6227283761731408,
+      0.6221075263601065,
+      0.621874038688456,
+      0.6218214583347955,
+      0.621622802295724,
+      0.6209350160994324,
+      0.6208710797758318,
+      0.621467386672629,
+      0.6217658044865978,
+      0.6219675046462543,
+      0.6221200200811304,
+      0.6220304970868559,
+      0.6217088209774949,
+      0.6212007837863429,
+      0.6216824686257991,
+      0.6223576357722037,
+      0.6228143037956598,
+      0.6225295027668226,
+      0.6224213028345754,
+      0.6219811586383921,
+      0.6220793009293887,
+      0.6220192449048804,
+      0.6220320666350379,
+      0.6218789333680327,
+      0.6217661168296235,
+      0.6217895640974417,
+      0.6214314740786072,
+      0.621694230935412,
+      0.6216554161949079,
+      0.6218097586896141,
+      0.6217323367845351,
+      0.6218046730793477,
+      0.6221670125299411,
+      0.6222896810919353,
+      0.6223827035030545,
+      0.6223583652253514,
+      0.6226471493621137,
+      0.6227056495462845,
+      0.622535558696645,
+      0.6221453492401562,
+      0.6218853104530664,
+      0.6216593062853176,
+      0.6218428494259562,
+      0.6217466605027843,
+      0.6221402606924946,
+      0.6222185628370093,
+      0.6224117592374891,
+      0.6226350482729182,
+      0.622579058582533,
+      0.6227289900887428,
+      0.6227827032978285,
+      0.6233846411812721,
+      0.6234845997616496,
+      0.623671547343354,
+      0.6238355274317935,
+      0.6239214335134142,
+      0.6239376636011644,
+      0.6240554678366659,
+      0.6239908980148284,
+      0.6239821631805608,
+      0.6240445652047222,
+      0.6238677731774426,
+      0.6241129095794239,
+      0.6243646012684159,
+      0.6243313665997077,
+      0.6243246605264088,
+      0.6242492624866399,
+      0.6243781054533972,
+      0.6242997993923556,
+      0.6240791745743958,
+      0.6240337428615813,
+      0.6237799548515304,
+      0.6236308458159836,
+      0.6238438010950108,
+      0.623732722515443,
+      0.6236798464639965,
+      0.6234567199644366,
+      0.6232671326435567,
+      0.6233111034918125,
+      0.6233779566488716,
+      0.6234686996412963,
+      0.623386700295325,
+      0.623388345236651
+    ]
+  },
+  "winning_cfg": {
+    "w": 1.5,
+    "alpha": 0.5,
+    "m_target": 0.3,
+    "mean_feas_rate": 0.8666666666666667,
+    "mean_compat_rate": 0.9166666666666666,
+    "mean_hv_norm": 0.03634963818270015,
+    "mean_unique_skus": 19.555555555555557,
+    "composite_score": 0.5760557066972785,
+    "sweep_wall_time_s": 55.2637833399931,
+    "unbiased_ints": true
+  },
+  "val_cfg_sweep": [
+    {
+      "w": 1.5,
+      "alpha": 0.5,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8666666666666667,
+      "mean_compat_rate": 0.9166666666666666,
+      "mean_hv_norm": 0.03634963818270015,
+      "mean_unique_skus": 19.555555555555557,
+      "composite_score": 0.5760557066972785
+    },
+    {
+      "w": 2.0,
+      "alpha": 0.5,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8611111111111112,
+      "mean_compat_rate": 0.8944444444444445,
+      "mean_hv_norm": 0.033015018405498545,
+      "mean_unique_skus": 19.77777777777778,
+      "composite_score": 0.5712774786641467
+    },
+    {
+      "w": 2.0,
+      "alpha": 0.6,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8500000000000001,
+      "mean_compat_rate": 0.9055555555555556,
+      "mean_hv_norm": 0.03513064573929445,
+      "mean_unique_skus": 19.555555555555557,
+      "composite_score": 0.5647957260087532
+    },
+    {
+      "w": 2.5,
+      "alpha": 0.7,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8500000000000001,
+      "mean_compat_rate": 0.9055555555555556,
+      "mean_hv_norm": 0.03212537836563432,
+      "mean_unique_skus": 19.555555555555557,
+      "composite_score": 0.5637438824279721
+    },
+    {
+      "w": 2.5,
+      "alpha": 0.6,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8388888888888889,
+      "mean_compat_rate": 0.8888888888888888,
+      "mean_hv_norm": 0.031743175069329325,
+      "mean_unique_skus": 19.77777777777778,
+      "composite_score": 0.5563878890520432
+    },
+    {
+      "w": 1.5,
+      "alpha": 0.6,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8333333333333334,
+      "mean_compat_rate": 0.9055555555555556,
+      "mean_hv_norm": 0.03479942554683357,
+      "mean_unique_skus": 19.333333333333332,
+      "composite_score": 0.5538464656080585
+    },
+    {
+      "w": 2.0,
+      "alpha": 0.7,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8333333333333334,
+      "mean_compat_rate": 0.9055555555555556,
+      "mean_hv_norm": 0.031290515197487774,
+      "mean_unique_skus": 19.555555555555557,
+      "composite_score": 0.5526183469857875
+    },
+    {
+      "w": 1.5,
+      "alpha": 0.7,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8222222222222223,
+      "mean_compat_rate": 0.8833333333333333,
+      "mean_hv_norm": 0.033921762077420814,
+      "mean_unique_skus": 19.333333333333332,
+      "composite_score": 0.5463170611715418
+    },
+    {
+      "w": 2.5,
+      "alpha": 0.5,
+      "m_target": 0.3,
+      "mean_feas_rate": 0.8166666666666667,
+      "mean_compat_rate": 0.8611111111111112,
+      "mean_hv_norm": 0.03228840215208483,
+      "mean_unique_skus": 19.666666666666668,
+      "composite_score": 0.5421342740865631
+    },
+    {
+      "w": 2.5,
+      "alpha": 0.7,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7722222222222223,
+      "mean_compat_rate": 0.9277777777777777,
+      "mean_hv_norm": 0.03513821112836138,
+      "mean_unique_skus": 19.444444444444443,
+      "composite_score": 0.514242818339371
+    },
+    {
+      "w": 2.0,
+      "alpha": 0.6,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7611111111111111,
+      "mean_compat_rate": 0.922222222222222,
+      "mean_hv_norm": 0.03650718084813773,
+      "mean_unique_skus": 19.333333333333332,
+      "composite_score": 0.5074997355190705
+    },
+    {
+      "w": 2.0,
+      "alpha": 0.5,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7611111111111111,
+      "mean_compat_rate": 0.9277777777777777,
+      "mean_hv_norm": 0.035538420956069745,
+      "mean_unique_skus": 19.444444444444443,
+      "composite_score": 0.5071606695568467
+    },
+    {
+      "w": 1.5,
+      "alpha": 0.5,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7611111111111111,
+      "mean_compat_rate": 0.911111111111111,
+      "mean_hv_norm": 0.03531624864405712,
+      "mean_unique_skus": 19.444444444444443,
+      "composite_score": 0.5070829092476422
+    },
+    {
+      "w": 2.0,
+      "alpha": 0.7,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.75,
+      "mean_compat_rate": 0.8944444444444445,
+      "mean_hv_norm": 0.039326372356417685,
+      "mean_unique_skus": 19.11111111111111,
+      "composite_score": 0.5012642303247462
+    },
+    {
+      "w": 2.5,
+      "alpha": 0.6,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7388888888888888,
+      "mean_compat_rate": 0.9055555555555554,
+      "mean_hv_norm": 0.03252371245501802,
+      "mean_unique_skus": 19.333333333333332,
+      "composite_score": 0.49166107713703405
+    },
+    {
+      "w": 1.5,
+      "alpha": 0.6,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7277777777777779,
+      "mean_compat_rate": 0.8888888888888888,
+      "mean_hv_norm": 0.03461676230735549,
+      "mean_unique_skus": 19.22222222222222,
+      "composite_score": 0.48517142236313004
+    },
+    {
+      "w": 2.5,
+      "alpha": 0.5,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.7111111111111111,
+      "mean_compat_rate": 0.9166666666666666,
+      "mean_hv_norm": 0.02983764977398789,
+      "mean_unique_skus": 19.333333333333332,
+      "composite_score": 0.47266539964311804
+    },
+    {
+      "w": 1.5,
+      "alpha": 0.7,
+      "m_target": 0.15,
+      "mean_feas_rate": 0.6833333333333333,
+      "mean_compat_rate": 0.8722222222222222,
+      "mean_hv_norm": 0.030593252357098297,
+      "mean_unique_skus": 19.22222222222222,
+      "composite_score": 0.4548743049916511
+    }
+  ],
+  "unbiased_ints_check": {
+    "False": {
+      "mean_feas_rate": 0.8300000000000001,
+      "mean_compat_rate": 0.91
+    },
+    "True": {
+      "mean_feas_rate": 0.85,
+      "mean_compat_rate": 0.91
+    }
+  },
+  "latency_benchmark": {
+    "ode_ms_runs": [
+      282.83116198144853,
+      288.3320570108481,
+      291.48671100847423,
+      285.6861110194586,
+      285.0447000237182
+    ],
+    "total_ms_runs": [
+      336.4168840344064,
+      341.5561720030382,
+      344.41082103876397,
+      337.20429602544755,
+      338.7177219847217
+    ],
+    "ode_mean_ms": 286.6761482087895,
+    "ode_min_ms": 282.83116198144853,
+    "ode_max_ms": 291.48671100847423,
+    "total_mean_ms": 339.6611790172756,
+    "total_min_ms": 336.4168840344064,
+    "total_max_ms": 344.41082103876397
+  },
+  "stage0_sobol_baseline_feas_rate": 0.0559,
+  "stage0_corpus_sha256": {
+    "outputs/stage0/stage0_corpus.parquet": "b6ada89ec09640df02bfb90ee6596e419ff4bc2b1293c52e14ed7aae4b2ce690",
+    "outputs/stage0/stage0_tier_h1_anchors.parquet": "9ca86c9d38a8616d2de4b0163a5317ab8c2668d8473f031652391894acf73388"
+  },
+  "diagnostic_regimes": {
+    "nominal_full": {
+      "n_samples": 50,
+      "tier_l_feasible_count": 43,
+      "tier_l_feasibility_rate": 0.86,
+      "resolved_violation_count": 7,
+      "unresolved_numerical_count": 0,
+      "compat_ok_count": 46,
+      "compat_ok_rate": 0.92,
+      "hypervolume_raw": 52580.66216960313,
+      "hypervolume_norm": 0.07302869745778212,
+      "unique_sku_tuples": 50,
+      "unique_feasible_sku_tuples": 43,
+      "diversity_x_norm_pairwise_l2": 1.6886757294568087,
+      "diversity_geom_std_mean": 0.2705762125588087,
+      "feasible_objectives": {
+        "verified_range_km": {
+          "min": 53.85070683066443,
+          "median": 107.30415810952766,
+          "mean": 119.03844017266515,
+          "max": 199.59641673301772
+        },
+        "domestic_bom_cost_usd": {
+          "min": 1945.5,
+          "median": 4331.2,
+          "mean": 4290.541860465117,
+          "max": 6342.6
+        },
+        "cold_oei_margin": {
+          "min": -0.6407090645590495,
+          "median": -0.06369966966064643,
+          "mean": -0.12657098365294145,
+          "max": 0.1908961254225005
+        }
+      },
+      "failure_breakdown": {
+        "constraint_violation_counts": {
+          "compat_violation_count": 4,
+          "mass_excess_kg": 2,
+          "gust_stress_margin_mpa": 1
+        },
+        "worst_constraint_counts": {
+          "compat_violation_count": 4,
+          "mass_excess_kg": 2,
+          "gust_stress_margin_mpa": 1
+        },
+        "geometry_or_struct_failed_designs": 3,
+        "electrothermal_or_oei_failed_designs": 0,
+        "compat_failed_designs": 4
+      },
+      "telemetry": {
+        "ode_latency_ms": 284.33058701921254,
+        "total_latency_ms": 336.73758897930384,
+        "nfe_total": 80,
+        "nfe_reduction_frac": 0.2
+      },
+      "points": [
+        {
+          "design_id": "diag_nominal_full_cost_000",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4165979293062796,
+          "verified_range_km": 129.58241362048702,
+          "domestic_bom_cost_usd": 2087.0,
+          "cold_oei_margin": -0.21773964244766567
+        },
+        {
+          "design_id": "diag_nominal_full_cost_001",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7333397515602911,
+          "verified_range_km": 135.01355351463965,
+          "domestic_bom_cost_usd": 4317.4,
+          "cold_oei_margin": 0.01399157557817122
+        },
+        {
+          "design_id": "diag_nominal_full_cost_002",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8905684366489737,
+          "verified_range_km": 101.54091686821344,
+          "domestic_bom_cost_usd": 5540.6,
+          "cold_oei_margin": 0.1090174412092928
+        },
+        {
+          "design_id": "diag_nominal_full_cost_003",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.46848803943567247,
+          "verified_range_km": 87.99571706724228,
+          "domestic_bom_cost_usd": 5407.4,
+          "cold_oei_margin": -0.4136853772821742
+        },
+        {
+          "design_id": "diag_nominal_full_cost_004",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.13570938296508644,
+          "verified_range_km": 91.69183752384242,
+          "domestic_bom_cost_usd": 4871.0,
+          "cold_oei_margin": 0.21405827674322409
+        },
+        {
+          "design_id": "diag_nominal_full_cost_005",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3662227014026044,
+          "verified_range_km": 101.6618015750046,
+          "domestic_bom_cost_usd": 5058.0,
+          "cold_oei_margin": -0.2820000000000001
+        },
+        {
+          "design_id": "diag_nominal_full_cost_006",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.17922351279313603,
+          "verified_range_km": 56.30497166802826,
+          "domestic_bom_cost_usd": 5319.6,
+          "cold_oei_margin": -0.6352887955690256
+        },
+        {
+          "design_id": "diag_nominal_full_cost_007",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5860818356088089,
+          "verified_range_km": 136.5488286186317,
+          "domestic_bom_cost_usd": 4453.5,
+          "cold_oei_margin": -0.2820000000000001
+        },
+        {
+          "design_id": "diag_nominal_full_cost_008",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4882876847451996,
+          "verified_range_km": 98.42062344944644,
+          "domestic_bom_cost_usd": 4409.0,
+          "cold_oei_margin": -0.01502225476093818
+        },
+        {
+          "design_id": "diag_nominal_full_cost_009",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3552088212969949,
+          "verified_range_km": 115.54064570372553,
+          "domestic_bom_cost_usd": 5080.6,
+          "cold_oei_margin": -0.04675903897619449
+        },
+        {
+          "design_id": "diag_nominal_full_cost_010",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5400904329690869,
+          "verified_range_km": 128.14855856281218,
+          "domestic_bom_cost_usd": 3063.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_nominal_full_cost_011",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3487464889228758,
+          "verified_range_km": 167.9660781938888,
+          "domestic_bom_cost_usd": 4715.4,
+          "cold_oei_margin": -0.17057754815022214
+        },
+        {
+          "design_id": "diag_nominal_full_cost_012",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6547812701494593,
+          "verified_range_km": 172.28572140143956,
+          "domestic_bom_cost_usd": 4182.0,
+          "cold_oei_margin": 0.11870901775989019
+        },
+        {
+          "design_id": "diag_nominal_full_cost_013",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.39709749463109034,
+          "verified_range_km": 199.59641673301772,
+          "domestic_bom_cost_usd": 4149.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_nominal_full_cost_014",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.10650818752385305,
+          "verified_range_km": 103.9663924625201,
+          "domestic_bom_cost_usd": 3005.0,
+          "cold_oei_margin": -0.6076150826832943
+        },
+        {
+          "design_id": "diag_nominal_full_cost_015",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.22707039922733685,
+          "verified_range_km": 82.78202762578901,
+          "domestic_bom_cost_usd": 4703.0,
+          "cold_oei_margin": 0.056935693766143915
+        },
+        {
+          "design_id": "diag_nominal_full_cost_016",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.19886764285302264,
+          "verified_range_km": 161.1369637683821,
+          "domestic_bom_cost_usd": 5379.0,
+          "cold_oei_margin": 0.1374398834556835
+        },
+        {
+          "design_id": "diag_nominal_full_cost_017",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3967019486279767,
+          "verified_range_km": 184.6509829071573,
+          "domestic_bom_cost_usd": 4394.0,
+          "cold_oei_margin": 0.10925585940271958
+        },
+        {
+          "design_id": "diag_nominal_full_cost_018",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.1336244477380461,
+          "verified_range_km": 167.1268690310556,
+          "domestic_bom_cost_usd": 5943.0,
+          "cold_oei_margin": -0.10043657524362218
+        },
+        {
+          "design_id": "diag_nominal_full_cost_019",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 120.54076662085957,
+          "domestic_bom_cost_usd": 4604.6,
+          "cold_oei_margin": 0.09562132895789296
+        },
+        {
+          "design_id": "diag_nominal_full_cost_020",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7781402378493709,
+          "verified_range_km": 77.37087527372097,
+          "domestic_bom_cost_usd": 3711.0,
+          "cold_oei_margin": 0.0539016185922253
+        },
+        {
+          "design_id": "diag_nominal_full_cost_021",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.20101871466380744,
+          "verified_range_km": 103.99311964590693,
+          "domestic_bom_cost_usd": 3647.0,
+          "cold_oei_margin": 0.05289966175363353
+        },
+        {
+          "design_id": "diag_nominal_full_cost_022",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.03695492465982255,
+          "verified_range_km": 104.63633073073404,
+          "domestic_bom_cost_usd": 5523.0,
+          "cold_oei_margin": 0.12274393342446302
+        },
+        {
+          "design_id": "diag_nominal_full_cost_023",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6266029481053466,
+          "verified_range_km": 73.0605588071649,
+          "domestic_bom_cost_usd": 2927.0,
+          "cold_oei_margin": -0.27999999999999997
+        },
+        {
+          "design_id": "diag_nominal_full_cost_024",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3854765745304235,
+          "verified_range_km": 129.9053105634901,
+          "domestic_bom_cost_usd": 4259.0,
+          "cold_oei_margin": -0.26580073840471846
+        },
+        {
+          "design_id": "diag_nominal_full_cost_025",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.09930658414781135,
+          "verified_range_km": 92.67761654312577,
+          "domestic_bom_cost_usd": 2155.6,
+          "cold_oei_margin": 0.02613331161784509
+        },
+        {
+          "design_id": "diag_nominal_full_cost_026",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7343947735401741,
+          "verified_range_km": 78.89723461470744,
+          "domestic_bom_cost_usd": 3847.0,
+          "cold_oei_margin": -0.28
+        },
+        {
+          "design_id": "diag_nominal_full_cost_027",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6356196979353044,
+          "verified_range_km": 77.58740202421983,
+          "domestic_bom_cost_usd": 6342.6,
+          "cold_oei_margin": 0.1277491277848421
+        },
+        {
+          "design_id": "diag_nominal_full_cost_028",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.20693093677691934,
+          "verified_range_km": 83.27761746124266,
+          "domestic_bom_cost_usd": 3186.4,
+          "cold_oei_margin": -0.06369966966064643
+        },
+        {
+          "design_id": "diag_nominal_full_cost_029",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.13926479340959388,
+          "verified_range_km": 95.6921622299431,
+          "domestic_bom_cost_usd": 5095.0,
+          "cold_oei_margin": -0.38127455700245555
+        },
+        {
+          "design_id": "diag_nominal_full_cost_030",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -3.0,
+          "verified_range_km": 155.45430597293438,
+          "domestic_bom_cost_usd": 4625.0,
+          "cold_oei_margin": -0.008165821250564516
+        },
+        {
+          "design_id": "diag_nominal_full_cost_031",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 91.2091388604303,
+          "domestic_bom_cost_usd": 4465.0,
+          "cold_oei_margin": 0.15211300369816969
+        },
+        {
+          "design_id": "diag_nominal_full_cost_032",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4219063861310275,
+          "verified_range_km": 100.66709379021239,
+          "domestic_bom_cost_usd": 5627.0,
+          "cold_oei_margin": 0.18342508793088327
+        },
+        {
+          "design_id": "diag_nominal_full_cost_033",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5029118734211143,
+          "verified_range_km": 78.22621874838127,
+          "domestic_bom_cost_usd": 2645.0,
+          "cold_oei_margin": -0.28911681387622573
+        },
+        {
+          "design_id": "diag_nominal_full_cost_034",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.39107779486823374,
+          "verified_range_km": 101.2168881329625,
+          "domestic_bom_cost_usd": 1945.5,
+          "cold_oei_margin": -0.15266976510277416
+        },
+        {
+          "design_id": "diag_nominal_full_cost_035",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6447136460020075,
+          "verified_range_km": 195.12917707281494,
+          "domestic_bom_cost_usd": 3525.0,
+          "cold_oei_margin": -0.05182311310156536
+        },
+        {
+          "design_id": "diag_nominal_full_cost_036",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.25634659114611297,
+          "verified_range_km": 107.30415810952766,
+          "domestic_bom_cost_usd": 4535.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_nominal_full_cost_037",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4061207985031082,
+          "verified_range_km": 177.71241317432197,
+          "domestic_bom_cost_usd": 6277.5,
+          "cold_oei_margin": -0.282
+        },
+        {
+          "design_id": "diag_nominal_full_cost_038",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7975009857468478,
+          "verified_range_km": 182.6473198626314,
+          "domestic_bom_cost_usd": 5095.0,
+          "cold_oei_margin": -0.037834213144289634
+        },
+        {
+          "design_id": "diag_nominal_full_cost_039",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.30646024196282723,
+          "verified_range_km": 125.99572010092021,
+          "domestic_bom_cost_usd": 3317.0,
+          "cold_oei_margin": 0.03613045513372519
+        },
+        {
+          "design_id": "diag_nominal_full_cost_040",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8397597349371893,
+          "verified_range_km": 138.1160133826155,
+          "domestic_bom_cost_usd": 4611.0,
+          "cold_oei_margin": -0.32137058328153995
+        },
+        {
+          "design_id": "diag_nominal_full_cost_041",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.2574923947268422,
+          "verified_range_km": 53.85070683066443,
+          "domestic_bom_cost_usd": 4331.2,
+          "cold_oei_margin": -0.6407090645590495
+        },
+        {
+          "design_id": "diag_nominal_full_cost_042",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7840571953709002,
+          "verified_range_km": 87.36951474049808,
+          "domestic_bom_cost_usd": 3899.8,
+          "cold_oei_margin": 0.09818492481371806
+        },
+        {
+          "design_id": "diag_nominal_full_cost_043",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8393926591499679,
+          "verified_range_km": 141.10069589032852,
+          "domestic_bom_cost_usd": 4291.0,
+          "cold_oei_margin": -0.025813353912927776
+        },
+        {
+          "design_id": "diag_nominal_full_cost_044",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.35235680756358134,
+          "verified_range_km": 111.37567336336235,
+          "domestic_bom_cost_usd": 4493.0,
+          "cold_oei_margin": 0.035824679401790384
+        },
+        {
+          "design_id": "diag_nominal_full_cost_045",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.22561970358820388,
+          "verified_range_km": 111.13593505834642,
+          "domestic_bom_cost_usd": 4755.0,
+          "cold_oei_margin": -0.3546196440722725
+        },
+        {
+          "design_id": "diag_nominal_full_cost_046",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.2811282643743326,
+          "verified_range_km": 139.24173219284089,
+          "domestic_bom_cost_usd": 5234.2,
+          "cold_oei_margin": 0.14363024759219628
+        },
+        {
+          "design_id": "diag_nominal_full_cost_047",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3883298013687707,
+          "verified_range_km": 147.11995569980127,
+          "domestic_bom_cost_usd": 3209.0,
+          "cold_oei_margin": 0.1908961254225005
+        },
+        {
+          "design_id": "diag_nominal_full_cost_048",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7044047667546124,
+          "verified_range_km": 93.97404161703965,
+          "domestic_bom_cost_usd": 4116.0,
+          "cold_oei_margin": -0.28
+        },
+        {
+          "design_id": "diag_nominal_full_cost_049",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 93.82152735719819,
+          "domestic_bom_cost_usd": 7505.6,
+          "cold_oei_margin": 0.16522866130052097
+        }
+      ]
+    },
+    "ndaa_allied": {
+      "n_samples": 50,
+      "tier_l_feasible_count": 42,
+      "tier_l_feasibility_rate": 0.84,
+      "resolved_violation_count": 8,
+      "unresolved_numerical_count": 0,
+      "compat_ok_count": 42,
+      "compat_ok_rate": 0.84,
+      "hypervolume_raw": 14564.875227570821,
+      "hypervolume_norm": 0.02022899337162614,
+      "unique_sku_tuples": 46,
+      "unique_feasible_sku_tuples": 38,
+      "diversity_x_norm_pairwise_l2": 1.737560778883102,
+      "diversity_geom_std_mean": 0.2816948427508795,
+      "feasible_objectives": {
+        "verified_range_km": {
+          "min": 47.38897870695153,
+          "median": 109.10141841788004,
+          "mean": 115.82631020254931,
+          "max": 245.8401256890093
+        },
+        "domestic_bom_cost_usd": {
+          "min": 3740.0,
+          "median": 5730.3,
+          "mean": 5416.945238095238,
+          "max": 6845.0
+        },
+        "cold_oei_margin": {
+          "min": -0.5950513014022915,
+          "median": 0.014924182440948574,
+          "mean": -0.055841301505919094,
+          "max": 0.19609256070000544
+        }
+      },
+      "failure_breakdown": {
+        "constraint_violation_counts": {
+          "compat_violation_count": 8
+        },
+        "worst_constraint_counts": {
+          "compat_violation_count": 8
+        },
+        "geometry_or_struct_failed_designs": 0,
+        "electrothermal_or_oei_failed_designs": 0,
+        "compat_failed_designs": 8
+      },
+      "telemetry": {
+        "ode_latency_ms": 317.3811550368555,
+        "total_latency_ms": 373.8477250444703,
+        "nfe_total": 80,
+        "nfe_reduction_frac": 0.2
+      },
+      "points": [
+        {
+          "design_id": "diag_ndaa_allied_cost_000",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7792523531056489,
+          "verified_range_km": 93.28907545054389,
+          "domestic_bom_cost_usd": 6627.0,
+          "cold_oei_margin": 0.10446232298214272
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_001",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.16386902426076516,
+          "verified_range_km": 201.83918257067648,
+          "domestic_bom_cost_usd": 6845.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_002",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4184146442465959,
+          "verified_range_km": 123.39698501164926,
+          "domestic_bom_cost_usd": 6227.0,
+          "cold_oei_margin": 0.09537727988033459
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_003",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -3.0,
+          "verified_range_km": 109.11196836551575,
+          "domestic_bom_cost_usd": 4487.0,
+          "cold_oei_margin": 0.15835327879543387
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_004",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 131.80451407214875,
+          "domestic_bom_cost_usd": 5644.0,
+          "cold_oei_margin": -0.282
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_005",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5493260598578521,
+          "verified_range_km": 61.963581700030915,
+          "domestic_bom_cost_usd": 4190.0,
+          "cold_oei_margin": -0.28
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_006",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5240610119101816,
+          "verified_range_km": 142.54401178095745,
+          "domestic_bom_cost_usd": 6467.0,
+          "cold_oei_margin": 0.09188902706766662
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_007",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7043833738375007,
+          "verified_range_km": 169.76587035718575,
+          "domestic_bom_cost_usd": 4745.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_008",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.35807455997447735,
+          "verified_range_km": 95.3396061512675,
+          "domestic_bom_cost_usd": 4515.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_009",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.2659213251286772,
+          "verified_range_km": 83.49504257188453,
+          "domestic_bom_cost_usd": 4234.0,
+          "cold_oei_margin": 0.014653779556185213
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_010",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7329729386006051,
+          "verified_range_km": 81.3481084437347,
+          "domestic_bom_cost_usd": 4259.0,
+          "cold_oei_margin": 0.05707517419684744
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_011",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.05511831527661286,
+          "verified_range_km": 77.69621302945723,
+          "domestic_bom_cost_usd": 5762.6,
+          "cold_oei_margin": 0.08408934713967789
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_012",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.1599085797671833,
+          "verified_range_km": 124.32122904464322,
+          "domestic_bom_cost_usd": 6403.6,
+          "cold_oei_margin": 0.07665926522049395
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_013",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6057558892980864,
+          "verified_range_km": 105.70700381138096,
+          "domestic_bom_cost_usd": 6485.0,
+          "cold_oei_margin": -0.0060416521134747355
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_014",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 94.11104083953518,
+          "domestic_bom_cost_usd": 3809.0,
+          "cold_oei_margin": -0.02000892807095056
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_015",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.542396686019839,
+          "verified_range_km": 175.2090671417254,
+          "domestic_bom_cost_usd": 6713.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_016",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 125.12650233449898,
+          "domestic_bom_cost_usd": 5685.0,
+          "cold_oei_margin": -0.3719513442500075
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_017",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.42477407128442124,
+          "verified_range_km": 109.6090068431601,
+          "domestic_bom_cost_usd": 4355.0,
+          "cold_oei_margin": -0.08432246501552132
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_018",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3985883678454485,
+          "verified_range_km": 137.6012379942186,
+          "domestic_bom_cost_usd": 4267.0,
+          "cold_oei_margin": 0.0669823615870184
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_019",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.21699584210004447,
+          "verified_range_km": 102.09595557430696,
+          "domestic_bom_cost_usd": 5770.6,
+          "cold_oei_margin": 0.12560189723693932
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_020",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5227353889968256,
+          "verified_range_km": 79.1831987944654,
+          "domestic_bom_cost_usd": 4455.8,
+          "cold_oei_margin": 0.09998590956657573
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_021",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5659089271922184,
+          "verified_range_km": 186.81641210505757,
+          "domestic_bom_cost_usd": 6370.0,
+          "cold_oei_margin": 0.042576522106426144
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_022",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3310415527766907,
+          "verified_range_km": 133.57364032174365,
+          "domestic_bom_cost_usd": 6827.0,
+          "cold_oei_margin": 0.1069260553970807
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_023",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4076818579113784,
+          "verified_range_km": 133.2061375999065,
+          "domestic_bom_cost_usd": 4593.0,
+          "cold_oei_margin": -0.2820000000000001
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_024",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5026414013429928,
+          "verified_range_km": 152.11965690130205,
+          "domestic_bom_cost_usd": 4834.0,
+          "cold_oei_margin": 0.08655656390002207
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_025",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.05773942423770535,
+          "verified_range_km": 177.24750013839335,
+          "domestic_bom_cost_usd": 4150.0,
+          "cold_oei_margin": 0.015194585325711935
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_026",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7671396483274264,
+          "verified_range_km": 109.01268404607582,
+          "domestic_bom_cost_usd": 4378.0,
+          "cold_oei_margin": 0.04637780968730141
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_027",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4398777757929778,
+          "verified_range_km": 81.95578683975421,
+          "domestic_bom_cost_usd": 4197.5,
+          "cold_oei_margin": -0.12579064462896616
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_028",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3709969973654765,
+          "verified_range_km": 90.31881920954167,
+          "domestic_bom_cost_usd": 5789.0,
+          "cold_oei_margin": 0.09049995954565133
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_029",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.22911232849011753,
+          "verified_range_km": 47.38897870695153,
+          "domestic_bom_cost_usd": 4271.0,
+          "cold_oei_margin": -0.08403417750435101
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_030",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6397638735024583,
+          "verified_range_km": 124.05888422328489,
+          "domestic_bom_cost_usd": 6374.6,
+          "cold_oei_margin": 0.06194121364845469
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_031",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.1812284904644919,
+          "verified_range_km": 145.62803826845547,
+          "domestic_bom_cost_usd": 4730.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_032",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3570365339896398,
+          "verified_range_km": 125.23624406025714,
+          "domestic_bom_cost_usd": 5794.6,
+          "cold_oei_margin": 0.002515334304227963
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_033",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.14775673357251407,
+          "verified_range_km": 164.78028409652833,
+          "domestic_bom_cost_usd": 6149.0,
+          "cold_oei_margin": -0.203248868669273
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_034",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6012027262155464,
+          "verified_range_km": 66.0158868684665,
+          "domestic_bom_cost_usd": 3740.0,
+          "cold_oei_margin": -0.28
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_035",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.49296340508316094,
+          "verified_range_km": 127.10955511784914,
+          "domestic_bom_cost_usd": 5604.6,
+          "cold_oei_margin": -0.009738412699258419
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_036",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7505475243053698,
+          "verified_range_km": 89.81593937148654,
+          "domestic_bom_cost_usd": 5802.6,
+          "cold_oei_margin": 0.06479377338450636
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_037",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.16253775877514656,
+          "verified_range_km": 78.6485666643767,
+          "domestic_bom_cost_usd": 4289.0,
+          "cold_oei_margin": 0.035447429065845026
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_038",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.27602289660645485,
+          "verified_range_km": 109.19015278968428,
+          "domestic_bom_cost_usd": 4750.0,
+          "cold_oei_margin": -0.34344896761553617
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_039",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 134.03226115565175,
+          "domestic_bom_cost_usd": 6474.0,
+          "cold_oei_margin": -0.2992540034547202
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_040",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.268570588995685,
+          "verified_range_km": 54.86026035166105,
+          "domestic_bom_cost_usd": 6406.0,
+          "cold_oei_margin": -0.5950513014022915
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_041",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5960615104719541,
+          "verified_range_km": 105.99537886575682,
+          "domestic_bom_cost_usd": 5018.0,
+          "cold_oei_margin": -0.2820000000000001
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_042",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4726202697505911,
+          "verified_range_km": 110.59554126393007,
+          "domestic_bom_cost_usd": 6507.0,
+          "cold_oei_margin": -0.02244073604883212
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_043",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8053669319340202,
+          "verified_range_km": 60.915418303515736,
+          "domestic_bom_cost_usd": 6574.0,
+          "cold_oei_margin": 0.19609256070000544
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_044",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.19448487225026553,
+          "verified_range_km": 96.45509363325547,
+          "domestic_bom_cost_usd": 5810.6,
+          "cold_oei_margin": 0.09666042645280051
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_045",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 90.24361897051031,
+          "domestic_bom_cost_usd": 4441.0,
+          "cold_oei_margin": -0.2799999999999999
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_046",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 133.3751276732668,
+          "domestic_bom_cost_usd": 5212.0,
+          "cold_oei_margin": -0.32730343554718694
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_047",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.46586245898882905,
+          "verified_range_km": 83.51566679953882,
+          "domestic_bom_cost_usd": 6532.6,
+          "cold_oei_margin": 0.033135130439332625
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_048",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8840252900672212,
+          "verified_range_km": 245.8401256890093,
+          "domestic_bom_cost_usd": 5698.0,
+          "cold_oei_margin": -0.03271116594234537
+        },
+        {
+          "design_id": "diag_ndaa_allied_cost_049",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 185.5008389452984,
+          "domestic_bom_cost_usd": 4923.0,
+          "cold_oei_margin": -0.28200000000000003
+        }
+      ]
+    },
+    "interior_hole": {
+      "n_samples": 50,
+      "tier_l_feasible_count": 39,
+      "tier_l_feasibility_rate": 0.78,
+      "resolved_violation_count": 11,
+      "unresolved_numerical_count": 0,
+      "compat_ok_count": 41,
+      "compat_ok_rate": 0.82,
+      "hypervolume_raw": 52469.35612318927,
+      "hypervolume_norm": 0.07287410572665176,
+      "unique_sku_tuples": 50,
+      "unique_feasible_sku_tuples": 39,
+      "diversity_x_norm_pairwise_l2": 1.7401000516218494,
+      "diversity_geom_std_mean": 0.2792610499941832,
+      "feasible_objectives": {
+        "verified_range_km": {
+          "min": 45.003068238712174,
+          "median": 111.28757804642579,
+          "mean": 113.0390669807478,
+          "max": 218.1017546648684
+        },
+        "domestic_bom_cost_usd": {
+          "min": 1870.2,
+          "median": 5160.0,
+          "mean": 4880.6051282051285,
+          "max": 6812.8
+        },
+        "cold_oei_margin": {
+          "min": -0.497337765163473,
+          "median": 0.002774215109412889,
+          "mean": -0.04056637908206762,
+          "max": 0.263823909493555
+        }
+      },
+      "failure_breakdown": {
+        "constraint_violation_counts": {
+          "compat_violation_count": 9,
+          "oei_c_rate_margin_a": 1,
+          "stall_cl_margin": 1
+        },
+        "worst_constraint_counts": {
+          "compat_violation_count": 9,
+          "oei_c_rate_margin_a": 1,
+          "stall_cl_margin": 1
+        },
+        "geometry_or_struct_failed_designs": 1,
+        "electrothermal_or_oei_failed_designs": 1,
+        "compat_failed_designs": 9
+      },
+      "telemetry": {
+        "ode_latency_ms": 293.2319370447658,
+        "total_latency_ms": 344.9841260444373,
+        "nfe_total": 80,
+        "nfe_reduction_frac": 0.2
+      },
+      "points": [
+        {
+          "design_id": "diag_interior_hole_cost_000",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7722879583698514,
+          "verified_range_km": 167.59151673938607,
+          "domestic_bom_cost_usd": 6083.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_interior_hole_cost_001",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.08234640534050328,
+          "verified_range_km": 150.1901170411719,
+          "domestic_bom_cost_usd": 5555.6,
+          "cold_oei_margin": 0.18816992979137695
+        },
+        {
+          "design_id": "diag_interior_hole_cost_002",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4528432661302034,
+          "verified_range_km": 146.25891868260456,
+          "domestic_bom_cost_usd": 5250.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_interior_hole_cost_003",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.32186585275253066,
+          "verified_range_km": 111.28757804642579,
+          "domestic_bom_cost_usd": 4505.0,
+          "cold_oei_margin": -0.024548714448730635
+        },
+        {
+          "design_id": "diag_interior_hole_cost_004",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4288070847954842,
+          "verified_range_km": 76.8822197489377,
+          "domestic_bom_cost_usd": 3904.0,
+          "cold_oei_margin": 0.035725303343066915
+        },
+        {
+          "design_id": "diag_interior_hole_cost_005",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 166.51105756480263,
+          "domestic_bom_cost_usd": 3837.5,
+          "cold_oei_margin": -0.04386692738234217
+        },
+        {
+          "design_id": "diag_interior_hole_cost_006",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.9140663105576913,
+          "verified_range_km": 81.63364299883679,
+          "domestic_bom_cost_usd": 4170.0,
+          "cold_oei_margin": 0.20984948905541898
+        },
+        {
+          "design_id": "diag_interior_hole_cost_007",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 93.16392682004167,
+          "domestic_bom_cost_usd": 5595.8,
+          "cold_oei_margin": -0.19467457423267917
+        },
+        {
+          "design_id": "diag_interior_hole_cost_008",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.1727623876431906,
+          "verified_range_km": 95.0170728069266,
+          "domestic_bom_cost_usd": 4977.0,
+          "cold_oei_margin": 0.12414226147945762
+        },
+        {
+          "design_id": "diag_interior_hole_cost_009",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.7716746104219354,
+          "verified_range_km": 117.39377214839249,
+          "domestic_bom_cost_usd": 6071.4,
+          "cold_oei_margin": 0.2068453698520912
+        },
+        {
+          "design_id": "diag_interior_hole_cost_010",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 174.5723586501556,
+          "domestic_bom_cost_usd": 4842.6,
+          "cold_oei_margin": 0.07166493382084776
+        },
+        {
+          "design_id": "diag_interior_hole_cost_011",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 141.73161878468628,
+          "domestic_bom_cost_usd": 4979.0,
+          "cold_oei_margin": -0.282
+        },
+        {
+          "design_id": "diag_interior_hole_cost_012",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.41369238829826716,
+          "verified_range_km": 111.79960218585063,
+          "domestic_bom_cost_usd": 2684.0,
+          "cold_oei_margin": -0.3066825039795141
+        },
+        {
+          "design_id": "diag_interior_hole_cost_013",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.48885737866764545,
+          "verified_range_km": 146.90765351371041,
+          "domestic_bom_cost_usd": 6277.0,
+          "cold_oei_margin": -0.08211420399494355
+        },
+        {
+          "design_id": "diag_interior_hole_cost_014",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.44847673254198384,
+          "verified_range_km": 50.786616755505165,
+          "domestic_bom_cost_usd": 2200.6,
+          "cold_oei_margin": 0.11802019277420628
+        },
+        {
+          "design_id": "diag_interior_hole_cost_015",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6944159833988806,
+          "verified_range_km": 106.33761020303426,
+          "domestic_bom_cost_usd": 4913.0,
+          "cold_oei_margin": -0.06544700119182266
+        },
+        {
+          "design_id": "diag_interior_hole_cost_016",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8682987031928207,
+          "verified_range_km": 89.29392261552131,
+          "domestic_bom_cost_usd": 4044.4,
+          "cold_oei_margin": 0.030902174709677866
+        },
+        {
+          "design_id": "diag_interior_hole_cost_017",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5986224523754146,
+          "verified_range_km": 81.06551675205421,
+          "domestic_bom_cost_usd": 1870.2,
+          "cold_oei_margin": 0.13851785982411288
+        },
+        {
+          "design_id": "diag_interior_hole_cost_018",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 79.2623559384366,
+          "domestic_bom_cost_usd": 4659.0,
+          "cold_oei_margin": 0.12616727987063578
+        },
+        {
+          "design_id": "diag_interior_hole_cost_019",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.19123891838465085,
+          "verified_range_km": 119.74451321608198,
+          "domestic_bom_cost_usd": 6182.6,
+          "cold_oei_margin": -0.2535206169547962
+        },
+        {
+          "design_id": "diag_interior_hole_cost_020",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.4987414851601244,
+          "verified_range_km": 100.92237338433202,
+          "domestic_bom_cost_usd": 3088.0,
+          "cold_oei_margin": 0.23114261676358958
+        },
+        {
+          "design_id": "diag_interior_hole_cost_021",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.20892446950909402,
+          "verified_range_km": 120.21879136833263,
+          "domestic_bom_cost_usd": 5308.6,
+          "cold_oei_margin": 0.263823909493555
+        },
+        {
+          "design_id": "diag_interior_hole_cost_022",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5901446660624288,
+          "verified_range_km": 46.82840048546801,
+          "domestic_bom_cost_usd": 2652.0,
+          "cold_oei_margin": 0.11422758485341149
+        },
+        {
+          "design_id": "diag_interior_hole_cost_023",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 148.05872206151068,
+          "domestic_bom_cost_usd": 5662.0,
+          "cold_oei_margin": -0.2403404562114185
+        },
+        {
+          "design_id": "diag_interior_hole_cost_024",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 1.0919163424734817,
+          "verified_range_km": 75.94580995716787,
+          "domestic_bom_cost_usd": 5652.6,
+          "cold_oei_margin": 0.1621086129278348
+        },
+        {
+          "design_id": "diag_interior_hole_cost_025",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.054121469792638946,
+          "verified_range_km": 53.65224949720825,
+          "domestic_bom_cost_usd": 2572.0,
+          "cold_oei_margin": -0.6288315592086782
+        },
+        {
+          "design_id": "diag_interior_hole_cost_026",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6513897679678194,
+          "verified_range_km": 127.47045329761711,
+          "domestic_bom_cost_usd": 6000.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_interior_hole_cost_027",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.2747632503167526,
+          "verified_range_km": 64.9843221777282,
+          "domestic_bom_cost_usd": 4501.8,
+          "cold_oei_margin": -0.44355702780001327
+        },
+        {
+          "design_id": "diag_interior_hole_cost_028",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5389549170889879,
+          "verified_range_km": 151.62886316022357,
+          "domestic_bom_cost_usd": 5160.0,
+          "cold_oei_margin": 0.07976271256056976
+        },
+        {
+          "design_id": "diag_interior_hole_cost_029",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6205138894994334,
+          "verified_range_km": 182.6824352902172,
+          "domestic_bom_cost_usd": 3321.0,
+          "cold_oei_margin": 0.0037558665041839846
+        },
+        {
+          "design_id": "diag_interior_hole_cost_030",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.6419379433820283,
+          "verified_range_km": 120.73968117854662,
+          "domestic_bom_cost_usd": 4716.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_interior_hole_cost_031",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8730956862904364,
+          "verified_range_km": 163.639069862628,
+          "domestic_bom_cost_usd": 4723.0,
+          "cold_oei_margin": 0.06035119096994312
+        },
+        {
+          "design_id": "diag_interior_hole_cost_032",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.031097706039746598,
+          "verified_range_km": 65.61664877233844,
+          "domestic_bom_cost_usd": 6572.6,
+          "cold_oei_margin": 0.23671295509933615
+        },
+        {
+          "design_id": "diag_interior_hole_cost_033",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 118.73876711788228,
+          "domestic_bom_cost_usd": 6112.0,
+          "cold_oei_margin": 0.18905967917794939
+        },
+        {
+          "design_id": "diag_interior_hole_cost_034",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5585623208025499,
+          "verified_range_km": 88.29918143956559,
+          "domestic_bom_cost_usd": 6812.8,
+          "cold_oei_margin": -0.3157654565530178
+        },
+        {
+          "design_id": "diag_interior_hole_cost_035",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5573323616503785,
+          "verified_range_km": 218.1017546648684,
+          "domestic_bom_cost_usd": 5222.0,
+          "cold_oei_margin": 0.2089933505662297
+        },
+        {
+          "design_id": "diag_interior_hole_cost_036",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.18814031093929656,
+          "verified_range_km": 110.56218970993953,
+          "domestic_bom_cost_usd": 5643.4,
+          "cold_oei_margin": 0.07552797974131542
+        },
+        {
+          "design_id": "diag_interior_hole_cost_037",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.32971925773962424,
+          "verified_range_km": 137.5292311158407,
+          "domestic_bom_cost_usd": 6014.6,
+          "cold_oei_margin": -0.2182153992266727
+        },
+        {
+          "design_id": "diag_interior_hole_cost_038",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 143.99319956031587,
+          "domestic_bom_cost_usd": 4928.0,
+          "cold_oei_margin": 0.2531153194505047
+        },
+        {
+          "design_id": "diag_interior_hole_cost_039",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.5815366098708467,
+          "verified_range_km": 45.003068238712174,
+          "domestic_bom_cost_usd": 3171.0,
+          "cold_oei_margin": -0.04231085825382254
+        },
+        {
+          "design_id": "diag_interior_hole_cost_040",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.8748898808961421,
+          "verified_range_km": 122.52361935242548,
+          "domestic_bom_cost_usd": 5101.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_interior_hole_cost_041",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.54322159525485,
+          "verified_range_km": 84.54963883014037,
+          "domestic_bom_cost_usd": 5189.0,
+          "cold_oei_margin": -0.037561050116967226
+        },
+        {
+          "design_id": "diag_interior_hole_cost_042",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3484763333704549,
+          "verified_range_km": 102.48494124841376,
+          "domestic_bom_cost_usd": 6354.0,
+          "cold_oei_margin": 0.20370284075609363
+        },
+        {
+          "design_id": "diag_interior_hole_cost_043",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.536312348577313,
+          "verified_range_km": 85.00210420833484,
+          "domestic_bom_cost_usd": 5727.4,
+          "cold_oei_margin": 0.002774215109412889
+        },
+        {
+          "design_id": "diag_interior_hole_cost_044",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.27107325033631324,
+          "verified_range_km": 139.9166644274122,
+          "domestic_bom_cost_usd": 5959.0,
+          "cold_oei_margin": -0.282
+        },
+        {
+          "design_id": "diag_interior_hole_cost_045",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.3625859413587312,
+          "verified_range_km": 95.76416963049451,
+          "domestic_bom_cost_usd": 6025.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_interior_hole_cost_046",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.13788128704590463,
+          "verified_range_km": 143.09579805702262,
+          "domestic_bom_cost_usd": 4546.0,
+          "cold_oei_margin": -0.497337765163473
+        },
+        {
+          "design_id": "diag_interior_hole_cost_047",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.0,
+          "verified_range_km": 92.65712723571265,
+          "domestic_bom_cost_usd": 7790.4,
+          "cold_oei_margin": 0.0953261877049103
+        },
+        {
+          "design_id": "diag_interior_hole_cost_048",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 1.0445462081456056,
+          "verified_range_km": 64.86785117711712,
+          "domestic_bom_cost_usd": 6342.6,
+          "cold_oei_margin": 0.2349068158649672
+        },
+        {
+          "design_id": "diag_interior_hole_cost_049",
+          "status": "RESOLVED_PASS",
+          "compat_ok": true,
+          "m_safe": 0.28131550345209677,
+          "verified_range_km": 163.5729265321765,
+          "domestic_bom_cost_usd": 4425.0,
+          "cold_oei_margin": -0.014278463457378906
+        }
+      ]
+    }
+  },
+  "stress_regimes_diagnostic": {
+    "combined_allied_interior_cold20": {
+      "n_samples": 50,
+      "tier_l_feasible_count": 0,
+      "tier_l_feasibility_rate": 0.0,
+      "resolved_violation_count": 50,
+      "unresolved_numerical_count": 0,
+      "compat_ok_count": 43,
+      "compat_ok_rate": 0.86,
+      "hypervolume_raw": 0.0,
+      "hypervolume_norm": 0.0,
+      "unique_sku_tuples": 45,
+      "unique_feasible_sku_tuples": 0,
+      "diversity_x_norm_pairwise_l2": 1.6468455605317094,
+      "diversity_geom_std_mean": 0.2684566068932684,
+      "feasible_objectives": {
+        "verified_range_km": null,
+        "domestic_bom_cost_usd": null,
+        "cold_oei_margin": null
+      },
+      "failure_breakdown": {
+        "constraint_violation_counts": {
+          "oei_voltage_collapse_margin_w": 50,
+          "oei_v_cutoff_margin_v": 50,
+          "compat_violation_count": 7,
+          "mass_excess_kg": 2,
+          "esc_current_margin_a": 2
+        },
+        "worst_constraint_counts": {
+          "oei_v_cutoff_margin_v": 46,
+          "compat_violation_count": 4
+        },
+        "geometry_or_struct_failed_designs": 2,
+        "electrothermal_or_oei_failed_designs": 50,
+        "compat_failed_designs": 7
+      },
+      "telemetry": {
+        "ode_latency_ms": 291.2831020075828,
+        "total_latency_ms": 343.05129101267084,
+        "nfe_total": 80,
+        "nfe_reduction_frac": 0.2
+      },
+      "points": [
+        {
+          "design_id": "diag_stress_cold20_000",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 131.99506902779314,
+          "domestic_bom_cost_usd": 5367.0,
+          "cold_oei_margin": 0.029329613132320985
+        },
+        {
+          "design_id": "diag_stress_cold20_001",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7050000000000001,
+          "verified_range_km": 140.06649585201203,
+          "domestic_bom_cost_usd": 4690.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_stress_cold20_002",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.05,
+          "verified_range_km": 90.41407341650353,
+          "domestic_bom_cost_usd": 5349.0,
+          "cold_oei_margin": 0.05894804142772121
+        },
+        {
+          "design_id": "diag_stress_cold20_003",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 113.98458220109661,
+          "domestic_bom_cost_usd": 6627.0,
+          "cold_oei_margin": 0.1344271497771093
+        },
+        {
+          "design_id": "diag_stress_cold20_004",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 95.67691037286481,
+          "domestic_bom_cost_usd": 4497.8,
+          "cold_oei_margin": 0.1085091029717546
+        },
+        {
+          "design_id": "diag_stress_cold20_005",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 116.89385714957076,
+          "domestic_bom_cost_usd": 6637.0,
+          "cold_oei_margin": 0.1421919845024581
+        },
+        {
+          "design_id": "diag_stress_cold20_006",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 118.20081314258547,
+          "domestic_bom_cost_usd": 6397.0,
+          "cold_oei_margin": 0.1431397902081022
+        },
+        {
+          "design_id": "diag_stress_cold20_007",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 134.71506958118624,
+          "domestic_bom_cost_usd": 6177.0,
+          "cold_oei_margin": 0.1245656583302738
+        },
+        {
+          "design_id": "diag_stress_cold20_008",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7050000000000001,
+          "verified_range_km": 191.90982145773302,
+          "domestic_bom_cost_usd": 5170.0,
+          "cold_oei_margin": -0.013524499397987597
+        },
+        {
+          "design_id": "diag_stress_cold20_009",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8399999999999999,
+          "verified_range_km": 205.59041684252657,
+          "domestic_bom_cost_usd": 6657.0,
+          "cold_oei_margin": 0.047515895717890784
+        },
+        {
+          "design_id": "diag_stress_cold20_010",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8399999999999999,
+          "verified_range_km": 120.03527079289815,
+          "domestic_bom_cost_usd": 4885.0,
+          "cold_oei_margin": 0.09842576101613881
+        },
+        {
+          "design_id": "diag_stress_cold20_011",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 109.57450242519629,
+          "domestic_bom_cost_usd": 6244.6,
+          "cold_oei_margin": -0.07299949560951248
+        },
+        {
+          "design_id": "diag_stress_cold20_012",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 147.42035141900413,
+          "domestic_bom_cost_usd": 6827.0,
+          "cold_oei_margin": 0.08512245100604829
+        },
+        {
+          "design_id": "diag_stress_cold20_013",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 70.61259127831418,
+          "domestic_bom_cost_usd": 6572.6,
+          "cold_oei_margin": 0.1357157453946673
+        },
+        {
+          "design_id": "diag_stress_cold20_014",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 118.15919460329809,
+          "domestic_bom_cost_usd": 4604.6,
+          "cold_oei_margin": 0.08062519608084137
+        },
+        {
+          "design_id": "diag_stress_cold20_015",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8399999999999999,
+          "verified_range_km": 56.058910193410675,
+          "domestic_bom_cost_usd": 7783.2,
+          "cold_oei_margin": 0.008547958686194098
+        },
+        {
+          "design_id": "diag_stress_cold20_016",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 51.002988403475285,
+          "domestic_bom_cost_usd": 6666.0,
+          "cold_oei_margin": 0.046098962483371794
+        },
+        {
+          "design_id": "diag_stress_cold20_017",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7050000000000001,
+          "verified_range_km": 88.09604365825388,
+          "domestic_bom_cost_usd": 4835.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_stress_cold20_018",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 53.40747614526088,
+          "domestic_bom_cost_usd": 4720.0,
+          "cold_oei_margin": -0.08807305495713157
+        },
+        {
+          "design_id": "diag_stress_cold20_019",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8399999999999999,
+          "verified_range_km": 90.83487151189327,
+          "domestic_bom_cost_usd": 5734.0,
+          "cold_oei_margin": -0.16638502274108607
+        },
+        {
+          "design_id": "diag_stress_cold20_020",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 115.08447019487429,
+          "domestic_bom_cost_usd": 5144.6,
+          "cold_oei_margin": 0.1561070758320854
+        },
+        {
+          "design_id": "diag_stress_cold20_021",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 105.19043213012684,
+          "domestic_bom_cost_usd": 5834.6,
+          "cold_oei_margin": 0.11806972140271021
+        },
+        {
+          "design_id": "diag_stress_cold20_022",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.05,
+          "verified_range_km": 76.81263018911638,
+          "domestic_bom_cost_usd": 4629.0,
+          "cold_oei_margin": 0.029237160452886997
+        },
+        {
+          "design_id": "diag_stress_cold20_023",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7755000000000003,
+          "verified_range_km": 118.0052814174857,
+          "domestic_bom_cost_usd": 5327.5,
+          "cold_oei_margin": -0.12007527297049901
+        },
+        {
+          "design_id": "diag_stress_cold20_024",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.9800000000000001,
+          "verified_range_km": 109.2786664106054,
+          "domestic_bom_cost_usd": 6053.0,
+          "cold_oei_margin": -0.19950744815913382
+        },
+        {
+          "design_id": "diag_stress_cold20_025",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.9870000000000001,
+          "verified_range_km": 127.18067190309942,
+          "domestic_bom_cost_usd": 7822.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_stress_cold20_026",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 66.5033798833105,
+          "domestic_bom_cost_usd": 5341.0,
+          "cold_oei_margin": -0.6221023953299002
+        },
+        {
+          "design_id": "diag_stress_cold20_027",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8460000000000001,
+          "verified_range_km": 127.99223162590448,
+          "domestic_bom_cost_usd": 7620.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_stress_cold20_028",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 90.41136435360585,
+          "domestic_bom_cost_usd": 4650.6,
+          "cold_oei_margin": 0.09721173209466656
+        },
+        {
+          "design_id": "diag_stress_cold20_029",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -2.0,
+          "verified_range_km": 156.18278503360006,
+          "domestic_bom_cost_usd": 5443.0,
+          "cold_oei_margin": 0.0021158337550307494
+        },
+        {
+          "design_id": "diag_stress_cold20_030",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 182.43699643844332,
+          "domestic_bom_cost_usd": 6100.0,
+          "cold_oei_margin": -0.2602020214045826
+        },
+        {
+          "design_id": "diag_stress_cold20_031",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.9800000000000001,
+          "verified_range_km": 76.17992142046775,
+          "domestic_bom_cost_usd": 7573.0,
+          "cold_oei_margin": 0.10586512750179611
+        },
+        {
+          "design_id": "diag_stress_cold20_032",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7755000000000003,
+          "verified_range_km": 191.5994794782521,
+          "domestic_bom_cost_usd": 8446.0,
+          "cold_oei_margin": 0.038403517413244326
+        },
+        {
+          "design_id": "diag_stress_cold20_033",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 173.99215295522563,
+          "domestic_bom_cost_usd": 5515.0,
+          "cold_oei_margin": 0.10417296945330094
+        },
+        {
+          "design_id": "diag_stress_cold20_034",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8460000000000001,
+          "verified_range_km": 87.74674213557155,
+          "domestic_bom_cost_usd": 6631.0,
+          "cold_oei_margin": -0.28200000000000003
+        },
+        {
+          "design_id": "diag_stress_cold20_035",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 136.68218393709614,
+          "domestic_bom_cost_usd": 5023.4,
+          "cold_oei_margin": 0.2184826414042515
+        },
+        {
+          "design_id": "diag_stress_cold20_036",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7050000000000001,
+          "verified_range_km": 170.49093221279526,
+          "domestic_bom_cost_usd": 5055.0,
+          "cold_oei_margin": 0.05913534957906194
+        },
+        {
+          "design_id": "diag_stress_cold20_037",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.8399999999999999,
+          "verified_range_km": 110.05326402522158,
+          "domestic_bom_cost_usd": 4824.0,
+          "cold_oei_margin": 0.03656279153734137
+        },
+        {
+          "design_id": "diag_stress_cold20_038",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.05,
+          "verified_range_km": 78.92842919076324,
+          "domestic_bom_cost_usd": 6289.0,
+          "cold_oei_margin": 0.06595276116570081
+        },
+        {
+          "design_id": "diag_stress_cold20_039",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.9099999999999998,
+          "verified_range_km": 83.59106632175212,
+          "domestic_bom_cost_usd": 6578.5,
+          "cold_oei_margin": 0.10257111709348998
+        },
+        {
+          "design_id": "diag_stress_cold20_040",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1280000000000001,
+          "verified_range_km": 139.88512749269435,
+          "domestic_bom_cost_usd": 7403.0,
+          "cold_oei_margin": -0.05599795133959766
+        },
+        {
+          "design_id": "diag_stress_cold20_041",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.9099999999999998,
+          "verified_range_km": 94.076235696613,
+          "domestic_bom_cost_usd": 5397.8,
+          "cold_oei_margin": -0.11543313700237036
+        },
+        {
+          "design_id": "diag_stress_cold20_042",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.05,
+          "verified_range_km": 93.96822015355868,
+          "domestic_bom_cost_usd": 7484.0,
+          "cold_oei_margin": -0.06879216061825275
+        },
+        {
+          "design_id": "diag_stress_cold20_043",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 121.04417906735017,
+          "domestic_bom_cost_usd": 6467.0,
+          "cold_oei_margin": 0.04870352332286174
+        },
+        {
+          "design_id": "diag_stress_cold20_044",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 43.75216581264268,
+          "domestic_bom_cost_usd": 7436.0,
+          "cold_oei_margin": -0.6288315592086782
+        },
+        {
+          "design_id": "diag_stress_cold20_045",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": false,
+          "m_safe": -1.05,
+          "verified_range_km": 81.39377700614386,
+          "domestic_bom_cost_usd": 5329.0,
+          "cold_oei_margin": -0.0037395665532377127
+        },
+        {
+          "design_id": "diag_stress_cold20_046",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7,
+          "verified_range_km": 76.06746254146933,
+          "domestic_bom_cost_usd": 5290.0,
+          "cold_oei_margin": -0.522876685825252
+        },
+        {
+          "design_id": "diag_stress_cold20_047",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1280000000000001,
+          "verified_range_km": 131.54183879645376,
+          "domestic_bom_cost_usd": 6523.0,
+          "cold_oei_margin": 0.027478422515008916
+        },
+        {
+          "design_id": "diag_stress_cold20_048",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -1.1199999999999999,
+          "verified_range_km": 143.44621367501964,
+          "domestic_bom_cost_usd": 6467.0,
+          "cold_oei_margin": -0.14352218345782156
+        },
+        {
+          "design_id": "diag_stress_cold20_049",
+          "status": "RESOLVED_VIOLATION",
+          "compat_ok": true,
+          "m_safe": -0.7050000000000001,
+          "verified_range_km": 81.14194670880475,
+          "domestic_bom_cost_usd": 4495.0,
+          "cold_oei_margin": -0.28200000000000003
+        }
+      ]
+    }
+  },
+  "rotate_tie_policies_comparison": {
+    "nominal_full": {
+      "cost_only": {
+        "feas_rate": 0.86,
+        "compat_ok_rate": 0.92,
+        "hv_raw": 52580.66216960313,
+        "unique_sku_tuples": 50
+      },
+      "rotate_tie_policies": {
+        "feas_rate": 0.86,
+        "compat_ok_rate": 0.92,
+        "hv_raw": 52612.430158412455,
+        "unique_sku_tuples": 50
+      }
+    },
+    "ndaa_allied": {
+      "cost_only": {
+        "feas_rate": 0.84,
+        "compat_ok_rate": 0.84,
+        "hv_raw": 14564.875227570821,
+        "unique_sku_tuples": 46
+      },
+      "rotate_tie_policies": {
+        "feas_rate": 0.84,
+        "compat_ok_rate": 0.84,
+        "hv_raw": 14564.875227570821,
+        "unique_sku_tuples": 46
+      }
+    },
+    "interior_hole": {
+      "cost_only": {
+        "feas_rate": 0.78,
+        "compat_ok_rate": 0.82,
+        "hv_raw": 52469.35612318927,
+        "unique_sku_tuples": 50
+      },
+      "rotate_tie_policies": {
+        "feas_rate": 0.78,
+        "compat_ok_rate": 0.82,
+        "hv_raw": 52165.32162201297,
+        "unique_sku_tuples": 50
+      }
+    }
+  }
+}

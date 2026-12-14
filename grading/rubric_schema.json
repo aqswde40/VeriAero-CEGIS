@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0.0",
+  "competition": {
+    "name": "2027 Presidential SI (Super Intelligence) Challenge",
+    "former_name": "Presidential AI Challenge",
+    "track": "High School Trailblazer Track (Grades 9-12)",
+    "host_organization": "ORISE / ORAU",
+    "portal_urls": {
+      "main": "https://orise.orau.gov/si-challenge/index.html",
+      "requirements": "https://orise.orau.gov/si-challenge/requirements.html",
+      "rules": "https://orise.orau.gov/si-challenge/rules.html",
+      "resources": "https://orise.orau.gov/si-challenge/resources.html"
+    },
+    "help_desk_email": "AI.Challenge@science.doe.gov",
+    "regional_assignment": "Southeast (5 geographic regions)"
+  },
+  "deadlines_et": {
+    "originality_window_start": "2026-08-01",
+    "team_registration_cutoff": "2026-12-18T17:00:00-05:00",
+    "state_submission_cutoff": "2026-12-23T17:00:00-05:00",
+    "state_champions_announced": "2027-02-15",
+    "regional_judging_window": {
+      "start": "2027-03-04",
+      "end": "2027-04-08"
+    },
+    "regional_champions_announced": "2027-04-20",
+    "national_championship_finals": {
+      "start": "2027-06-06",
+      "end": "2027-06-09",
+      "location": "Washington, D.C."
+    }
+  },
+  "gatekeepers": [
+    {
+      "id": "gate_originality",
+      "name": "Originality and Creativity",
+      "type": "pre_scoring_eligibility_check",
+      "requirement": "Propose a genuinely new or unique SI technology/method rather than repackaging off-the-shelf tools or chatbot wrappers.",
+      "failure_consequence": "Moved to Standard Track or disqualified",
+      "veriaero_fulfillment": "Domain-agnostic DeepSets Catalog-Hole CFM + Dirac-0 gated ResidualGP Multi-TR ParEGO-TuRBO + Adversarial CEGIS + Multi-fidelity aerospace verification kernel."
+    },
+    {
+      "id": "gate_national_reach",
+      "name": "National Reach",
+      "type": "pre_scoring_eligibility_check",
+      "requirement": "Address a challenge or opportunity that impacts the nation broadly rather than an individual school or local community.",
+      "failure_consequence": "Moved to Standard Track or disqualified",
+      "veriaero_fulfillment": "U.S. domestic UAV supply-chain resilience under NDAA Section 848 / PRC component bans & export controls on 25 kg Group-2 VTOL platforms."
+    },
+    {
+      "id": "gate_admin_compliance",
+      "name": "Administrative, Consent, Originality & AI Disclosure",
+      "type": "compliance_disqualification_gate",
+      "rules": [
+        "U.S. citizen, U.S. national, or lawful permanent resident K-12 student",
+        "Solo team (1 member) MUST have an adult Team Leader (>= 21) who is a teacher at the student's own school",
+        "Signed Parental/Guardian Youth Consent & Media Release + Adult Consent & Media Release uploaded",
+        "100% original content created specifically for the 2027 Challenge after 2026-08-01",
+        "Complete disclosure and citation of all AI/SI tools, software libraries, datasets, and primary sources"
+      ]
+    }
+  ],
+  "total_points": 100,
+  "rubric_criteria": [
+    {
+      "id": "si_solution",
+      "name": "SI Solution",
+      "max_points": 20,
+      "standard_track_points": 20,
+      "tie_break_rank": 2,
+      "judge_focus": "Thorough explanation of how novel SI technologies apply to the challenge, architecture, methods/tools, alternative methods tried and why they failed (with evidence), and practical execution.",
+      "veriaero_evidence_paths": [
+        "src/veriaero/contracts/schema.py",
+        "src/veriaero/data_factory.py",
+        "src/veriaero/stage_c/",
+        "src/veriaero/stage_b/",
+        "src/veriaero/baselines/",
+        "app.py"
+      ],
+      "automated_checks": [
+        "pytest -v",
+        "Pre- vs post-CEGIS improvement verified on Dev-OOD before locking Stage C",
+        "app.py launches with zero console errors or tracebacks"
+      ],
+      "red_flags": [
+        "Leaving CEGIS retraining at 8-epoch smoke check with flat Arctic pass rate (12% -> 10%)",
+        "Hard-coding UAV formulas inside stage_c/ or stage_b/",
+        "Explaining Stage C/B as generic AI without concrete mechanism"
+      ]
+    },
+    {
+      "id": "use_and_validation_of_si",
+      "name": "Use and Validation of SI Concepts",
+      "max_points": 20,
+      "standard_track_points": 10,
+      "tie_break_rank": null,
+      "judge_focus": "Sound, well-reasoned, clearly justified, realistic use of SI concepts paired with rigorous validation, error metrics, stress-testing, isolated test sets, and honest failure reporting.",
+      "veriaero_evidence_paths": [
+        "eval_quarantine/",
+        "src/veriaero/physics/tier_l_uav.py",
+        "src/veriaero/physics/tier_h1_uav.py",
+        "src/veriaero/solvers/xfoil_runner.py",
+        "src/veriaero/solvers/su2_runner.py",
+        "data/validation/su2_day3_parity.json",
+        "data/validation/su2_naca_ext.json",
+        "data/stage_b/dev_gate_metrics.json",
+        "tests/test_quarantine_firewall.py",
+        "tests/test_engineering_audit.py"
+      ],
+      "automated_checks": [
+        "tests/test_quarantine_firewall.py passes (src/ never imports eval_quarantine/)",
+        "HostProvenance.git_commit matches clean committed C2-WSL2 HEAD (not stale 7ef9841)",
+        "BudgetLedger debits all evaluations including UNRESOLVED_NUMERICAL",
+        "Wilcoxon / Binomial Sign + Holm-Bonferroni stats computed on n=12 held-out scenarios",
+        "24-36 SU2 8.6.0 RANS finalist audits + 100-scenario P_ops complete"
+      ],
+      "red_flags": [
+        "Counting UNRESOLVED_NUMERICAL solver crashes as physical violations or hiding them",
+        "Train/test leakage or peeking at eval_quarantine/ during hyperparameter tuning",
+        "Strawman baselines with unmatched Tier-H1 budgets",
+        "Stale uncommitted git_commit in confirmatory provenance JSON"
+      ]
+    },
+    {
+      "id": "research_supporting_novelty",
+      "name": "Research Supporting Novelty",
+      "max_points": 15,
+      "standard_track_points": 15,
+      "tie_break_rank": 1,
+      "judge_focus": "Rigorous, age-relevant research into existing tools/technologies and the national challenge, proving with concrete evidence that the proposed SI technology fills an unaddressed gap.",
+      "veriaero_evidence_paths": [
+        "src/veriaero/baselines/arm1_fixed_bom.py",
+        "src/veriaero/baselines/arm2_stage_c_only.py",
+        "src/veriaero/baselines/arm3a_cold_turbo.py",
+        "src/veriaero/baselines/arm3b_corpus_retrieval.py",
+        "src/veriaero/stage_c/catalog_encoder.py",
+        "src/veriaero/stage_b/residual_gp.py",
+        "data/catalog/uav25kg_catalog.json",
+        "outputs/diagnostics/tier_l_vs_h1_cdi_and_e.png",
+        "outputs/diagnostics/tier_l_vs_h1_stress_crossover.png"
+      ],
+      "automated_checks": [
+        "All 5 arms evaluated cleanly on C2-WSL2 in eval_quarantine/",
+        "Comparison matrix backed by cited references and measured ablation deltas"
+      ],
+      "red_flags": [
+        "Claiming no prior MDO or generative design work exists",
+        "Uncited claims about NDAA/MOFCOM regulations or competitor tools"
+      ]
+    },
+    {
+      "id": "process_and_learning",
+      "name": "Process and Learning",
+      "max_points": 15,
+      "standard_track_points": 15,
+      "tie_break_rank": null,
+      "judge_focus": "Clear outline of development roadmap, planning steps, individual member roles, Team Leader support, hurdles overcome, lessons learned, and independent student verification of AI/SI outputs.",
+      "veriaero_evidence_paths": [
+        "docs/ai_disclosure_log.csv",
+        "docs/student_decisions.md",
+        "scripts/log_ai_disclosure.py",
+        "AGENTS.md"
+      ],
+      "automated_checks": [
+        "python scripts/log_ai_disclosure.py status --strict exits 0 (zero placeholders)"
+      ],
+      "red_flags": [
+        "NO_STUDENT_RESPONSE_YET or placeholder tokens remaining at submission",
+        "AI-fabricated student verification or decision text",
+        "Omitting AI coding assistant disclosure in PDF Section 9"
+      ]
+    },
+    {
+      "id": "objective_definition_and_relevance",
+      "name": "Objective Definition and Relevance",
+      "max_points": 10,
+      "standard_track_points": 10,
+      "tie_break_rank": null,
+      "judge_focus": "Clear identification of a significant national challenge/opportunity, why it matters, who is impacted/benefits, and supporting research/evidence.",
+      "veriaero_evidence_paths": [
+        "configs/uav25kg_schema.json",
+        "data/catalog/uav25kg_catalog.json",
+        "docs/student_decisions.md"
+      ],
+      "automated_checks": [
+        "PDF Summary and The Objective explicitly cite national scope & affected stakeholders"
+      ],
+      "red_flags": [
+        "Framing around offensive/kinetic weapons instead of domestic supply-chain resilience & flight-safety verification",
+        "Local-only framing that triggers Standard Track downgrade"
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Safety",
+      "max_points": 10,
+      "standard_track_points": 10,
+      "tie_break_rank": null,
+      "judge_focus": "Measures ensuring users' physical and emotional safety, data security/privacy, and responsible SI risk mitigation and scope boundaries.",
+      "veriaero_evidence_paths": [
+        "src/veriaero/contracts/credibility.py",
+        "src/veriaero/physics/tier_l_uav.py",
+        "src/veriaero/physics/tier_h1_uav.py"
+      ],
+      "automated_checks": [
+        "CredibilityEvidenceCard + VerificationCoverageLedger generated for every finalist",
+        "Zero PII, secrets, or proprietary/classified data in repo or cockpit"
+      ],
+      "red_flags": [
+        "Claiming NASA certification, FAA airworthiness, or one-shot flyability",
+        "Omitting data security/privacy or emotional/user safety discussion"
+      ]
+    },
+    {
+      "id": "video_quality",
+      "name": "Video Quality",
+      "max_points": 10,
+      "standard_track_points": 10,
+      "tie_break_rank": null,
+      "judge_focus": "Clear, engaging, publicly accessible video demonstrating feasibility, live functionality, and potential national impact.",
+      "veriaero_evidence_paths": [
+        "app.py",
+        "src/veriaero/reporting/",
+        "outputs/diagnostics/"
+      ],
+      "automated_checks": [
+        "Video URL on Title Page tested in incognito browser (no password)",
+        "Total runtime including credits <= 4:00 (target 3:50)"
+      ],
+      "red_flags": [
+        "Video exceeds 4:00 or requires login/password",
+        "Slides-only pitch without live cockpit/software demonstration"
+      ]
+    }
+  ],
+  "deliverables": {
+    "pdf": {
+      "format": "single_pdf",
+      "max_size_mb": 30,
+      "max_body_pages": 10,
+      "title_page_count": 1,
+      "max_total_pages": 11,
+      "min_font_pt": 12,
+      "required_sections": [
+        {
+          "order": 1,
+          "name": "Title Page",
+          "suggested_pages": 1.0,
+          "counts_toward_10_page_limit": false,
+          "required_items": [
+            "Project Title",
+            "Student names, school/homeschool, grade levels",
+            "Team Leader name & school/community group",
+            "Publicly accessible no-password video link"
+          ]
+        },
+        {
+          "order": 2,
+          "name": "Summary",
+          "suggested_pages": 1.0,
+          "counts_toward_10_page_limit": true,
+          "hard_max_pages": 1.0,
+          "required_items": [
+            "Project goals & why it matters",
+            "Who is affected & how",
+            "How SI helps & specific SI tools/platforms used",
+            "Why it is a novel/unique national approach",
+            "Reflections on responsible SI use"
+          ]
+        },
+        {
+          "order": 3,
+          "name": "The Objective",
+          "suggested_pages": 0.75,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "National challenge/opportunity & motivation",
+            "Who is impacted & benefits",
+            "Supporting research/evidence"
+          ]
+        },
+        {
+          "order": 4,
+          "name": "The Solution",
+          "suggested_pages": 2.5,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "SI-based solution architecture & practical operation",
+            "Why it is optimal",
+            "Alternative methods considered/tried & why they failed (with evidence)",
+            "Specific SI technologies/platforms & why SI makes it uniquely superior"
+          ]
+        },
+        {
+          "order": 5,
+          "name": "Research Supporting the Novel Approach",
+          "suggested_pages": 2.25,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "Existing tools/technologies surveyed",
+            "Empirical evidence proving originality and unaddressed gap"
+          ]
+        },
+        {
+          "order": 6,
+          "name": "Safety",
+          "suggested_pages": 1.0,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "Physical and emotional safety measures",
+            "Data security and privacy measures",
+            "Responsible SI limitations & risk mitigation"
+          ]
+        },
+        {
+          "order": 7,
+          "name": "Learning Achievements",
+          "suggested_pages": 1.25,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "Member roles and responsibilities",
+            "Individual learning outcomes",
+            "Challenges overcome & independent verification of SI/AI outputs",
+            "Team Leader support and guidance"
+          ]
+        },
+        {
+          "order": 8,
+          "name": "Next Steps",
+          "suggested_pages": 0.75,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "3-week Regional sprint improvements",
+            "Changes for Regional/National advancement",
+            "Requirements to become a fully functional, deployable, scalable tool"
+          ]
+        },
+        {
+          "order": 9,
+          "name": "References and Acknowledgements",
+          "suggested_pages": 0.5,
+          "counts_toward_10_page_limit": true,
+          "required_items": [
+            "Citations for all primary sources, datasets, software, and AI/SI tools used in development and PDF prep",
+            "Acknowledgements"
+          ]
+        }
+      ]
+    },
+    "video": {
+      "max_duration_seconds": 240,
+      "target_duration_seconds": 230,
+      "max_size_mb": 300,
+      "password_allowed": false,
+      "credits_inside_limit": true,
+      "horizontal_recommended": true,
+      "student_generated_content_required": true
+    }
+  },
+  "future_stages": {
+    "regional": [
+      "3-week post-State progress update (further tech development, target-audience testing, marketing plan)",
+      "Live virtual presentation & Judge Q&A (Southeast region)"
+    ],
+    "national_finals": [
+      "Fully developed and tested SI tool",
+      "Presentation Poster",
+      "Trailblazer User Guide",
+      "Trailblazer Marketing Plan"
+    ]
+  }
+}

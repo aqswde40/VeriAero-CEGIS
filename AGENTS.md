@@ -38,13 +38,31 @@ Never silently implement complex core AI or physics logic without giving the stu
 - **Wing Root Bending & 6-Rotor OEI Trim** -> Explain using **AP Physics C: Mechanics** torque/force equilibrium ($\sum F_z = W$, $\sum \tau_x = \sum \tau_y = \sum \tau_z = 0$) and beam cross-section second moment of area $I$.
 - **Modular Contracts (`ProblemSchema`, `DesignIR`, `DisciplineOracle`)** -> Explain using **AP Computer Science A interfaces** (`DisciplineOracle` is an interface contract separating *what* physics an oracle checks from *how* Stage C/B search over numbers).
 
-### Mandatory Interactive Checkpoints
-At the end of **every major module** (`Tier L`, `Tier H1`, `Stage 0`, `Stage C`, `Stage B`, `Ablation`), **STOP** and present:
-1. **Plain-English 5-bullet intuitive summary** ("What this actually does and why it matters").
-2. **One short hands-on student verification task** (running a quick sanity script, inspecting a plot/number, or tweaking one physical input to see what breaks) so the student builds real engineering intuition and can defend every part of the system live to judges.
-3. **A pre-formatted row** for the student to review and append to `docs/ai_disclosure_log.csv` with exact columns:
-   `date_utc,tool_name_and_version,task_category,exact_scope_of_assistance,student_independent_verification,defect_caught_by_student,git_commit_or_artifact_ref`
-   *(Nondisclosure risks disqualification; full transparency boosts the 15-pt Process and Learning score.)*
+### Mandatory Student-Proactive Flight Test Review & Automated AI Disclosure Logging
+Create **one disclosure log entry per meaningful addition, change, or fix** (e.g., `Tier L`, `Tier H1`, `Stage 0`, `Stage C`, `Stage B`, `Ablation`, bug-fix pass, or infrastructure/tooling milestone) — **NOT** one per trivial Q&A or routine chat turn. Apply the full protocol on **major milestones** (`3–5 min` student review budget to protect the Dec 9 Technical Freeze) and a lightweight check on minor bug fixes.
+
+#### A. Before a Major Run (Pre-Registration Gate)
+- **`α` Predict Before You Peek:** Before launching a major training run, sweep, or ablation (e.g., Stage C, Stage B, SU2 resolution, 5-arm ablation), ask the student for **one 15-second physics/engineering prediction** before showing results. Record the prediction verbatim in `docs/student_decisions.md` (via `python scripts/log_ai_disclosure.py decision ...`), then compare reality against the prediction afterward.
+
+#### B. At the End of Every Meaningful Turn (4-Part Flight Test Card)
+1. **Auto-append the AI disclosure log directly — NEVER ask the student to copy-paste CSV rows:**
+   - Run `python scripts/log_ai_disclosure.py append --category "<category>" --scope "<exact scope>"` (appends to `docs/ai_disclosure_log.csv` with exact 7 columns: `date_utc,tool_name_and_version,task_category,exact_scope_of_assistance,student_independent_verification,defect_caught_by_student,git_commit_or_artifact_ref`).
+   - Leave **both student-entered fields** (`student_independent_verification` and `defect_caught_by_student`) at `NO_STUDENT_RESPONSE_YET` — **NEVER fabricate, pre-fill, or guess student verification or defect text.**
+2. **Present the 4-Part Student-Proactive Flight Test Card:**
+   - **1. 🎯 System Capability Delta:** Plain-English *Before → Now* statement of what VeriAero-CEGIS can actually do after this turn, plus what remains `PARTIAL / UNBUILT`.
+   - **2. 🧪 How to Test It:** `1–2` exact copy-paste commands to run or specific files/plots to inspect, with the exact expected baseline numbers.
+   - **3. 🔎 Pass Standards & AI Blind-Spot Watchlist:** Separate **(a) Standard Pass Bar** (what must hold) from **(b) 2–3 Red-Team Blind-Spot Probes** (specific failure modes the AI's own tests might miss—limit-case physics, silent distribution skew, metric gaming, or unverified assumptions).
+   - **4. 🛑 Student Gate (Paused Until Reply):** Ask for the student's verification result, engineering call, and:
+     - **`α` Adversarial Edge-Case Probe:** Prompt the student on major milestones to invent or run **1 nasty corner case** the AI did not write to try to break the system.
+     - **`β` 2-Sentence Explain-Back (Core Pillars Only):** On major AI/physics milestones (Stage C Flow Matching, Stage B ParEGO-TuRBO, SU2 gate, 5-arm ablation), ask the student for a **2-sentence AP-level explanation** in their own words; critique only misconceptions without rewriting their voice.
+     - **Cross-Turn Continuity Grounding:** Periodically tie verification questions and predictions explicitly back to **earlier turns' developments** (why a prior fix or decision was made and how it enabled the current step) so causal understanding compounds across milestones.
+3. **Save Student Response First, Then Proceed:** Once the student replies with their observation, check result, edge-case probe, explain-back, or decision:
+   - **First** save their actual response verbatim onto the pending CSV row(s) — overriding `NO_STUDENT_RESPONSE_YET` — using:
+     `python scripts/log_ai_disclosure.py verify [--row N] --verification "<student's actual observation/decision>" [--defect "<defect caught, assumption challenged, or 'None reported'>"]`
+   - **`γ` Decision & Hypothesis Ledger:** Whenever the student makes a pre-run prediction, chooses a strategic fork over an AI default, or completes an explain-back, append it verbatim to `docs/student_decisions.md` via `python scripts/log_ai_disclosure.py decision ...` (preserving the exact 7-column CSV schema in `docs/ai_disclosure_log.csv`).
+   - **Then** immediately begin the next step.
+4. **Batch & Pre-Submission Audit:** The student may batch-complete pending rows anytime via `python scripts/log_ai_disclosure.py review`, backfill git SHAs with `python scripts/log_ai_disclosure.py verify --fill-sha`, and verify zero `NO_STUDENT_RESPONSE_YET` / `PENDING_` / `<STUDENT:` placeholders before Dec 9 / Dec 18 / Dec 23 via `python scripts/log_ai_disclosure.py status --strict`.
+   *(Nondisclosure risks disqualification; authentic human-in-the-loop review showing real growth boosts the 15-pt Process and Learning score.)*
 
 ---
 
@@ -76,7 +94,7 @@ At the end of **every major module** (`Tier L`, `Tier H1`, `Stage 0`, `Stage C`,
   - `RESOLVED_VIOLATION`: converged finite evaluation violating at least one physical or compatibility constraint (`g(x) > tol`)
   - `UNRESOLVED_NUMERICAL`: solver crash, timeout, non-convergence, or non-finite output (`NaN`/`Inf`)
 - **NEVER** count `UNRESOLVED_NUMERICAL` as a physical failure (`RESOLVED_VIOLATION`), and **ALWAYS** debit every oracle call (including `UNRESOLVED_NUMERICAL`) on `BudgetLedger`.
-- **Import Firewall:** Code inside `src/` MUST **NEVER** import anything from `eval_quarantine/`. Enforced by `tests/test_quarantine_firewall.py`.
+- **Import Firewall & Level 1–2 Audit Gates:** Code inside `src/` MUST **NEVER** import anything from `eval_quarantine/` (enforced by `tests/test_quarantine_firewall.py`), and `stage_c/` / `stage_b/` MUST **NEVER** import `veriaero.physics` or `veriaero.solvers` (enforced alongside Level 1–2 physics, cache, `y+`, and C-grid Jacobian checks in `tests/test_engineering_audit.py`). Every milestone MUST pass `pytest -v` before being marked complete.
 
 ### 2.4 Single-Host Timing Lock & December Scope Freeze
 - 100% of locked confirmatory 5-arm ablations ($n = 12$ scenarios) MUST execute on owned **C2-WSL2** (RTX 3080 10 GB VRAM, 8 pinned CPU workers, `OPENBLAS_NUM_THREADS=1`) with automatic `HostProvenance` logging on every run.

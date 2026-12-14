@@ -12,7 +12,8 @@ Provides:
 from __future__ import annotations
 
 import math
-from typing import Literal
+from collections.abc import Mapping, Sequence
+from typing import Any, Literal
 
 import numpy as np
 from pydantic import BaseModel, Field
@@ -103,17 +104,22 @@ class CredibilityEvidenceCard(BaseModel):
     def evaluate_placard(
         cls,
         design_id: str,
-        oracle_statuses: list[SolverStatus],
+        oracle_statuses: Sequence[SolverStatus] | Mapping[Any, SolverStatus],
         local_mach: float,
         min_reynolds: float,
         k_max_tilde: float,
-        verified_tiers: list[str] | None = None,
+        verified_tiers: Sequence[Any] | None = None,
     ) -> CredibilityEvidenceCard:
         """Apply v3.2 Section 6.5 RED/AMBER/GREEN placard logic."""
         flags: list[str] = []
         level: Literal["GREEN", "AMBER", "RED"] = "GREEN"
 
-        if any(st == SolverStatus.UNRESOLVED_NUMERICAL for st in oracle_statuses):
+        statuses = (
+            oracle_statuses.values()
+            if isinstance(oracle_statuses, Mapping)
+            else oracle_statuses
+        )
+        if any(st == SolverStatus.UNRESOLVED_NUMERICAL for st in statuses):
             flags.append("RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL")
             level = "RED"
 
@@ -133,8 +139,13 @@ class CredibilityEvidenceCard(BaseModel):
                 level = "AMBER"
 
         flags.append(f"MANDATORY_SCOPE_LIMIT: {MANDATORY_SCOPE_LIMIT_TEXT}")
+        normalized_tiers = (
+            [t.value if hasattr(t, "value") else str(t) for t in verified_tiers]
+            if verified_tiers
+            else ["L"]
+        )
         ledger = VerificationCoverageLedger(
-            verified_tiers_executed=verified_tiers or ["L"],
+            verified_tiers_executed=normalized_tiers,
         )
         return cls(
             design_id=design_id,

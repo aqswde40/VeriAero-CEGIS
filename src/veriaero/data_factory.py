@@ -9,15 +9,17 @@ NEVER imports `veriaero.physics` or `veriaero.solvers`.
 
 from __future__ import annotations
 
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 import hashlib
+import itertools
 import json
 import math
 import os
 from pathlib import Path
 import time
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 import warnings
 
 import numpy as np
@@ -40,6 +42,7 @@ from veriaero.contracts.types import (
 )
 
 OracleFactory = Callable[[ProblemSchema], DisciplineOracle]
+TieBreakPolicy = Literal["cost", "mass", "headroom", "sku_id"]
 
 DEFAULT_MISSION_BOUNDS: dict[str, tuple[float, float]] = {
     "payload_kg": (2.0, 4.5),
@@ -65,21 +68,42 @@ def _init_worker(schema_json: str, factory: OracleFactory) -> None:
 
 
 def _eval_worker_task(
-    task: tuple[str, np.ndarray, dict[str, str] | None, dict[str, float], str],
+    task: tuple[
+        str,
+        np.ndarray,
+        dict[str, str] | None,
+        set[str] | None,
+        TieBreakPolicy,
+        dict[str, float],
+        str,
+        str,
+    ],
 ) -> dict[str, Any]:
     """Snap DesignIR and evaluate the worker's DisciplineOracle on one candidate."""
     assert _WORKER_SCHEMA is not None and _WORKER_ORACLE is not None
-    design_id, raw_x, override_skus, scenario, phase = task
+    (
+        design_id,
+        raw_x,
+        override_skus,
+        allowed_origins,
+        tie_break_policy,
+        scenario,
+        phase,
+        lineage_group_id,
+    ) = task
     t0 = time.perf_counter()
     ir = _WORKER_SCHEMA.snap_design(
         raw_x,
         design_id=design_id,
+        allowed_origins=allowed_origins,
         override_skus=override_skus or None,
+        tie_break_policy=tie_break_policy,
     )
     res = _WORKER_ORACLE.evaluate(ir, scenario=scenario, ledger=None)
     elapsed_s = time.perf_counter() - t0
     return {
         "design_id": design_id,
+        "lineage_group_id": lineage_group_id,
         "oracle_name": _WORKER_ORACLE.name,
         "sample_phase": phase,
         "ir": ir,
@@ -159,6 +183,36 @@ class Stage0DataFactory:
             cat: [item.sku_id for item in self.schema.catalog.by_category(cat)]
             for cat in self._cats
         }
+        self._allied_sku_pools = {
+            cat: [
+                item.sku_id
+                for item in self.schema.catalog.by_category(cat, allowed_origins={"ALLIED"})
+            ]
+            for cat in self._cats
+        }
+        self._all_sku_pairs: list[tuple[str, str]] = [
+            (cat, sku_id) for cat in self._cats for sku_id in self._sku_pools[cat]
+        ]
+        self._allied_sku_pairs: list[tuple[str, str]] = [
+            (cat, sku_id)
+            for cat in self._cats
+            for sku_id in self._allied_sku_pools[cat]
+        ]
+        self._int_vars = [
+            v
+            for v in self.schema.variables
+            if v.kind == VariableKind.INTEGER and not v.is_derived
+        ]
+        self._first_int_var = self._int_vars[0] if self._int_vars else None
+        self._first_int_var_name: str | None = (
+            self._first_int_var.name if self._first_int_var else None
+        )
+        self._tie_policies: tuple[TieBreakPolicy, ...] = (
+            "cost",
+            "cost",
+            "mass",
+            "headroom",
+        )
         self._geom_cont_indices = [
             v.index
             for v in self.schema.variables
@@ -172,6 +226,136 @@ class Stage0DataFactory:
             if (v.kind == VariableKind.INTEGER or v.catalog_category is not None)
             and not v.is_derived
         ]
+
+    def _find_compatible_skus_for_raw(
+        self,
+        x_raw: np.ndarray,
+        override_skus: dict[str, str] | None,
+        allowed_origins: set[str] | None,
+        rng: np.random.Generator,
+        max_tries: int = 48,
+        tie_break_policy: TieBreakPolicy = "cost",
+    ) -> dict[str, str] | None:
+        """Find a compatible SKU tuple preserving override_skus and raw integer topology."""
+        ir = self.schema.snap_design(
+            x_raw,
+            design_id="sku_compat_probe",
+            allowed_origins=allowed_origins,
+            override_skus=override_skus or None,
+            tie_break_policy=tie_break_policy,
+        )
+        if ir.metadata.get("compat_ok", True):
+            return dict(ir.selected_skus)
+
+        fixed = dict(override_skus) if override_skus else {}
+        free_cats = [cat for cat in self._cats if cat not in fixed]
+        if not free_cats:
+            return None
+
+        if allowed_origins == {"ALLIED"}:
+            pools = self._allied_sku_pools
+        elif allowed_origins is not None:
+            pools = {
+                cat: [
+                    item.sku_id
+                    for item in self.schema.catalog.by_category(
+                        cat, allowed_origins=allowed_origins
+                    )
+                ]
+                for cat in free_cats
+            }
+        else:
+            pools = self._sku_pools
+
+        if any(not pools[cat] for cat in free_cats):
+            return None
+
+        params = self.schema.decode_vector(x_raw)
+        for _ in range(max_tries):
+            cand_ids = dict(fixed)
+            for cat in free_cats:
+                pool = pools[cat]
+                cand_ids[cat] = pool[int(rng.integers(0, len(pool)))]
+            cand_objs = {
+                cat: self.schema.catalog.get(sid) for cat, sid in cand_ids.items()
+            }
+            ok, _ = self.schema.compatibility.check(
+                selected_skus=cand_objs,
+                params=params,
+                allowed_origins=allowed_origins,
+            )
+            if ok:
+                return cand_ids
+
+        return None
+
+    def _ensure_compatible_int_draw(
+        self,
+        x_raw: np.ndarray,
+        override_skus: dict[str, str] | None,
+        allowed_origins: set[str] | None,
+        tie_break_policy: TieBreakPolicy,
+        rng: np.random.Generator,
+    ) -> np.ndarray:
+        """Adjust discrete integer variables if needed to satisfy compatibility rules."""
+        if not self._int_vars:
+            return x_raw
+        ir_probe = self.schema.snap_design(
+            x_raw,
+            design_id="compat_probe",
+            allowed_origins=allowed_origins,
+            override_skus=override_skus or None,
+            tie_break_policy=tie_break_policy,
+        )
+        if ir_probe.metadata.get("compat_ok", True):
+            return x_raw
+
+        selected_skus_objs = {
+            cat: self.schema.catalog.get(sid)
+            for cat, sid in ir_probe.selected_skus.items()
+        }
+        base_params = dict(ir_probe.params)
+        int_ranges = [range(int(v.lower), int(v.upper) + 1) for v in self._int_vars]
+        total_combos = math.prod(len(r) for r in int_ranges)
+
+        if total_combos <= 128:
+            combos = list(itertools.product(*int_ranges))
+            for p_idx in rng.permutation(len(combos)):
+                combo = combos[int(p_idx)]
+                cand_params = dict(base_params)
+                for v, val in zip(self._int_vars, combo):
+                    cand_params[v.name] = float(val)
+                ok, _ = self.schema.compatibility.check(
+                    selected_skus=selected_skus_objs,
+                    params=cand_params,
+                    allowed_origins=allowed_origins,
+                )
+                if ok:
+                    x_out = x_raw.copy()
+                    for v, val in zip(self._int_vars, combo):
+                        x_out[v.index] = float(val)
+                    return x_out
+        else:
+            for _ in range(64):
+                combo = tuple(
+                    int(rng.integers(int(v.lower), int(v.upper) + 1))
+                    for v in self._int_vars
+                )
+                cand_params = dict(base_params)
+                for v, val in zip(self._int_vars, combo):
+                    cand_params[v.name] = float(val)
+                ok, _ = self.schema.compatibility.check(
+                    selected_skus=selected_skus_objs,
+                    params=cand_params,
+                    allowed_origins=allowed_origins,
+                )
+                if ok:
+                    x_out = x_raw.copy()
+                    for v, val in zip(self._int_vars, combo):
+                        x_out[v.index] = float(val)
+                    return x_out
+
+        return x_raw
 
     def _build_mission(self, u_mission: np.ndarray, use_nominal: bool) -> dict[str, float]:
         scen = dict(self.schema.scenario_defaults)
@@ -224,6 +408,7 @@ class Stage0DataFactory:
 
         data: dict[str, Any] = {
             "design_id": [r["design_id"] for r in records],
+            "lineage_group_id": [str(r["lineage_group_id"]) for r in records],
             "split": [str(s) for s in splits],
             "sample_phase": [r["sample_phase"] for r in records],
             "tier_l_status": [r["status"] for r in records],
@@ -334,6 +519,82 @@ class Stage0DataFactory:
 
         return sorted(chosen, key=lambda pair: pair[0])
 
+    def _compute_lineage_splits(self, records: list[dict[str, Any]]) -> np.ndarray:
+        """Zero-leakage stratified 80/10/10 split grouped strictly by lineage_group_id."""
+        n_records = len(records)
+        splits = np.empty(n_records, dtype=object)
+        if n_records == 0:
+            return splits
+
+        groups_by_id: dict[str, list[int]] = {}
+        for idx, rec in enumerate(records):
+            gid = str(rec["lineage_group_id"])
+            groups_by_id.setdefault(gid, []).append(idx)
+
+        stratum_mf: list[list[int]] = []
+        stratum_single_infeas: list[list[int]] = []
+        for gid in sorted(groups_by_id.keys()):
+            idxs = groups_by_id[gid]
+            has_feas = any(records[idx]["y_feasible"] == 1 for idx in idxs)
+            if len(idxs) > 1 or has_feas:
+                stratum_mf.append(idxs)
+            else:
+                stratum_single_infeas.append(idxs)
+
+        split_rng = np.random.default_rng(self.config.seed + 999)
+        if stratum_mf:
+            mf_perm = split_rng.permutation(len(stratum_mf))
+            stratum_mf = [stratum_mf[int(k)] for k in mf_perm]
+        if stratum_single_infeas:
+            si_perm = split_rng.permutation(len(stratum_single_infeas))
+            stratum_single_infeas = [stratum_single_infeas[int(k)] for k in si_perm]
+
+        stratum_mf.sort(key=lambda g: -len(g))
+
+        n_tr = int(round(0.80 * n_records))
+        n_va = int(round(0.10 * n_records))
+        n_te = n_records - n_tr - n_va
+        targets = {"train": n_tr, "val": n_va, "test": n_te}
+        counts = {"train": 0, "val": 0, "test": 0}
+
+        n_mf_rows = sum(len(g) for g in stratum_mf)
+        mf_tr = int(round(0.80 * n_mf_rows))
+        mf_va = int(round(0.10 * n_mf_rows))
+        mf_te = n_mf_rows - mf_tr - mf_va
+        mf_targets = {"train": mf_tr, "val": mf_va, "test": mf_te}
+        mf_counts = {"train": 0, "val": 0, "test": 0}
+
+        split_names = ("train", "val", "test")
+        for grp in stratum_mf:
+            sz = len(grp)
+            fitting = [sp for sp in split_names if counts[sp] + sz <= targets[sp]]
+            candidates = fitting if fitting else list(split_names)
+            best_sp = max(
+                candidates,
+                key=lambda sp: (
+                    (mf_targets[sp] - mf_counts[sp]) / max(mf_targets[sp], 1),
+                    (targets[sp] - counts[sp]) / max(targets[sp], 1),
+                ),
+            )
+            for idx in grp:
+                splits[idx] = best_sp
+            counts[best_sp] += sz
+            mf_counts[best_sp] += sz
+
+        for grp in stratum_single_infeas:
+            sz = len(grp)
+            under_cap = [sp for sp in split_names if counts[sp] < targets[sp]]
+            candidates = under_cap if under_cap else list(split_names)
+            best_sp = max(
+                candidates,
+                key=lambda sp: (targets[sp] - counts[sp]) / max(targets[sp], 1),
+            )
+            for idx in grp:
+                splits[idx] = best_sp
+            counts[best_sp] += sz
+
+        return splits
+
     def run(
         self,
         out_dir: str | Path,
@@ -353,48 +614,194 @@ class Stage0DataFactory:
         rng = np.random.default_rng(self.config.seed)
         ledger = BudgetLedger()
 
-        # Phase 1: Global Sobol over [0, 1]^d x c_mission
+        # Phase 1: Stratified Global Sobol over [0, 1]^d x c_mission
+        # 50% pure Sobol, 25% ALLIED-restricted Sobol, 25% all-SKU balanced Sobol
         sobol = qmc.Sobol(d=self.schema.dim + n_m, scramble=True, seed=self.config.seed)
         m_pow = math.ceil(math.log2(max(n_global, 2)))
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             u_all = sobol.random_base2(m=m_pow)[:n_global]
 
-        phase1_tasks: list[tuple[str, np.ndarray, dict[str, str] | None, dict[str, float], str]] = []
+        n_pure = int(round(0.50 * n_global))
+        n_allied = int(round(0.25 * n_global))
+
+        phase1_tasks: list[
+            tuple[
+                str,
+                np.ndarray,
+                dict[str, str] | None,
+                set[str] | None,
+                TieBreakPolicy,
+                dict[str, float],
+                str,
+                str,
+            ]
+        ] = []
         for i in range(n_global):
-            x_raw = self.schema.denormalize(u_all[i, : self.schema.dim])
+            x_raw = self.schema.denormalize(u_all[i, : self.schema.dim], unbiased_ints=True)
             use_nom = rng.random() < self.config.nominal_mission_frac
             scen = self._build_mission(u_all[i, self.schema.dim :], use_nominal=use_nom)
-            phase1_tasks.append((f"s0_g_{i:06d}", x_raw, None, scen, "global_sobol"))
+            tie_policy = self._tie_policies[i % len(self._tie_policies)]
+            lineage_group_id = f"g_{i:06d}"
+
+            allowed_origins: set[str] | None = None
+            override_skus: dict[str, str] | None = None
+            if i < n_pure:
+                pass
+            elif i < n_pure + n_allied:
+                if self._allied_sku_pairs:
+                    allowed_origins = {"ALLIED"}
+                    cat_force, sku_force = self._allied_sku_pairs[
+                        (i - n_pure) % len(self._allied_sku_pairs)
+                    ]
+                    override_skus = {cat_force: sku_force}
+                    compat_override = self._find_compatible_skus_for_raw(
+                        x_raw,
+                        override_skus,
+                        allowed_origins,
+                        rng,
+                        tie_break_policy=tie_policy,
+                    )
+                    if compat_override is not None:
+                        override_skus = compat_override
+                    else:
+                        x_raw = self._ensure_compatible_int_draw(
+                            x_raw, override_skus, allowed_origins, tie_policy, rng
+                        )
+            else:
+                if self._all_sku_pairs:
+                    cat_force, sku_force = self._all_sku_pairs[
+                        (i - n_pure - n_allied) % len(self._all_sku_pairs)
+                    ]
+                    override_skus = {cat_force: sku_force}
+                    compat_override = self._find_compatible_skus_for_raw(
+                        x_raw,
+                        override_skus,
+                        allowed_origins,
+                        rng,
+                        tie_break_policy=tie_policy,
+                    )
+                    if compat_override is not None:
+                        override_skus = compat_override
+                    else:
+                        x_raw = self._ensure_compatible_int_draw(
+                            x_raw, override_skus, allowed_origins, tie_policy, rng
+                        )
+
+            phase1_tasks.append(
+                (
+                    f"s0_g_{i:06d}",
+                    x_raw,
+                    override_skus,
+                    allowed_origins,
+                    tie_policy,
+                    scen,
+                    "global_sobol",
+                    lineage_group_id,
+                )
+            )
 
         records = self._run_tasks(phase1_tasks, self.tier_l_factory, _eval_worker_task)
         for rec in records:
             self._record_ledger(ledger, OracleTier.L, rec)
 
-        # Phase 2: Multi-scale feasible-interior + 100%-SKU catalog coverage enrichment
+        # Phase 2: Inverse-frequency stratified feasible-interior + 100%-SKU enrichment
         if n_enrich > 0:
             feas_records = [r for r in records if r["y_feasible"] == 1]
             if feas_records:
-                seed_x_norms = [np.asarray(r["ir"].x_norm, dtype=float) for r in feas_records]
-                seed_skus = [dict(r["ir"].selected_skus) for r in feas_records]
+                seed_x_norms: list[np.ndarray] = []
+                seed_skus: list[dict[str, str]] = []
+                seed_lineages: list[str] = []
+                parent_strata: list[tuple[bool, int]] = []
+                for r in feas_records:
+                    seed_x_norms.append(np.asarray(r["ir"].x_norm, dtype=float))
+                    skus_r = dict(r["ir"].selected_skus)
+                    seed_skus.append(skus_r)
+                    seed_lineages.append(str(r["lineage_group_id"]))
+                    is_all_allied = all(
+                        self.schema.catalog.get(sid).origin_tier == "ALLIED"
+                        for sid in skus_r.values()
+                    )
+                    first_int_val = (
+                        int(r["ir"].topology[self._first_int_var_name])
+                        if (self._first_int_var_name and self._first_int_var_name in r["ir"].topology)
+                        else 0
+                    )
+                    parent_strata.append((is_all_allied, first_int_val))
+                stratum_counts = Counter(parent_strata)
+                raw_weights = np.array(
+                    [1.0 / float(stratum_counts[st]) for st in parent_strata],
+                    dtype=float,
+                )
+                parent_probs = raw_weights / raw_weights.sum()
             else:
                 base_x = self.schema.baseline_vector()
                 base_ir = self.schema.snap_design(base_x, design_id="seed_baseline")
                 seed_x_norms = [np.asarray(base_ir.x_norm, dtype=float)]
                 seed_skus = [dict(base_ir.selected_skus)]
+                seed_lineages = []
+                base_allied = all(
+                    self.schema.catalog.get(sid).origin_tier == "ALLIED"
+                    for sid in base_ir.selected_skus.values()
+                )
+                base_int_val = (
+                    int(base_ir.topology[self._first_int_var_name])
+                    if (self._first_int_var_name and self._first_int_var_name in base_ir.topology)
+                    else 0
+                )
+                parent_strata = [(base_allied, base_int_val)]
+                parent_probs = np.array([1.0], dtype=float)
 
             sigmas = (0.03, 0.07, 0.14)
             phase2_tasks: list[
-                tuple[str, np.ndarray, dict[str, str] | None, dict[str, float], str]
+                tuple[
+                    str,
+                    np.ndarray,
+                    dict[str, str] | None,
+                    set[str] | None,
+                    TieBreakPolicy,
+                    dict[str, float],
+                    str,
+                    str,
+                ]
             ] = []
-            # Build balanced SKU schedule ensuring every SKU in every category is covered
-            all_sku_pairs = [
-                (cat, sku_id) for cat in self._cats for sku_id in self._sku_pools[cat]
+            n_sku_force = min(
+                n_enrich, max(len(self._all_sku_pairs), int(round(0.35 * n_enrich)))
+            )
+            all_first_int_vals = (
+                list(
+                    range(
+                        int(self._first_int_var.lower),
+                        int(self._first_int_var.upper) + 1,
+                    )
+                )
+                if self._first_int_var is not None
+                else []
+            )
+            feas_int_counts: Counter[int] = (
+                Counter(st[1] for st in parent_strata) if feas_records else Counter()
+            )
+            min_parent_target = max(20, int(round(0.01 * n_enrich)))
+            underrep_vals = [
+                val
+                for val in all_first_int_vals
+                if feas_int_counts.get(val, 0) < min_parent_target
             ]
-            n_sku_force = max(len(all_sku_pairs), int(round(0.35 * n_enrich)))
+            if underrep_vals:
+                u_weights = np.array(
+                    [1.0 / float(feas_int_counts.get(val, 0) + 1) for val in underrep_vals],
+                    dtype=float,
+                )
+                underrep_probs = u_weights / u_weights.sum()
+            else:
+                underrep_probs = np.array([], dtype=float)
 
             for i in range(n_enrich):
-                s_idx = int(rng.integers(0, len(seed_x_norms)))
+                s_idx = int(rng.choice(len(seed_x_norms), p=parent_probs))
+                parent_lineage = (
+                    seed_lineages[s_idx] if seed_lineages else f"g_base_{i:06d}"
+                )
+                parent_is_allied = parent_strata[s_idx][0]
                 x_u = seed_x_norms[s_idx].copy()
                 sig = sigmas[i % len(sigmas)]
                 if self._geom_cont_indices:
@@ -402,41 +809,94 @@ class Stage0DataFactory:
                         0.0, sig, size=len(self._geom_cont_indices)
                     )
 
+                tie_policy = self._tie_policies[i % len(self._tie_policies)]
+                allowed_origins_p2: set[str] | None = None
                 override: dict[str, str] | None = None
-                if i < n_sku_force and all_sku_pairs:
-                    cat_force, sku_force = all_sku_pairs[i % len(all_sku_pairs)]
+                if i < n_sku_force and self._all_sku_pairs:
+                    cat_force, sku_force = self._all_sku_pairs[i % len(self._all_sku_pairs)]
                     override = {cat: seed_skus[s_idx][cat] for cat in self._cats}
                     override[cat_force] = sku_force
-                    # Perturb discrete topology lightly to discover compatible & boundary wiring
                     if rng.random() < 0.50:
                         for h_idx in self._hw_topo_indices:
                             if self.schema.variables[h_idx].kind == VariableKind.INTEGER:
                                 x_u[h_idx] = float(rng.random())
+                    x_raw = self.schema.denormalize(
+                        np.clip(x_u, 0.0, 1.0), unbiased_ints=True
+                    )
+                    x_raw = self._ensure_compatible_int_draw(
+                        x_raw, override, allowed_origins_p2, tie_policy, rng
+                    )
+                elif underrep_vals and self._first_int_var is not None and rng.random() < 0.25:
+                    target_int_val = int(rng.choice(underrep_vals, p=underrep_probs))
+                    if rng.random() < 0.50:
+                        for v_other in self._int_vars[1:]:
+                            x_u[v_other.index] = float(rng.random())
+                    if parent_is_allied and rng.random() < 0.50:
+                        allowed_origins_p2 = {"ALLIED"}
+                    x_raw = self.schema.denormalize(
+                        np.clip(x_u, 0.0, 1.0), unbiased_ints=True
+                    )
+                    x_raw[self._first_int_var.index] = float(target_int_val)
+                    compat_override = self._find_compatible_skus_for_raw(
+                        x_raw,
+                        None,
+                        allowed_origins_p2,
+                        rng,
+                        max_tries=96,
+                        tie_break_policy=tie_policy,
+                    )
+                    if compat_override is None and allowed_origins_p2 is not None:
+                        allowed_origins_p2 = None
+                        compat_override = self._find_compatible_skus_for_raw(
+                            x_raw,
+                            None,
+                            None,
+                            rng,
+                            max_tries=96,
+                            tie_break_policy=tie_policy,
+                        )
+                    if compat_override is not None:
+                        override = compat_override
+                    elif self._hw_topo_indices:
+                        x_u[self._hw_topo_indices] = rng.random(len(self._hw_topo_indices))
+                        x_raw = self.schema.denormalize(
+                            np.clip(x_u, 0.0, 1.0), unbiased_ints=True
+                        )
                 elif rng.random() < 0.35 and self._hw_topo_indices:
-                    # Mix hardware/topology draws around feasible geometry
                     x_u[self._hw_topo_indices] = rng.random(len(self._hw_topo_indices))
+                    if parent_is_allied and rng.random() < 0.50:
+                        allowed_origins_p2 = {"ALLIED"}
+                    x_raw = self.schema.denormalize(
+                        np.clip(x_u, 0.0, 1.0), unbiased_ints=True
+                    )
                 else:
-                    # Keep compatible feasible hardware/topology and vary geometry + mission
                     override = dict(seed_skus[s_idx])
+                    x_raw = self.schema.denormalize(
+                        np.clip(x_u, 0.0, 1.0), unbiased_ints=True
+                    )
 
-                x_raw = self.schema.denormalize(np.clip(x_u, 0.0, 1.0))
                 use_nom = rng.random() < self.config.nominal_mission_frac
                 scen = self._build_mission(rng.random(n_m), use_nominal=use_nom)
-                phase2_tasks.append((f"s0_e_{i:06d}", x_raw, override, scen, "feasible_enrich"))
+                phase2_tasks.append(
+                    (
+                        f"s0_e_{i:06d}",
+                        x_raw,
+                        override,
+                        allowed_origins_p2,
+                        tie_policy,
+                        scen,
+                        "feasible_enrich",
+                        parent_lineage,
+                    )
+                )
 
             enrich_records = self._run_tasks(phase2_tasks, self.tier_l_factory, _eval_worker_task)
             for rec in enrich_records:
                 self._record_ledger(ledger, OracleTier.L, rec)
             records.extend(enrich_records)
 
-        # Deterministic 80 / 10 / 10 split
-        perm = np.random.default_rng(self.config.seed + 999).permutation(len(records))
-        splits = np.empty(len(records), dtype=object)
-        n_tr = int(round(0.80 * len(records)))
-        n_va = int(round(0.10 * len(records)))
-        splits[perm[:n_tr]] = "train"
-        splits[perm[n_tr : n_tr + n_va]] = "val"
-        splits[perm[n_tr + n_va :]] = "test"
+        # Deterministic zero-leakage stratified 80 / 10 / 10 lineage split
+        splits = self._compute_lineage_splits(records)
 
         df_corpus = self._rows_to_corpus_df(records, splits)
         corpus_path = out_path / "stage0_corpus.parquet"
@@ -475,6 +935,7 @@ class Stage0DataFactory:
                     "tier_h1_m_safe": float(h1_rec["m_safe"]),
                     "r_m_safe": float(h1_rec["m_safe"] - l_rec["m_safe"]),
                     "h1_eval_time_s": float(h1_rec["elapsed_s"]),
+                    "tier_h1_failure_reason": str(h1_rec.get("failure_reason") or ""),
                 }
                 for oname in obj_names:
                     l_v = float(l_rec["objectives"].get(oname, float("nan")))
@@ -490,6 +951,9 @@ class Stage0DataFactory:
             files_sha256[str(h1_path)] = _sha256_file(h1_path)
 
             resolved_h1 = df_h1[df_h1["tier_h1_status"] != SolverStatus.UNRESOLVED_NUMERICAL.value]
+            unresolved_h1 = df_h1[
+                df_h1["tier_h1_status"] == SolverStatus.UNRESOLVED_NUMERICAL.value
+            ]
             res_stats: dict[str, dict[str, float]] = {}
             for col in ["r_m_safe", *[f"r_obj_{o}" for o in obj_names]]:
                 vals = resolved_h1[col].to_numpy(dtype=float)
@@ -504,12 +968,19 @@ class Stage0DataFactory:
             h1_summary = {
                 "enabled": True,
                 "n_anchors": int(len(df_h1)),
+                "resolved_count": int(len(resolved_h1)),
                 "status_counts": {
                     k: int(v) for k, v in df_h1["tier_h1_status"].value_counts().items()
                 },
-                "y_feasible_count": int(df_h1["tier_h1_y_feasible"].sum()),
+                "y_feasible_count": int(resolved_h1["tier_h1_y_feasible"].sum()),
                 "label_flip_count": int(
-                    (df_h1["tier_l_y_feasible"] != df_h1["tier_h1_y_feasible"]).sum()
+                    (
+                        resolved_h1["tier_l_y_feasible"]
+                        != resolved_h1["tier_h1_y_feasible"]
+                    ).sum()
+                ),
+                "unresolved_on_tier_l_feasible_count": int(
+                    (unresolved_h1["tier_l_y_feasible"] == 1).sum()
                 ),
                 "residual_stats": res_stats,
                 "anchors_parquet": str(h1_path),

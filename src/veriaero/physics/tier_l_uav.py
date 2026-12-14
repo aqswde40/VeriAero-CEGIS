@@ -170,8 +170,12 @@ def compute_mass_and_bom(
     params: dict[str, float],
     geom: dict[str, float],
     selected_skus: dict[str, SKUItem],
+    scenario: dict[str, float] | None = None,
 ) -> dict[str, float]:
     """Compute un-clamped closed mass breakdown (sums to 25.0000 kg at baseline) & BOM cost."""
+    scen = scenario or {}
+    raw_payload = scen.get("payload_kg")
+    m_payload = PAYLOAD_MASS_KG if raw_payload is None else float(raw_payload)
     n_s = params["batt_n_series"]
     n_p = params["batt_n_parallel"]
     n_cells = n_s * n_p
@@ -209,7 +213,6 @@ def compute_mass_and_bom(
     m_fuse = 2.60 * geom["s_wet_fuse_m2"]
     m_booms = 2.0 * 0.55 * BOOM_LENGTH_M
     m_tail = 1.80 * (geom["s_h_m2"] + geom["s_v_m2"])
-    m_payload = PAYLOAD_MASS_KG
     m_avionics_misc = AVIONICS_MISC_MASS_KG
 
     m_total = (
@@ -265,7 +268,8 @@ def compute_aero_polar(
     """Compute NeuralFoil 18-param Kulfan CST polar + full parasitic buildup + 3D induced drag."""
     rho = scenario["rho_air"]
     mu = scenario["mu_air"]
-    v = scenario.get("cruise_speed_mps", 24.0)
+    raw_v = scenario.get("cruise_speed_mps")
+    v = 24.0 if raw_v is None else float(raw_v)
     s_wing = geom["wing_area_m2"]
     mac = geom["mac_m"]
     ar = geom["aspect_ratio"]
@@ -387,8 +391,10 @@ def compute_pratt_gust_load_factor(
 ) -> float:
     """Compute FAR/Pratt discrete gust load factor n_gust = 1 + K_g * rho * V * U_de * a / (2 W/S)."""
     rho = scenario["rho_air"]
-    v = scenario.get("cruise_speed_mps", 24.0)
-    u_de = scenario.get("gust_u_de_mps", 10.0)
+    raw_v = scenario.get("cruise_speed_mps")
+    v = 24.0 if raw_v is None else float(raw_v)
+    raw_ude = scenario.get("gust_u_de_mps")
+    u_de = 10.0 if raw_ude is None else float(raw_ude)
     wing_loading_pa = (mass_kg * G_ACCEL) / geom["wing_area_m2"]
     mu_g = (2.0 * wing_loading_pa) / (rho * geom["mac_m"] * a_wing_per_rad * G_ACCEL)
     k_g = (0.88 * mu_g) / (5.3 + mu_g)
@@ -658,12 +664,17 @@ def compute_battery_electrothermal(
     v_cell_min = cell_sku.specs["cell_v_min"]
     m_cells = mass_info["m_cells_kg"]
 
-    t_amb_c = scenario["t_amb_c"]
-    h_conv = scenario["h_conv_w_m2k"]
-    ea = scenario["ea_j_mol"]
-    oei_dur_s = scenario["oei_duration_s"]
-    usable_frac = scenario["usable_batt_frac"]
-    v_cruise = scenario.get("cruise_speed_mps", 24.0)
+    scen = scenario or {}
+    t_amb_c = scen["t_amb_c"]
+    h_conv = scen["h_conv_w_m2k"]
+    ea = scen["ea_j_mol"]
+    oei_dur_s = scen["oei_duration_s"]
+    usable_frac = scen["usable_batt_frac"]
+    raw_vc = scen.get("cruise_speed_mps")
+    v_cruise = 24.0 if raw_vc is None else float(raw_vc)
+    raw_hw = scen.get("headwind_mps")
+    v_headwind = max(0.0 if raw_hw is None else float(raw_hw), 0.0)
+    v_ground = max(v_cruise - v_headwind, 0.0)
 
     v_oc_pack = n_s * v_cell_nom
     v_cutoff_pack = n_s * v_cell_min
@@ -690,7 +701,9 @@ def compute_battery_electrothermal(
         return q_joule - q_conv
 
     cruise_circuit_amb = solve_quadratic_circuit(v_oc_pack, r_total_pack(t_amb_c), p_cruise_elec_w)
-    if scenario.get("cold_soak_takeoff", 0.0) >= 0.5 or cruise_circuit_amb.voltage_collapse:
+    raw_cold = scen.get("cold_soak_takeoff")
+    cold_soak = 0.0 if raw_cold is None else float(raw_cold)
+    if cold_soak >= 0.5 or cruise_circuit_amb.voltage_collapse:
         t_cruise_eq_c = t_amb_c
         cruise_circuit_eq = cruise_circuit_amb
     else:
@@ -712,7 +725,7 @@ def compute_battery_electrothermal(
     else:
         p_chem_cruise_w = v_oc_pack * cruise_circuit_eq.current_a
         t_cruise_s = e_usable_j / p_chem_cruise_w
-        range_km = v_cruise * t_cruise_s / 1000.0
+        range_km = v_ground * t_cruise_s / 1000.0
 
     oei_circuit_t0 = solve_quadratic_circuit(v_oc_pack, r_total_pack(t_cruise_eq_c), p_oei_elec_w)
 
@@ -730,6 +743,7 @@ def compute_battery_electrothermal(
             "cruise_current_a": cruise_circuit_eq.current_a,
             "cruise_v_term_v": cruise_circuit_eq.terminal_voltage_v,
             "cruise_voltage_collapse": cruise_circuit_eq.voltage_collapse,
+            "v_ground_mps": v_ground,
             "range_km": range_km,
             "oei_voltage_collapse": True,
             "oei_p_max_t0_w": oei_circuit_t0.p_max_w,
@@ -800,6 +814,7 @@ def compute_battery_electrothermal(
         "cruise_current_a": cruise_circuit_eq.current_a,
         "cruise_v_term_v": cruise_circuit_eq.terminal_voltage_v,
         "cruise_voltage_collapse": cruise_circuit_eq.voltage_collapse,
+        "v_ground_mps": v_ground,
         "range_km": range_km,
         "oei_voltage_collapse": oei_circuit_t0.voltage_collapse or collapse_mid_burst,
         "oei_p_max_t0_w": oei_circuit_t0.p_max_w,
@@ -899,7 +914,9 @@ class TierLUAVOracle:
         t_start = time.perf_counter()
         scen = dict(self._schema.scenario_defaults)
         if scenario:
-            scen.update(scenario)
+            for k, v in scenario.items():
+                if v is not None:
+                    scen[k] = v
 
         provenance = HostProvenance.capture() if self._capture_provenance else None
 
@@ -918,7 +935,7 @@ class TierLUAVOracle:
                 np.array([params[f"airfoil_pca_{k}"] for k in range(4)], dtype=float)
             )
             geom = compute_geometry(params, airfoil_cst=airfoil_cst)
-            mass_info = compute_mass_and_bom(params, geom, selected_sku_objs)
+            mass_info = compute_mass_and_bom(params, geom, selected_sku_objs, scenario=scen)
             mass_kg = mass_info["m_total_kg"]
 
             aero = compute_aero_polar(

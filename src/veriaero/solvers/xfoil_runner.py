@@ -128,15 +128,11 @@ class XFoilRunner:
         ]
         if x_tr_trip is not None:
             lines.append(f"XTR {x_tr_trip:.3f} {x_tr_trip:.3f}")
-        lines.extend(
-            [
-                "",
-                f"ITER {self.max_iter}",
-                "PACC",
-                polar_file,
-                "",
-            ]
-        )
+        lines.extend(["", f"ITER {self.max_iter}"])
+        if cl_targets:
+            # Warm up viscous boundary layer before PACC so cold CL jumps converge reliably
+            lines.append("ALFA 0.0000")
+        lines.extend(["PACC", polar_file, ""])
         for cl_val in cl_targets or ():
             lines.append(f"CL {cl_val:.4f}")
         for alpha in alphas_deg or ():

@@ -101,6 +101,40 @@ class SKUItem(BaseModel):
     provenance_note: str = ""
 
 
+def _sku_mass_kg(item: SKUItem) -> float:
+    """Resolve SKU mass in kg across generic or category-prefixed spec keys."""
+    if "mass_kg" in item.specs:
+        return float(item.specs["mass_kg"])
+    cat_key = f"{item.category}_mass_kg"
+    if cat_key in item.specs:
+        return float(item.specs[cat_key])
+    for k, v in sorted(item.specs.items()):
+        if k.endswith("_mass_kg"):
+            return float(v)
+    return 0.0
+
+
+def _sku_tie_break_key(
+    item: SKUItem,
+    tie_break_policy: Literal["cost", "mass", "headroom", "sku_id"],
+) -> tuple[Any, ...]:
+    """Build deterministic multi-metric sort key for tied catalog candidates."""
+    if tie_break_policy == "cost":
+        return (item.unit_cost_usd, _sku_mass_kg(item), item.sku_id)
+    if tie_break_policy == "mass":
+        return (_sku_mass_kg(item), item.unit_cost_usd, item.sku_id)
+    if tie_break_policy == "headroom":
+        return (
+            -float(item.specs.get("i_max_a", 0.0)),
+            -float(item.specs.get("v_max_v", 0.0)),
+            item.unit_cost_usd,
+            item.sku_id,
+        )
+    if tie_break_policy == "sku_id":
+        return (item.sku_id,)
+    raise ValueError(f"Unknown tie_break_policy: {tie_break_policy!r}")
+
+
 class SubsystemCatalog(BaseModel):
     """Origin-audited catalog of discrete physical hardware SKUs."""
 
@@ -129,15 +163,22 @@ class SubsystemCatalog(BaseModel):
         ]
         return sorted(matches, key=lambda item: item.sku_id)
 
-    def snap_feature_vector(
+    def snap_feature_candidates(
         self,
         category: str,
         raw_features: dict[str, float],
         allowed_origins: set[str] | None = None,
         excluded_skus: set[str] | None = None,
         feature_scales: dict[str, float] | None = None,
-    ) -> tuple[SKUItem, float]:
-        """Snap a continuous feature dict to the nearest permitted catalog SKU."""
+        tol: float = 1e-9,
+    ) -> tuple[list[SKUItem], float]:
+        """Return all permitted catalog SKUs within ``best_dist + tol``."""
+        for field, target_val in raw_features.items():
+            if not math.isfinite(target_val):
+                raise ValueError(
+                    f"Non-finite raw feature value for '{field}': {target_val!r}"
+                )
+
         candidates = self.by_category(
             category,
             allowed_origins=allowed_origins,
@@ -148,8 +189,7 @@ class SubsystemCatalog(BaseModel):
                 f"No catalog SKUs found for category='{category}' with origins={allowed_origins}"
             )
 
-        best_item: SKUItem | None = None
-        best_dist = float("inf")
+        dists: list[tuple[SKUItem, float]] = []
         for item in candidates:
             sq_sum = 0.0
             for field, target_val in raw_features.items():
@@ -162,13 +202,44 @@ class SubsystemCatalog(BaseModel):
                     scale = 1.0
                 diff = (item.specs[field] - target_val) / scale
                 sq_sum += diff * diff
-            dist = math.sqrt(sq_sum)
-            if dist < best_dist:
-                best_dist = dist
-                best_item = item
+            dists.append((item, math.sqrt(sq_sum)))
 
-        assert best_item is not None
-        return best_item, best_dist
+        best_dist = min(d for _, d in dists)
+        tied = [item for item, d in dists if d <= best_dist + tol]
+        return tied, best_dist
+
+    def snap_feature_vector(
+        self,
+        category: str,
+        raw_features: dict[str, float],
+        allowed_origins: set[str] | None = None,
+        excluded_skus: set[str] | None = None,
+        feature_scales: dict[str, float] | None = None,
+        min_required_specs: dict[str, float] | None = None,
+        tie_break_policy: Literal["cost", "mass", "headroom", "sku_id"] = "cost",
+    ) -> tuple[SKUItem, float]:
+        """Snap a continuous feature dict to the nearest permitted catalog SKU."""
+        tied, best_dist = self.snap_feature_candidates(
+            category=category,
+            raw_features=raw_features,
+            allowed_origins=allowed_origins,
+            excluded_skus=excluded_skus,
+            feature_scales=feature_scales,
+        )
+        if len(tied) == 1:
+            return tied[0], best_dist
+
+        if min_required_specs:
+            sat = [
+                c
+                for c in tied
+                if all(c.specs.get(k, float("-inf")) >= req_v for k, req_v in min_required_specs.items())
+            ]
+            if sat:
+                tied = sat
+
+        tied.sort(key=lambda c: _sku_tie_break_key(c, tie_break_policy))
+        return tied[0], best_dist
 
 
 class CompatibilityRule(BaseModel):
@@ -408,9 +479,34 @@ class ProblemSchema(BaseModel):
         span = np.maximum(uppers - lowers, 1e-12)
         return np.clip((np.asarray(x, dtype=float) - lowers) / span, 0.0, 1.0)
 
-    def denormalize(self, x_norm: Sequence[float] | np.ndarray) -> np.ndarray:
+    def denormalize(
+        self,
+        x_norm: Sequence[float] | np.ndarray,
+        unbiased_ints: bool = False,
+    ) -> np.ndarray:
         lowers, uppers = self.bounds()
-        return lowers + np.clip(np.asarray(x_norm, dtype=float), 0.0, 1.0) * (uppers - lowers)
+        u = np.asarray(x_norm, dtype=float)
+        out = lowers + np.clip(u, 0.0, 1.0) * (uppers - lowers)
+        if unbiased_ints:
+            for v in self.variables:
+                if v.kind == VariableKind.INTEGER:
+                    if u.ndim == 1:
+                        u_j = float(np.clip(u[v.index], 0.0, 1.0 - 1e-12))
+                        out[v.index] = float(
+                            int(np.floor(v.lower + u_j * (v.upper - v.lower + 1)))
+                        )
+                    else:
+                        u_j = np.clip(u[..., v.index], 0.0, 1.0 - 1e-12)
+                        out[..., v.index] = np.floor(
+                            v.lower + u_j * (v.upper - v.lower + 1)
+                        )
+        return out
+
+    def denormalize_unbiased_ints(
+        self,
+        x_norm: Sequence[float] | np.ndarray,
+    ) -> np.ndarray:
+        return self.denormalize(x_norm, unbiased_ints=True)
 
     def decode_vector(self, x: Sequence[float] | np.ndarray) -> dict[str, float]:
         arr = np.asarray(x, dtype=float)
@@ -456,6 +552,8 @@ class ProblemSchema(BaseModel):
         allowed_origins: set[str] | None = None,
         excluded_skus: set[str] | None = None,
         override_skus: dict[str, str] | None = None,
+        tie_break_policy: Literal["cost", "mass", "headroom", "sku_id"] = "cost",
+        min_required_specs: dict[str, dict[str, float]] | None = None,
     ) -> DesignIR:
         """Project raw continuous vector to bounds, integer topology, and nearest COTS SKUs."""
         raw = np.asarray(x, dtype=float)
@@ -496,13 +594,48 @@ class ProblemSchema(BaseModel):
                     field = v.catalog_field or v.name
                     raw_feats[field] = float(snapped[v.index])
                     scales[field] = max(v.upper - v.lower, 1e-9)
-                sku, dist = self.catalog.snap_feature_vector(
+                tied, dist = self.catalog.snap_feature_candidates(
                     category=cat,
                     raw_features=raw_feats,
                     allowed_origins=allowed_origins,
                     excluded_skus=excluded_skus,
                     feature_scales=scales,
                 )
+                if len(tied) == 1:
+                    sku = tied[0]
+                else:
+                    # 3-stage tie-break cascade:
+                    # Stage 1: Hard compatibility against already-snapped selections & topology
+                    partial_params = self.decode_vector(snapped)
+                    cand_errs: list[tuple[SKUItem, int]] = []
+                    for cand in tied:
+                        _, errs = self.compatibility.check(
+                            selected_skus={**selected_skus, cat: cand},
+                            params=partial_params,
+                            allowed_origins=allowed_origins,
+                        )
+                        cand_errs.append((cand, len(errs)))
+                    min_errs = min(n for _, n in cand_errs)
+                    stage1 = [cand for cand, n in cand_errs if n == min_errs]
+
+                    # Stage 2: Required spec / demand filtering (adopted only if non-empty)
+                    cat_reqs = min_required_specs.get(cat) if min_required_specs else None
+                    if cat_reqs:
+                        sat = [
+                            c
+                            for c in stage1
+                            if all(
+                                c.specs.get(k, float("-inf")) >= req_v
+                                for k, req_v in cat_reqs.items()
+                            )
+                        ]
+                        stage2 = sat if sat else stage1
+                    else:
+                        stage2 = stage1
+
+                    # Stage 3: Multi-metric tie-break
+                    stage2.sort(key=lambda c: _sku_tie_break_key(c, tie_break_policy))
+                    sku = stage2[0]
 
             selected_skus[cat] = sku
             snap_distances[cat] = dist

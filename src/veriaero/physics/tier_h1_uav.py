@@ -286,7 +286,8 @@ def run_openaerostruct_wing(
     """Run cached OpenAeroStruct CFRP wingbox (`with_viscous=False`) at cruise, +3.0g, & Pratt gust."""
     rho = scenario["rho_air"]
     mu = scenario["mu_air"]
-    v_mps = scenario.get("cruise_speed_mps", 24.0)
+    raw_v = scenario.get("cruise_speed_mps")
+    v_mps = 24.0 if raw_v is None else float(raw_v)
     s_wing = geom["wing_area_m2"]
     q_dyn = 0.5 * rho * v_mps * v_mps
     cl_req = (mass_kg * G_ACCEL) / (q_dyn * s_wing)
@@ -419,7 +420,9 @@ class TierH1UAVOracle:
         t_start = time.perf_counter()
         scen = dict(self._schema.scenario_defaults)
         if scenario:
-            scen.update(scenario)
+            for k, v in scenario.items():
+                if v is not None:
+                    scen[k] = v
         provenance = HostProvenance.capture() if self._capture_provenance else None
         oas_info: dict[str, Any] = {}
 
@@ -438,7 +441,7 @@ class TierH1UAVOracle:
                 np.array([params[f"airfoil_pca_{k}"] for k in range(4)], dtype=float)
             )
             geom = compute_geometry(params, airfoil_cst=airfoil_cst)
-            mass_info = compute_mass_and_bom(params, geom, selected_sku_objs)
+            mass_info = compute_mass_and_bom(params, geom, selected_sku_objs, scenario=scen)
             mass_kg = mass_info["m_total_kg"]
 
             oas_info = run_openaerostruct_wing(
@@ -454,7 +457,8 @@ class TierH1UAVOracle:
             coords = kulfan_dict_to_coordinates(airfoil_cst, n_points_per_side=100)
             rho = scen["rho_air"]
             mu = scen["mu_air"]
-            v_mps = scen.get("cruise_speed_mps", 24.0)
+            raw_v = scen.get("cruise_speed_mps")
+            v_mps = 24.0 if raw_v is None else float(raw_v)
             mach = v_mps / 340.3
             half_b = 0.5 * geom["wing_span_m"]
             c_r = geom["c_root_m"]
@@ -503,10 +507,54 @@ class TierH1UAVOracle:
                         xf_trip.failure_reason or "XFoil tripped x_tr=0.05 station failed to converge"
                     )
 
+                if not any(pt.alpha_deg >= 5.5 for pt in xf_free.points):
+                    raise RuntimeError(
+                        "XFoil free polar returned zero points at alpha >= 5.5 deg"
+                    )
                 pt_free = min(xf_free.points, key=lambda pt: abs(pt.cl - cl_i))
                 pt_trip = min(xf_trip.points, key=lambda pt: abs(pt.cl - cl_i))
+                if abs(pt_trip.cl - cl_i) > 0.05:
+                    raise RuntimeError(
+                        f"XFoil missed target cl={cl_i:.3f} "
+                        f"(free={pt_free.cl:.3f}, trip={pt_trip.cl:.3f})"
+                    )
+
+                cd_free_val: float | None = None
+                alpha_free_val: float = pt_free.alpha_deg
+                if abs(pt_free.cl - cl_i) <= 0.05:
+                    cd_free_val = float(pt_free.cd)
+                else:
+                    # Directional alpha-sweep fallback from attached flow avoids negative-alpha separation
+                    fb_aseq = (3.0, -7.5, -1.5) if cl_i < pt_free.cl else (0.0, 7.5, 1.5)
+                    xf_fb = self._xfoil.run_polar(
+                        airfoil_coords=coords,
+                        reynolds=re_i,
+                        mach=mach,
+                        aseq=fb_aseq,
+                        x_tr_trip=None,
+                    )
+                    if xf_fb.status == SolverStatus.RESOLVED_PASS and len(xf_fb.points) >= 2:
+                        fb_pts = sorted(xf_fb.points, key=lambda p: p.alpha_deg)
+                        for p_lo, p_hi in zip(fb_pts[:-1], fb_pts[1:]):
+                            if abs(p_hi.alpha_deg - p_lo.alpha_deg) <= 3.0 and (
+                                (p_lo.cl <= cl_i <= p_hi.cl) or (p_hi.cl <= cl_i <= p_lo.cl)
+                            ):
+                                dcl = p_hi.cl - p_lo.cl
+                                if abs(dcl) > 1e-6:
+                                    w = (cl_i - p_lo.cl) / dcl
+                                    cd_free_val = float(p_lo.cd + w * (p_hi.cd - p_lo.cd))
+                                    alpha_free_val = float(
+                                        p_lo.alpha_deg + w * (p_hi.alpha_deg - p_lo.alpha_deg)
+                                    )
+                                    break
+                    if cd_free_val is None:
+                        raise RuntimeError(
+                            f"XFoil missed target cl={cl_i:.3f} "
+                            f"(free={pt_free.cl:.3f}, trip={pt_trip.cl:.3f})"
+                        )
+
                 # Blend 80% natural free transition + 20% insect/roughness trip (x_tr=0.05)
-                cd_station = 0.80 * pt_free.cd + 0.20 * pt_trip.cd
+                cd_station = 0.80 * cd_free_val + 0.20 * pt_trip.cd
                 cl_max_station = max(pt.cl for pt in xf_free.points)
                 return {
                     "y_m": float(y_i),
@@ -514,9 +562,9 @@ class TierH1UAVOracle:
                     "chord_m": float(c_i),
                     "re": float(re_i),
                     "cl_target": float(cl_i),
-                    "alpha_deg": float(pt_free.alpha_deg),
+                    "alpha_deg": float(alpha_free_val),
                     "alpha_est_deg": float(alpha_est),
-                    "cd_free": float(pt_free.cd),
+                    "cd_free": float(cd_free_val),
                     "cd_tripped_05": float(pt_trip.cd),
                     "cd_blended": float(cd_station),
                     "cl_max": float(cl_max_station),

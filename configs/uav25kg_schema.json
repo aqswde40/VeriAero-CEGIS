@@ -113,8 +113,8 @@
       "name": "batt_mass_frac",
       "index": 9,
       "kind": "CONTINUOUS",
-      "lower": 0.16,
-      "upper": 0.36,
+      "lower": 0.08,
+      "upper": 0.48,
       "baseline": 0.27,
       "unit": "-",
       "group": "geometry",
@@ -1395,6 +1395,8 @@
     "usable_batt_frac": 0.85,
     "cruise_speed_mps": 24.0,
     "gust_u_de_mps": 10.0,
-    "cold_soak_takeoff": 0.0
+    "cold_soak_takeoff": 0.0,
+    "payload_kg": 4.0,
+    "headwind_mps": 0.0
   }
 }

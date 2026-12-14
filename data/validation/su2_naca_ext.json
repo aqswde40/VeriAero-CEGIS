@@ -1,0 +1,126 @@
+{
+  "generated_utc": "2026-12-04T20:16:39Z",
+  "coarse": false,
+  "mesh_only": false,
+  "workers": 2,
+  "omp_threads": 4,
+  "host_provenance": {
+    "host_id": "C2-WSL2",
+    "hostname": "C2-Desktop",
+    "os_platform": "Linux",
+    "os_release": "6.18.58.1-microsoft-standard-WSL2",
+    "is_wsl2": true,
+    "cpu_model": "x86_64",
+    "cpu_logical_cores": 10,
+    "ram_total_gb": 23.47,
+    "gpu_name": "NVIDIA GeForce RTX 3080",
+    "gpu_vram_gb": 10.0,
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "python_version": "3.12.16",
+    "openblas_num_threads": "1",
+    "worker_count": 8,
+    "git_commit": "7ef9841",
+    "captured_at_utc": "2026-12-04T20:16:42.174192+00:00"
+  },
+  "cases": [
+    {
+      "case_name": "naca4415_re1e6_a4",
+      "airfoil": "naca4415",
+      "alpha_deg": 4.0,
+      "reynolds": 1000000.0,
+      "mach": 0.1,
+      "turb2lam_visc_ratio": 25.0,
+      "ref_kind": "wind_tunnel",
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": true,
+      "mesh_n_quads": 51852,
+      "mesh_min_scaled_jacobian": 0.9603848295297696,
+      "mesh_est_yplus": 0.499999942247427,
+      "wind_tunnel_ref": {
+        "ref_kind": "wind_tunnel",
+        "source": "OSU/NREL NREL/TP-442-6472 (Re=1.0M clean CDp~0.008-0.010) & XFoil N_crit=9 (CL=0.932, CD=0.00785)",
+        "cl": 0.932,
+        "cd": 0.00785,
+        "cl_band": [
+          0.8,
+          1.05
+        ],
+        "cd_band": [
+          0.006,
+          0.011
+        ]
+      },
+      "xfoil_ref": {
+        "cl": 0.9316,
+        "cd": 0.00785,
+        "top_xtr": 0.4463,
+        "bot_xtr": 0.9998
+      },
+      "status": "UNRESOLVED_NUMERICAL",
+      "wall_time_s": 981.8,
+      "note": "Failed dual low-Re gate: log10(rms[Rho])=-5.51, log10(rms[RhoU])=-3.18, dCL=3.20e-04, dCD=4.43e-05, cd_drift50=1.16e-05",
+      "gate_tier": "UNRESOLVED_NUMERICAL",
+      "final_log10_rms_rho": -5.513929271,
+      "final_log10_rms_rhou": -3.177298666,
+      "mean_yplus": 0.2540493726121405,
+      "cl_final": 0.9181422756,
+      "cd_final": 0.007607378969,
+      "cl_delta_window": 0.0003202327000000338,
+      "cd_delta_window": 4.425053300000006e-05,
+      "iterations_completed": 2500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": -3.09
+    },
+    {
+      "case_name": "naca2412_re1e6_a4",
+      "airfoil": "naca2412",
+      "alpha_deg": 4.0,
+      "reynolds": 1000000.0,
+      "mach": 0.1,
+      "turb2lam_visc_ratio": 25.0,
+      "ref_kind": "wind_tunnel",
+      "cfl_max": 50.0,
+      "omp_threads": 4,
+      "continuation_used": true,
+      "mesh_n_quads": 51852,
+      "mesh_min_scaled_jacobian": 0.9604192728838542,
+      "mesh_est_yplus": 0.499999942247427,
+      "wind_tunnel_ref": {
+        "ref_kind": "wind_tunnel",
+        "source": "NACA TN-1945/TR-824 (Re=0.7M-3.0M L/D~100) & XFoil N_crit=9 (CL=0.721, CD=0.00705)",
+        "cl": 0.721,
+        "cd": 0.00705,
+        "cl_band": [
+          0.62,
+          0.82
+        ],
+        "cd_band": [
+          0.0055,
+          0.0095
+        ]
+      },
+      "xfoil_ref": {
+        "cl": 0.7206,
+        "cd": 0.00705,
+        "top_xtr": 0.3833,
+        "bot_xtr": 0.9999
+      },
+      "status": "UNRESOLVED_NUMERICAL",
+      "wall_time_s": 1015.82,
+      "note": "Failed dual low-Re gate: log10(rms[Rho])=-5.70, log10(rms[RhoU])=-3.37, dCL=1.39e-04, dCD=1.78e-05, cd_drift50=3.80e-06",
+      "gate_tier": "UNRESOLVED_NUMERICAL",
+      "final_log10_rms_rho": -5.703624066,
+      "final_log10_rms_rhou": -3.372255754,
+      "mean_yplus": 0.2413701568228694,
+      "cl_final": 0.6814541447,
+      "cd_final": 0.006577015594,
+      "cl_delta_window": 0.00013887190000005933,
+      "cd_delta_window": 1.7779180000000033e-05,
+      "iterations_completed": 2500,
+      "physical_band_pass": true,
+      "cd_rel_err_vs_wt_pct": -6.71
+    }
+  ]
+}

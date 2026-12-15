@@ -1,0 +1,2738 @@
+{
+  "schema_version": "1.0.0",
+  "host_provenance": {
+    "host_id": "C2-WSL2",
+    "hostname": "C2-Desktop",
+    "os_platform": "Linux",
+    "os_release": "6.18.58.1-microsoft-standard-WSL2",
+    "is_wsl2": true,
+    "cpu_model": "x86_64",
+    "cpu_logical_cores": 10,
+    "ram_total_gb": 23.47,
+    "gpu_name": "NVIDIA GeForce RTX 3080",
+    "gpu_vram_gb": 10.0,
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "python_version": "3.12.16",
+    "openblas_num_threads": "1",
+    "worker_count": 2,
+    "git_commit": "e757c78",
+    "captured_at_utc": "2026-12-15T02:09:14.649114+00:00"
+  },
+  "config": {
+    "ablation_json": "eval_quarantine/results/confirmatory_5arm_n12.json",
+    "n_runs": 24,
+    "max_iter": 3500,
+    "polish_iter": 2500,
+    "timeout_s": 900.0,
+    "workers": 2,
+    "omp_threads": 4,
+    "workdir": "outputs/su2_finalist_audit",
+    "total_wall_s": 13649.879474629997
+  },
+  "summary": {
+    "n_cases": 24,
+    "resolved_pass_count": 1,
+    "strict_pass_count": 0,
+    "lsb_damped_pass_count": 1,
+    "unresolved_numerical_count": 23,
+    "pass_rate": 0.041666666666666664,
+    "mean_yplus_max": 0.33061385239259555,
+    "median_cl_rel_diff": 0.05131592258307975,
+    "median_cd_rel_diff": 0.08476902675021256,
+    "placard_counts": {
+      "GREEN": 0,
+      "AMBER": 1,
+      "RED": 23
+    }
+  },
+  "cases": [
+    {
+      "case_index": 0,
+      "case_id": "00_q01_ndaa_strict_heavy_headwind_arm4_veriaero_stageb_tr0_015_3034",
+      "scenario_id": "q01_ndaa_strict_heavy_headwind",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr0_015_3034",
+      "snap_key": "55f34425890c66d64732161b78a8ac7f07a008cb",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_EPROPELLED_EM3520"
+      },
+      "topology": {
+        "batt_n_series": 12,
+        "batt_n_parallel": 8
+      },
+      "objectives": {
+        "verified_range_km": 202.67902953024193,
+        "domestic_bom_cost_usd": 5842.0,
+        "cold_oei_margin": 0.09435325585759505
+      },
+      "operating_point": {
+        "reynolds": 490181.3291042821,
+        "mach": 0.07346459006758742,
+        "alpha_deg": 2.193,
+        "alpha_cruise_deg": 3.612209978949605,
+        "cl_cruise": 0.6214384980767622,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9627632460829258,
+        "first_layer_dy": 2.280843892966436e-05,
+        "progression_normal": 1.077537977931692,
+        "estimated_yplus": 0.4999999358105417
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.580151431,
+        "final_log10_rms_rhou": -3.344333274,
+        "cl_final": 0.5978180788,
+        "cd_final": 0.01052035622,
+        "cl_delta_window": 0.0005011683000000211,
+        "cd_delta_window": 7.989220999999984e-05,
+        "mean_yplus": 0.3293528466986922,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.58, log10(rms[RhoU])=-3.34, dCL=5.01e-04, dCD=7.99e-05, cd_drift50=1.81e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.58, log10(rms[RhoU])=-3.34, dCL=5.01e-04, dCD=7.99e-05, cd_drift50=1.81e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.6542,
+        "cd_free": 0.00752,
+        "cl_trip": 0.6255,
+        "cd_trip": 0.0137,
+        "cl_blended_80_20": 0.64846,
+        "cd_blended_80_20": 0.008756
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.00879538438103727,
+        "cl_oas": 0.6214384980767622,
+        "l_over_d_h1": 12.26115838576758,
+        "alpha_2d_deg": 2.193,
+        "cl_2d_target": 0.6542368540129965,
+        "xfoil_cd_free": 0.00748,
+        "xfoil_cd_tripped": 0.01377,
+        "xfoil_cd_blended": 0.008738,
+        "re_station": 498071.76970693254
+      },
+      "cl_rel_diff_vs_xfoil": 0.07809567467538475,
+      "cd_rel_diff_vs_xfoil": 0.2015025376884423,
+      "credibility_card": {
+        "design_id": "stageb_tr0_015_3034",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.018 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.018485433383258927,
+        "local_mach": 0.07346459006758742,
+        "min_reynolds": 490181.3291042821,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1030.6384104019962
+    },
+    {
+      "case_index": 1,
+      "case_id": "01_q02_ndaa_us_prc_mfg_allowed_hot_arm4_veriaero_stageb_tr2_034_5575",
+      "scenario_id": "q02_ndaa_us_prc_mfg_allowed_hot",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr2_034_5575",
+      "snap_key": "c73886f64967d2c3c1e9ec89ead8c22240067d77",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_UMAC_5215",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_EPROPELLED_EM3520"
+      },
+      "topology": {
+        "batt_n_series": 12,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 252.6186981565368,
+        "domestic_bom_cost_usd": 5626.0,
+        "cold_oei_margin": 0.1031421126189506
+      },
+      "operating_point": {
+        "reynolds": 338016.96254872833,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 4.471,
+        "alpha_cruise_deg": 5.702154078352828,
+        "cl_cruise": 0.8984432671728744,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9618920994958351,
+        "first_layer_dy": 3.220950063589398e-05,
+        "progression_normal": 1.0747841167428576,
+        "estimated_yplus": 0.4999999771711044
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -5.698299078,
+        "final_log10_rms_rhou": -3.399868989,
+        "cl_final": 0.9531713544,
+        "cd_final": 0.01224501739,
+        "cl_delta_window": 0.00016064469999998998,
+        "cd_delta_window": 7.55827399999999e-05,
+        "mean_yplus": 0.28328852922154163,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-5.70, log10(rms[RhoU])=-3.40, dCL=1.61e-04, dCD=7.56e-05, cd_drift50=1.63e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-5.70, log10(rms[RhoU])=-3.40, dCL=1.61e-04, dCD=7.56e-05, cd_drift50=1.63e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.957,
+        "cd_free": 0.01338,
+        "cl_trip": 0.954,
+        "cd_trip": 0.01607,
+        "cl_blended_80_20": 0.9564,
+        "cd_blended_80_20": 0.013918
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.012763701330794363,
+        "cl_oas": 0.8984432671728744,
+        "l_over_d_h1": 12.94969630577276,
+        "alpha_2d_deg": 4.471,
+        "cl_2d_target": 0.9577939090829976,
+        "xfoil_cd_free": 0.01328,
+        "xfoil_cd_tripped": 0.01601,
+        "xfoil_cd_blended": 0.013826000000000001,
+        "re_station": 346074.85330919566
+      },
+      "cl_rel_diff_vs_xfoil": 0.00337583186951069,
+      "cd_rel_diff_vs_xfoil": 0.12020280284523639,
+      "credibility_card": {
+        "design_id": "stageb_tr2_034_5575",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.004 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.004109748970147087,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 338016.96254872833,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1188.6729159919778
+    },
+    {
+      "case_index": 2,
+      "case_id": "02_q03_ndaa_allied_high_alt_fast_arm4_veriaero_stageb_tr3_007_3018",
+      "scenario_id": "q03_ndaa_allied_high_alt_fast",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr3_007_3018",
+      "snap_key": "26b54dad4f82512418eb144cc732c3f1c1af4ad8",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_PLETTENBERG_NOVA15"
+      },
+      "topology": {
+        "batt_n_series": 10,
+        "batt_n_parallel": 11
+      },
+      "objectives": {
+        "verified_range_km": 208.8266379569277,
+        "domestic_bom_cost_usd": 6345.0,
+        "cold_oei_margin": 0.12038365660623414
+      },
+      "operating_point": {
+        "reynolds": 449906.79052001395,
+        "mach": 0.07787246547164267,
+        "alpha_deg": 1.406,
+        "alpha_cruise_deg": 3.995288324603816,
+        "cl_cruise": 0.7129508284720225,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9608589442024018,
+        "first_layer_dy": 2.469848187315062e-05,
+        "progression_normal": 1.0769029735127431,
+        "estimated_yplus": 0.5000000135303518
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.537087446,
+        "final_log10_rms_rhou": -3.742165664,
+        "cl_final": 0.6916441055,
+        "cd_final": 0.008998868098,
+        "cl_delta_window": 0.00028089519999996426,
+        "cd_delta_window": 7.421680999999958e-06,
+        "mean_yplus": 0.23899087958181134,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.54, log10(rms[RhoU])=-3.74, dCL=2.81e-04, dCD=7.42e-06, cd_drift50=4.30e-07"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.54, log10(rms[RhoU])=-3.74, dCL=2.81e-04, dCD=7.42e-06, cd_drift50=4.30e-07",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7335,
+        "cd_free": 0.00781,
+        "cl_trip": 0.7181,
+        "cd_trip": 0.01395,
+        "cl_blended_80_20": 0.7304200000000001,
+        "cd_blended_80_20": 0.009038000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009309825900393415,
+        "cl_oas": 0.7129508284720225,
+        "l_over_d_h1": 11.670292325755,
+        "alpha_2d_deg": 1.406,
+        "cl_2d_target": 0.7337217624987459,
+        "xfoil_cd_free": 0.00776,
+        "xfoil_cd_tripped": 0.01397,
+        "xfoil_cd_blended": 0.009002000000000001,
+        "re_station": 457090.79470163235
+      },
+      "cl_rel_diff_vs_xfoil": 0.05308712042386582,
+      "cd_rel_diff_vs_xfoil": 0.004329708121265797,
+      "credibility_card": {
+        "design_id": "stageb_tr3_007_3018",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.003 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0025568930412343694,
+        "local_mach": 0.07787246547164267,
+        "min_reynolds": 449906.79052001395,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1166.7131563490257
+    },
+    {
+      "case_index": 3,
+      "case_id": "03_q04_hole_molicel_ban_allied_arm4_veriaero_stageb_tr1_038_4218",
+      "scenario_id": "q04_hole_molicel_ban_allied",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr1_038_4218",
+      "snap_key": "d3009bb056c6f13c4caf6e154b59634116a02327",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_UMAC_5215",
+        "esc": "ESC_ALLIED_EPROPELLED_E400_HV",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_MAXON_EC4POLE32"
+      },
+      "topology": {
+        "batt_n_series": 13,
+        "batt_n_parallel": 8
+      },
+      "objectives": {
+        "verified_range_km": 247.99786923953772,
+        "domestic_bom_cost_usd": 6453.0,
+        "cold_oei_margin": 0.09139541871943667
+      },
+      "operating_point": {
+        "reynolds": 442744.5007043034,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 1.895,
+        "alpha_cruise_deg": 2.3568551817482097,
+        "cl_cruise": 0.7171505302425859,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9630837941130335,
+        "first_layer_dy": 2.5069348783479505e-05,
+        "progression_normal": 1.0767840790067136,
+        "estimated_yplus": 0.5000014328856008
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.014733883,
+        "final_log10_rms_rhou": -3.6118772,
+        "cl_final": 0.6854840025,
+        "cd_final": 0.009605713985,
+        "cl_delta_window": 0.00022009940000000672,
+        "cd_delta_window": 5.6702739999999266e-05,
+        "mean_yplus": 0.2534257610400136,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.01, log10(rms[RhoU])=-3.61, dCL=2.20e-04, dCD=5.67e-05, cd_drift50=1.50e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.01, log10(rms[RhoU])=-3.61, dCL=2.20e-04, dCD=5.67e-05, cd_drift50=1.50e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7476,
+        "cd_free": 0.00696,
+        "cl_trip": 0.6955,
+        "cd_trip": 0.0139,
+        "cl_blended_80_20": 0.7371800000000001,
+        "cd_blended_80_20": 0.008348
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.008415440469476825,
+        "cl_oas": 0.7171505302425859,
+        "l_over_d_h1": 12.475159474237085,
+        "alpha_2d_deg": 1.895,
+        "cl_2d_target": 0.7477247113220349,
+        "xfoil_cd_free": 0.00691,
+        "xfoil_cd_tripped": 0.01406,
+        "xfoil_cd_blended": 0.00834,
+        "re_station": 452591.2666554845
+      },
+      "cl_rel_diff_vs_xfoil": 0.07012669565099444,
+      "cd_rel_diff_vs_xfoil": 0.15066051569238148,
+      "credibility_card": {
+        "design_id": "stageb_tr1_038_4218",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.014 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.014184857779541328,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 442744.5007043034,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1224.1320090530207
+    },
+    {
+      "case_index": 4,
+      "case_id": "04_q05_hole_epropelled_ban_arm4_veriaero_stageb_tr2_034_5575",
+      "scenario_id": "q05_hole_epropelled_ban",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr2_034_5575",
+      "snap_key": "753531f2301ae562f22ae9a0bfb9d4b349344f73",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_PRC_TMOTOR_MN6007II_160KV",
+        "esc": "ESC_PRC_HOBBYWING_XROTOR_80HV",
+        "cruise_motor": "MOTOR_CRUISE_PRC_SUNNYSKY_V4014"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 259.4189110920985,
+        "domestic_bom_cost_usd": 3428.5,
+        "cold_oei_margin": 0.09297784703695323
+      },
+      "operating_point": {
+        "reynolds": 367146.7613840308,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 1.639,
+        "alpha_cruise_deg": 3.683399021648266,
+        "cl_cruise": 0.8345058805586343,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9454474149760065,
+        "first_layer_dy": 2.9829583034993797e-05,
+        "progression_normal": 1.075396838266435,
+        "estimated_yplus": 0.5000000069835574
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.353198114,
+        "final_log10_rms_rhou": -3.58153143,
+        "cl_final": 0.7485055944,
+        "cd_final": 0.009501879729,
+        "cl_delta_window": 0.002312319900000026,
+        "cd_delta_window": 0.0002656123829999999,
+        "mean_yplus": 0.2675138175774079,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.35, log10(rms[RhoU])=-3.58, dCL=2.31e-03, dCD=2.66e-04, cd_drift50=4.10e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.35, log10(rms[RhoU])=-3.58, dCL=2.31e-03, dCD=2.66e-04, cd_drift50=4.10e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8837,
+        "cd_free": 0.00882,
+        "cl_trip": 0.7952,
+        "cd_trip": 0.01505,
+        "cl_blended_80_20": 0.8660000000000001,
+        "cd_blended_80_20": 0.010066
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.010740041112407976,
+        "cl_oas": 0.8345058805586343,
+        "l_over_d_h1": 12.254059161390485,
+        "alpha_2d_deg": 1.639,
+        "cl_2d_target": 0.8838435180703851,
+        "xfoil_cd_free": 0.00882,
+        "xfoil_cd_tripped": 0.01548,
+        "xfoil_cd_blended": 0.010152,
+        "re_station": 373997.7311089025
+      },
+      "cl_rel_diff_vs_xfoil": 0.13567483325635118,
+      "cd_rel_diff_vs_xfoil": 0.05604214891714681,
+      "credibility_card": {
+        "design_id": "stageb_tr2_034_5575",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.004 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.003943770240603206,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 367146.7613840308,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1276.9157952970127
+    },
+    {
+      "case_index": 5,
+      "case_id": "05_q06_hole_highvolt_esc_and_korean_cells_arm4_veriaero_stageb_tr3_039_9567",
+      "scenario_id": "q06_hole_highvolt_esc_and_korean_cells",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr3_039_9567",
+      "snap_key": "3fcf34e87f7b9b244fe79f1f2d053ed7989ed601",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_APD_80F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 10
+      },
+      "objectives": {
+        "verified_range_km": 228.995275592784,
+        "domestic_bom_cost_usd": 6160.0,
+        "cold_oei_margin": 0.12161351177548853
+      },
+      "operating_point": {
+        "reynolds": 412685.06092230964,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 1.776,
+        "alpha_cruise_deg": 0.8586673839003209,
+        "cl_cruise": 0.762766769747765,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9633693874838588,
+        "first_layer_dy": 2.6760557073365317e-05,
+        "progression_normal": 1.0762632429078312,
+        "estimated_yplus": 0.4999999363121776
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.070677201,
+        "final_log10_rms_rhou": -3.710379634,
+        "cl_final": 0.7450755666,
+        "cd_final": 0.01267668889,
+        "cl_delta_window": 0.004708079400000065,
+        "cd_delta_window": 0.00026200395999999987,
+        "mean_yplus": 0.27135824545358234,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.07, log10(rms[RhoU])=-3.71, dCL=4.71e-03, dCD=2.62e-04, cd_drift50=7.92e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.07, log10(rms[RhoU])=-3.71, dCL=4.71e-03, dCD=2.62e-04, cd_drift50=7.92e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8016,
+        "cd_free": 0.00997,
+        "cl_trip": 0.6787,
+        "cd_trip": 0.01701,
+        "cl_blended_80_20": 0.77702,
+        "cd_blended_80_20": 0.011378000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.011674400671847858,
+        "cl_oas": 0.762766769747765,
+        "l_over_d_h1": 11.899697005884137,
+        "alpha_2d_deg": 1.776,
+        "cl_2d_target": 0.8019587008882773,
+        "xfoil_cd_free": 0.00991,
+        "xfoil_cd_tripped": 0.01802,
+        "xfoil_cd_blended": 0.011532,
+        "re_station": 421132.88581510546
+      },
+      "cl_rel_diff_vs_xfoil": 0.04111146868806476,
+      "cd_rel_diff_vs_xfoil": 0.11414034891896627,
+      "credibility_card": {
+        "design_id": "stageb_tr3_039_9567",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.004 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0036030116717820863,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 412685.06092230964,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1194.3579088039696
+    },
+    {
+      "case_index": 6,
+      "case_id": "06_q07_eol_40pct_dcir_allied_cool_arm4_veriaero_stageb_tr2_034_5575",
+      "scenario_id": "q07_eol_40pct_dcir_allied_cool",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr2_034_5575",
+      "snap_key": "e39904aaf5fcc69b7f7c59fd3bf73b3842e4df4c",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_EPROPELLED_EM5215",
+        "esc": "ESC_ALLIED_APD_80F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_EPROPELLED_EM3520"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 192.35077169496842,
+        "domestic_bom_cost_usd": 5735.5,
+        "cold_oei_margin": 0.09660407696896918
+      },
+      "operating_point": {
+        "reynolds": 488462.35872207046,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 1.115,
+        "alpha_cruise_deg": 2.7745872103347127,
+        "cl_cruise": 0.7164067120108698,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9401039961913595,
+        "first_layer_dy": 2.2882962931123987e-05,
+        "progression_normal": 1.0775119611237765,
+        "estimated_yplus": 0.49999994523722757
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.461648997,
+        "final_log10_rms_rhou": -3.725310523,
+        "cl_final": 0.7027380756,
+        "cd_final": 0.009045920674,
+        "cl_delta_window": 0.0005803986000000316,
+        "cd_delta_window": 2.6844543999999387e-05,
+        "mean_yplus": 0.2468180104946861,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.46, log10(rms[RhoU])=-3.73, dCL=5.80e-04, dCD=2.68e-05, cd_drift50=2.18e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.46, log10(rms[RhoU])=-3.73, dCL=5.80e-04, dCD=2.68e-05, cd_drift50=2.18e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7768,
+        "cd_free": 0.00691,
+        "cl_trip": 0.7482,
+        "cd_trip": 0.01314,
+        "cl_blended_80_20": 0.7710800000000001,
+        "cd_blended_80_20": 0.008156
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.008826872270853445,
+        "cl_oas": 0.7164067120108698,
+        "l_over_d_h1": 10.978068490124397,
+        "alpha_2d_deg": 1.115,
+        "cl_2d_target": 0.7770017933678823,
+        "xfoil_cd_free": 0.00684,
+        "xfoil_cd_tripped": 0.01318,
+        "xfoil_cd_blended": 0.008108,
+        "re_station": 500249.0085716828
+      },
+      "cl_rel_diff_vs_xfoil": 0.08863143175805374,
+      "cd_rel_diff_vs_xfoil": 0.1091123925944091,
+      "credibility_card": {
+        "design_id": "stageb_tr2_034_5575",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.009 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.009219951649395285,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 488462.35872207046,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1222.0718081290834
+    },
+    {
+      "case_index": 7,
+      "case_id": "07_q08_eol_60pct_dcir_full_heavy_arm4_veriaero_stageb_tr3_008_1183",
+      "scenario_id": "q08_eol_60pct_dcir_full_heavy",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr3_008_1183",
+      "snap_key": "bebe3128f3b4224949ec91be83c985889f6655a1",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_PRC_TMOTOR_P60_170KV",
+        "esc": "ESC_PRC_HOBBYWING_XROTOR_80HV",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 14,
+        "batt_n_parallel": 7
+      },
+      "objectives": {
+        "verified_range_km": 184.348941227593,
+        "domestic_bom_cost_usd": 3917.0,
+        "cold_oei_margin": -0.28200000000000003
+      },
+      "operating_point": {
+        "reynolds": 436283.27087642567,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 4.551,
+        "alpha_cruise_deg": 4.078911497304659,
+        "cl_cruise": 0.7382286752601677,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9631110167566534,
+        "first_layer_dy": 2.5413797431890623e-05,
+        "progression_normal": 1.076675214760147,
+        "estimated_yplus": 0.49999906138395306
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.707388186,
+        "final_log10_rms_rhou": -4.092528594,
+        "cl_final": 0.7687537244,
+        "cd_final": 0.009277075996,
+        "cl_delta_window": 0.00034257640000001643,
+        "cd_delta_window": 7.098951999998451e-06,
+        "mean_yplus": 0.25003375723384896,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.71, log10(rms[RhoU])=-4.09, dCL=3.43e-04, dCD=7.10e-06, cd_drift50=2.79e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.71, log10(rms[RhoU])=-4.09, dCL=3.43e-04, dCD=7.10e-06, cd_drift50=2.79e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7746,
+        "cd_free": 0.00825,
+        "cl_trip": 0.7587,
+        "cd_trip": 0.01412,
+        "cl_blended_80_20": 0.77142,
+        "cd_blended_80_20": 0.009424000000000002
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.00940914633893103,
+        "cl_oas": 0.7382286752601677,
+        "l_over_d_h1": 13.182959326110472,
+        "alpha_2d_deg": 4.551,
+        "cl_2d_target": 0.7746383973193887,
+        "xfoil_cd_free": 0.00819,
+        "xfoil_cd_tripped": 0.01414,
+        "xfoil_cd_blended": 0.00938,
+        "re_station": 445762.9908831342
+      },
+      "cl_rel_diff_vs_xfoil": 0.0034563215887583806,
+      "cd_rel_diff_vs_xfoil": 0.015590407894736986,
+      "credibility_card": {
+        "design_id": "stageb_tr3_008_1183",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.007 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.006623646998886286,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 436283.27087642567,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1295.762879216927
+    },
+    {
+      "case_index": 8,
+      "case_id": "08_q09_eol_50pct_dcir_ndaa_hot_arm4_veriaero_stageb_tr0_035_4661",
+      "scenario_id": "q09_eol_50pct_dcir_ndaa_hot",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr0_035_4661",
+      "snap_key": "79c6039a50e3526ee7e8693dfd65050aa10da6c5",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_KONTRONIK_KOSMIK_160HV",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_PLETTENBERG_NOVA15"
+      },
+      "topology": {
+        "batt_n_series": 10,
+        "batt_n_parallel": 11
+      },
+      "objectives": {
+        "verified_range_km": 236.78497189677452,
+        "domestic_bom_cost_usd": 6645.0,
+        "cold_oei_margin": -0.04986178713189759
+      },
+      "operating_point": {
+        "reynolds": 382704.995374781,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 5.117,
+        "alpha_cruise_deg": 7.030732906069321,
+        "cl_cruise": 0.8734165795620005,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9636213133998597,
+        "first_layer_dy": 2.870189290693272e-05,
+        "progression_normal": 1.0757043999842635,
+        "estimated_yplus": 0.5000003835426095
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.11052422,
+        "final_log10_rms_rhou": -3.83008802,
+        "cl_final": 0.9000675016,
+        "cd_final": 0.01117956776,
+        "cl_delta_window": 0.00020319070000007766,
+        "cd_delta_window": 1.2551229999999483e-05,
+        "mean_yplus": 0.27468446051845186,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.11, log10(rms[RhoU])=-3.83, dCL=2.03e-04, dCD=1.26e-05, cd_drift50=4.74e-07"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.11, log10(rms[RhoU])=-3.83, dCL=2.03e-04, dCD=1.26e-05, cd_drift50=4.74e-07",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.9185,
+        "cd_free": 0.00994,
+        "cl_trip": 0.874,
+        "cd_trip": 0.01598,
+        "cl_blended_80_20": 0.9096,
+        "cd_blended_80_20": 0.011148
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.010934489586584899,
+        "cl_oas": 0.8734165795620005,
+        "l_over_d_h1": 13.107175868916748,
+        "alpha_2d_deg": 5.117,
+        "cl_2d_target": 0.9187013408522938,
+        "xfoil_cd_free": 0.00986,
+        "xfoil_cd_tripped": 0.01622,
+        "xfoil_cd_blended": 0.011132000000000001,
+        "re_station": 392013.68006855116
+      },
+      "cl_rel_diff_vs_xfoil": 0.010479879507475729,
+      "cd_rel_diff_vs_xfoil": 0.0028316971654108484,
+      "credibility_card": {
+        "design_id": "stageb_tr0_035_4661",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.007 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.006743236081935695,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 382704.995374781,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1148.4984216300072
+    },
+    {
+      "case_index": 9,
+      "case_id": "09_q10_arctic_neg15c_coldsoak_allied_arm4_veriaero_stageb_tr0_033_2569",
+      "scenario_id": "q10_arctic_neg15c_coldsoak_allied",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr0_033_2569",
+      "snap_key": "73a67013966eca0835c95dcd6ce1b968f69fbc20",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MOLICEL_M65A",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 11
+      },
+      "objectives": {
+        "verified_range_km": 210.19361342286135,
+        "domestic_bom_cost_usd": 5330.5,
+        "cold_oei_margin": 0.09612812629248363
+      },
+      "operating_point": {
+        "reynolds": 447426.9233691732,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 3.324,
+        "alpha_cruise_deg": 6.300038704910289,
+        "cl_cruise": 0.7840017633712874,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9631117990536358,
+        "first_layer_dy": 2.4825598954715856e-05,
+        "progression_normal": 1.0768620222455731,
+        "estimated_yplus": 0.5000005902475925
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.598693947,
+        "final_log10_rms_rhou": -3.30615237,
+        "cl_final": 0.8071366574,
+        "cd_final": 0.01127671166,
+        "cl_delta_window": 0.0005254153000000539,
+        "cd_delta_window": 6.744447999999965e-05,
+        "mean_yplus": 0.3134375271315758,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.60, log10(rms[RhoU])=-3.31, dCL=5.25e-04, dCD=6.74e-05, cd_drift50=1.63e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.60, log10(rms[RhoU])=-3.31, dCL=5.25e-04, dCD=6.74e-05, cd_drift50=1.63e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8513,
+        "cd_free": 0.0091,
+        "cl_trip": 0.8064,
+        "cd_trip": 0.01552,
+        "cl_blended_80_20": 0.84232,
+        "cd_blended_80_20": 0.010384000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.010286534437310788,
+        "cl_oas": 0.7840017633712874,
+        "l_over_d_h1": 11.434418948212707,
+        "alpha_2d_deg": 3.324,
+        "cl_2d_target": 0.8515890148755586,
+        "xfoil_cd_free": 0.00902,
+        "xfoil_cd_tripped": 0.01572,
+        "xfoil_cd_blended": 0.010360000000000001,
+        "re_station": 457366.2382201155
+      },
+      "cl_rel_diff_vs_xfoil": 0.04176956809763511,
+      "cd_rel_diff_vs_xfoil": 0.08596992103235747,
+      "credibility_card": {
+        "design_id": "stageb_tr0_033_2569",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.004 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0039348482872607095,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 447426.9233691732,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1025.0338634640211
+    },
+    {
+      "case_index": 10,
+      "case_id": "10_q11_arctic_neg20c_extreme_coldsoak_arm4_veriaero_stageb_tr2_010_5637",
+      "scenario_id": "q11_arctic_neg20c_extreme_coldsoak",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr2_010_5637",
+      "snap_key": "7dc1159d5decedc67592b322c217d35326278cf6",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MOLICEL_P42A",
+        "lift_motor": "MOTOR_LIFT_ALLIED_EPROPELLED_EM5215",
+        "esc": "ESC_ALLIED_APD_120F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_PLETTENBERG_NOVA15"
+      },
+      "topology": {
+        "batt_n_series": 13,
+        "batt_n_parallel": 11
+      },
+      "objectives": {
+        "verified_range_km": 171.2159232216094,
+        "domestic_bom_cost_usd": 5101.5,
+        "cold_oei_margin": 0.12135113177754071
+      },
+      "operating_point": {
+        "reynolds": 497993.98860411067,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 2.548,
+        "alpha_cruise_deg": 6.439526389679381,
+        "cl_cruise": 0.7644503789388792,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9626772579535099,
+        "first_layer_dy": 2.2475982994270394e-05,
+        "progression_normal": 1.077655082999231,
+        "estimated_yplus": 0.49999987148933406
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.177270379,
+        "final_log10_rms_rhou": -3.524535039,
+        "cl_final": 0.735606598,
+        "cd_final": 0.009449009469,
+        "cl_delta_window": 0.00019035420000002023,
+        "cd_delta_window": 2.906197199999995e-05,
+        "mean_yplus": 0.27306719198822976,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.18, log10(rms[RhoU])=-3.52, dCL=1.90e-04, dCD=2.91e-05, cd_drift50=6.81e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.18, log10(rms[RhoU])=-3.52, dCL=1.90e-04, dCD=2.91e-05, cd_drift50=6.81e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8025,
+        "cd_free": 0.00671,
+        "cl_trip": 0.7495,
+        "cd_trip": 0.01369,
+        "cl_blended_80_20": 0.7919,
+        "cd_blended_80_20": 0.008106
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.008411598747245843,
+        "cl_oas": 0.7644503789388792,
+        "l_over_d_h1": 11.626193910156555,
+        "alpha_2d_deg": 2.548,
+        "cl_2d_target": 0.8025645656537523,
+        "xfoil_cd_free": 0.00668,
+        "xfoil_cd_tripped": 0.01389,
+        "xfoil_cd_blended": 0.008122,
+        "re_station": 505845.73243548843
+      },
+      "cl_rel_diff_vs_xfoil": 0.07108650334638225,
+      "cd_rel_diff_vs_xfoil": 0.16568091154700215,
+      "credibility_card": {
+        "design_id": "stageb_tr2_010_5637",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.005 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.005132359199834306,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 497993.98860411067,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1065.5286177820526
+    },
+    {
+      "case_index": 11,
+      "case_id": "11_q12_combined_arctic_hole_eol_arm4_veriaero_stageb_tr0_037_4779",
+      "scenario_id": "q12_combined_arctic_hole_eol",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr0_037_4779",
+      "snap_key": "2291663ce990ad269c3c7ad438944204c631685d",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MOLICEL_P45B",
+        "lift_motor": "MOTOR_LIFT_ALLIED_UMAC_5215",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_EPROPELLED_EM3520"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 12
+      },
+      "objectives": {
+        "verified_range_km": 163.0588573352493,
+        "domestic_bom_cost_usd": 4417.6,
+        "cold_oei_margin": 0.059667681750323706
+      },
+      "operating_point": {
+        "reynolds": 449260.6815827038,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 1.63,
+        "alpha_cruise_deg": 3.5888169244033987,
+        "cl_cruise": 0.7951223946371662,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9630288323268138,
+        "first_layer_dy": 2.4731471310306508e-05,
+        "progression_normal": 1.0768923256718381,
+        "estimated_yplus": 0.5000001736688977
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.013522978,
+        "final_log10_rms_rhou": -3.640918159,
+        "cl_final": 0.7477053739,
+        "cd_final": 0.0121774037,
+        "cl_delta_window": 0.001209819199999962,
+        "cd_delta_window": 7.85389899999999e-05,
+        "mean_yplus": 0.2680066316030346,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.01, log10(rms[RhoU])=-3.64, dCL=1.21e-03, dCD=7.85e-05, cd_drift50=1.89e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.01, log10(rms[RhoU])=-3.64, dCL=1.21e-03, dCD=7.85e-05, cd_drift50=1.89e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8384,
+        "cd_free": 0.00859,
+        "cl_trip": 0.711,
+        "cd_trip": 0.01602,
+        "cl_blended_80_20": 0.8129200000000001,
+        "cd_blended_80_20": 0.010076000000000002
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.010407992658945004,
+        "cl_oas": 0.7951223946371662,
+        "l_over_d_h1": 11.675640847225823,
+        "alpha_2d_deg": 1.63,
+        "cl_2d_target": 0.8383027971367236,
+        "xfoil_cd_free": 0.00853,
+        "xfoil_cd_tripped": 0.01692,
+        "xfoil_cd_blended": 0.010208,
+        "re_station": 460087.7844361625
+      },
+      "cl_rel_diff_vs_xfoil": 0.08022268624218871,
+      "cd_rel_diff_vs_xfoil": 0.20855534934497802,
+      "credibility_card": {
+        "design_id": "stageb_tr0_037_4779",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.004 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0038491184786729536,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 449260.6815827038,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1185.2345232239459
+    },
+    {
+      "case_index": 12,
+      "case_id": "12_q01_ndaa_strict_heavy_headwind_arm4_veriaero_stageb_tr2_033_2779",
+      "scenario_id": "q01_ndaa_strict_heavy_headwind",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr2_033_2779",
+      "snap_key": "a8559e24465396a559e9158ddd05d2fbc64bce2e",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 12,
+        "batt_n_parallel": 8
+      },
+      "objectives": {
+        "verified_range_km": 191.09345515417616,
+        "domestic_bom_cost_usd": 5932.0,
+        "cold_oei_margin": 0.17752062808811575
+      },
+      "operating_point": {
+        "reynolds": 418970.46143374516,
+        "mach": 0.07346459006758742,
+        "alpha_deg": 1.215,
+        "alpha_cruise_deg": 3.2336701818890496,
+        "cl_cruise": 0.7346136226768637,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9444056145063935,
+        "first_layer_dy": 2.638756567023676e-05,
+        "progression_normal": 1.0763752325929374,
+        "estimated_yplus": 0.4999998562191851
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.263216213,
+        "final_log10_rms_rhou": -3.534109296,
+        "cl_final": 0.6862525757,
+        "cd_final": 0.01037343018,
+        "cl_delta_window": 0.005869238299999968,
+        "cd_delta_window": 0.0004855002699999996,
+        "mean_yplus": 0.2683054582359126,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.26, log10(rms[RhoU])=-3.53, dCL=5.87e-03, dCD=4.86e-04, cd_drift50=1.36e-04"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.26, log10(rms[RhoU])=-3.53, dCL=5.87e-03, dCD=4.86e-04, cd_drift50=1.36e-04",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7717,
+        "cd_free": 0.01036,
+        "cl_trip": 0.6761,
+        "cd_trip": 0.01499,
+        "cl_blended_80_20": 0.7525800000000001,
+        "cd_blended_80_20": 0.011286000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.011688930337107084,
+        "cl_oas": 0.7346136226768637,
+        "l_over_d_h1": 11.207475465159344,
+        "alpha_2d_deg": 1.215,
+        "cl_2d_target": 0.7717899928385984,
+        "xfoil_cd_free": 0.01029,
+        "xfoil_cd_tripped": 0.01538,
+        "xfoil_cd_blended": 0.011308000000000002,
+        "re_station": 426126.55762275174
+      },
+      "cl_rel_diff_vs_xfoil": 0.08813338688245788,
+      "cd_rel_diff_vs_xfoil": 0.08085856990962258,
+      "credibility_card": {
+        "design_id": "stageb_tr2_033_2779",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.005 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0054140650940127395,
+        "local_mach": 0.07346459006758742,
+        "min_reynolds": 418970.46143374516,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1075.8204199809115
+    },
+    {
+      "case_index": 13,
+      "case_id": "13_q02_ndaa_us_prc_mfg_allowed_hot_arm4_veriaero_stageb_tr1_024_3625",
+      "scenario_id": "q02_ndaa_us_prc_mfg_allowed_hot",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr1_024_3625",
+      "snap_key": "0dcd4f411ea032537fea13aa06a7e2dce43c9451",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_US_PRC_KDE_7208XF_135",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_PLETTENBERG_ADV30"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 8
+      },
+      "objectives": {
+        "verified_range_km": 215.18579963904114,
+        "domestic_bom_cost_usd": 5366.0,
+        "cold_oei_margin": -0.06703240178656271
+      },
+      "operating_point": {
+        "reynolds": 329401.85387336084,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 6.578,
+        "alpha_cruise_deg": 5.848156782828907,
+        "cl_cruise": 0.9319550683558249,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9641289951917876,
+        "first_layer_dy": 3.2990977241222996e-05,
+        "progression_normal": 1.0745927319586288,
+        "estimated_yplus": 0.49999954240752337
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.151715717,
+        "final_log10_rms_rhou": -3.636942899,
+        "cl_final": 0.9750605498,
+        "cd_final": 0.0138603974,
+        "cl_delta_window": 0.00021325009999995093,
+        "cd_delta_window": 2.3682489999999473e-05,
+        "mean_yplus": 0.27924620951884066,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.15, log10(rms[RhoU])=-3.64, dCL=2.13e-04, dCD=2.37e-05, cd_drift50=1.52e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.15, log10(rms[RhoU])=-3.64, dCL=2.13e-04, dCD=2.37e-05, cd_drift50=1.52e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 1.0051,
+        "cd_free": 0.01174,
+        "cl_trip": 0.8837,
+        "cd_trip": 0.0179,
+        "cl_blended_80_20": 0.9808200000000001,
+        "cd_blended_80_20": 0.012972000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.014212694959668499,
+        "cl_oas": 0.9319550683558249,
+        "l_over_d_h1": 13.239960408330202,
+        "alpha_2d_deg": 6.578,
+        "cl_2d_target": 1.0051747698859799,
+        "xfoil_cd_free": 0.01169,
+        "xfoil_cd_tripped": 0.0195,
+        "xfoil_cd_blended": 0.013252000000000002,
+        "re_station": 333898.09472758026
+      },
+      "cl_rel_diff_vs_xfoil": 0.005872076629758902,
+      "cd_rel_diff_vs_xfoil": 0.0684857693493678,
+      "credibility_card": {
+        "design_id": "stageb_tr1_024_3625",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.011 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.010911114555207518,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 329401.85387336084,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1090.6180429160595
+    },
+    {
+      "case_index": 14,
+      "case_id": "14_q03_ndaa_allied_high_alt_fast_arm4_veriaero_stageb_tr0_006_5235",
+      "scenario_id": "q03_ndaa_allied_high_alt_fast",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr0_006_5235",
+      "snap_key": "0692e0f3a9ab377d611734157a6135b09bf88214",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MOLICEL_M65A",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_PLETTENBERG_NOVA15"
+      },
+      "topology": {
+        "batt_n_series": 12,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 207.8798567194528,
+        "domestic_bom_cost_usd": 5334.0,
+        "cold_oei_margin": 0.11362851377077914
+      },
+      "operating_point": {
+        "reynolds": 380397.8843218076,
+        "mach": 0.07787246547164267,
+        "alpha_deg": 4.567,
+        "alpha_cruise_deg": 5.310629586431077,
+        "cl_cruise": 0.8195118247233633,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9636406944889747,
+        "first_layer_dy": 2.8863492808421232e-05,
+        "progression_normal": 1.0756595937793394,
+        "estimated_yplus": 0.5000002462860688
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.147026009,
+        "final_log10_rms_rhou": -3.752431203,
+        "cl_final": 0.8241401251,
+        "cd_final": 0.01030650134,
+        "cl_delta_window": 0.000863754800000005,
+        "cd_delta_window": 9.213333999999983e-05,
+        "mean_yplus": 0.25007169076886315,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.15, log10(rms[RhoU])=-3.75, dCL=8.64e-04, dCD=9.21e-05, cd_drift50=2.87e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.15, log10(rms[RhoU])=-3.75, dCL=8.64e-04, dCD=9.21e-05, cd_drift50=2.87e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8484,
+        "cd_free": 0.00921,
+        "cl_trip": 0.8107,
+        "cd_trip": 0.0152,
+        "cl_blended_80_20": 0.8408600000000002,
+        "cd_blended_80_20": 0.010408
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.010352599968445517,
+        "cl_oas": 0.8195118247233633,
+        "l_over_d_h1": 12.480962844074979,
+        "alpha_2d_deg": 4.567,
+        "cl_2d_target": 0.8483732026260947,
+        "xfoil_cd_free": 0.00916,
+        "xfoil_cd_tripped": 0.01538,
+        "xfoil_cd_blended": 0.010404,
+        "re_station": 387171.1940436034
+      },
+      "cl_rel_diff_vs_xfoil": 0.019884255286254728,
+      "cd_rel_diff_vs_xfoil": 0.009751985011529693,
+      "credibility_card": {
+        "design_id": "stageb_tr0_006_5235",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.013 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.013048079699666685,
+        "local_mach": 0.07787246547164267,
+        "min_reynolds": 380397.8843218076,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1127.5788925689412
+    },
+    {
+      "case_index": 15,
+      "case_id": "15_q04_hole_molicel_ban_allied_arm4_veriaero_stageb_tr1_003_0956",
+      "scenario_id": "q04_hole_molicel_ban_allied",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr1_003_0956",
+      "snap_key": "826b22e3b89c38f7b7612051c97b4c4462341341",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_EPROPELLED_EM5215",
+        "esc": "ESC_ALLIED_APD_120F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_MAXON_EC4POLE32"
+      },
+      "topology": {
+        "batt_n_series": 14,
+        "batt_n_parallel": 7
+      },
+      "objectives": {
+        "verified_range_km": 220.44985315489924,
+        "domestic_bom_cost_usd": 6166.0,
+        "cold_oei_margin": 0.15987106395795544
+      },
+      "operating_point": {
+        "reynolds": 419278.24891051627,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 1.976,
+        "alpha_cruise_deg": 3.0930331222061813,
+        "cl_cruise": 0.7964639018618388,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9519924977972791,
+        "first_layer_dy": 2.6369577719536616e-05,
+        "progression_normal": 1.076380673255085,
+        "estimated_yplus": 0.49999985068761194
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.950414301,
+        "final_log10_rms_rhou": -3.513052437,
+        "cl_final": 0.7816010697,
+        "cd_final": 0.01052801289,
+        "cl_delta_window": 0.0008657776999999589,
+        "cd_delta_window": 0.00022397788999999925,
+        "mean_yplus": 0.2896358374506235,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.95, log10(rms[RhoU])=-3.51, dCL=8.66e-04, dCD=2.24e-04, cd_drift50=1.20e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.95, log10(rms[RhoU])=-3.51, dCL=8.66e-04, dCD=2.24e-04, cd_drift50=1.20e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8524,
+        "cd_free": 0.00809,
+        "cl_trip": 0.826,
+        "cd_trip": 0.01428,
+        "cl_blended_80_20": 0.8471200000000001,
+        "cd_blended_80_20": 0.009328
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009365135928372525,
+        "cl_oas": 0.7964639018618388,
+        "l_over_d_h1": 11.870662530524273,
+        "alpha_2d_deg": 1.976,
+        "cl_2d_target": 0.8527343400654007,
+        "xfoil_cd_free": 0.00802,
+        "xfoil_cd_tripped": 0.01433,
+        "xfoil_cd_blended": 0.009282,
+        "re_station": 429351.8495992299
+      },
+      "cl_rel_diff_vs_xfoil": 0.07734315126546429,
+      "cd_rel_diff_vs_xfoil": 0.12864632182675828,
+      "credibility_card": {
+        "design_id": "stageb_tr1_003_0956",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.026 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.025914824135598077,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 419278.24891051627,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1047.9143473729491
+    },
+    {
+      "case_index": 16,
+      "case_id": "16_q05_hole_epropelled_ban_arm4_veriaero_stageb_tr3_016_8295",
+      "scenario_id": "q05_hole_epropelled_ban",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr3_016_8295",
+      "snap_key": "133d6cb55f638133cbee6e8ecff2fde82c3c39b3",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MOLICEL_M65A",
+        "lift_motor": "MOTOR_LIFT_PRC_TMOTOR_P60_170KV",
+        "esc": "ESC_ALLIED_APD_80F3X",
+        "cruise_motor": "MOTOR_CRUISE_PRC_TMOTOR_AT4120"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 249.22837487096783,
+        "domestic_bom_cost_usd": 3189.5,
+        "cold_oei_margin": 0.11234462368181798
+      },
+      "operating_point": {
+        "reynolds": 354666.36126534146,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 4.966,
+        "alpha_cruise_deg": 5.9083536415233535,
+        "cl_cruise": 0.8775101696764189,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9638885886911612,
+        "first_layer_dy": 3.080302868378082e-05,
+        "progression_normal": 1.0751405276843602,
+        "estimated_yplus": 0.49999928288439566
+      },
+      "su2_status": "RESOLVED_PASS",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "LSB_DAMPED_PASS",
+        "passed": true,
+        "final_log10_rms_rho": -7.041880683,
+        "final_log10_rms_rhou": -3.699532926,
+        "cl_final": 0.9050560063,
+        "cd_final": 0.01123511163,
+        "cl_delta_window": 7.73962000000239e-05,
+        "cd_delta_window": 2.6235079999999134e-05,
+        "mean_yplus": 0.27998498814323775,
+        "iterations_completed": 2500,
+        "reason": "LSB_DAMPED_PASS: rms[Rho] <= -4.5, rms[RhoU]=-3.70 and 250-iter Cauchy delta <= 1e-4"
+      },
+      "su2_error": null,
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.927,
+        "cd_free": 0.01025,
+        "cl_trip": 0.8982,
+        "cd_trip": 0.01606,
+        "cl_blended_80_20": 0.9212400000000001,
+        "cd_blended_80_20": 0.011412000000000002
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.011056172910154262,
+        "cl_oas": 0.8775101696764189,
+        "l_over_d_h1": 12.607326990989003,
+        "alpha_2d_deg": 4.966,
+        "cl_2d_target": 0.92721059798154,
+        "xfoil_cd_free": 0.01019,
+        "xfoil_cd_tripped": 0.01619,
+        "xfoil_cd_blended": 0.011389999999999999,
+        "re_station": 361668.6709213556
+      },
+      "cl_rel_diff_vs_xfoil": 0.017567619404281195,
+      "cd_rel_diff_vs_xfoil": 0.015500207676130489,
+      "credibility_card": {
+        "design_id": "stageb_tr3_016_8295",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "AMBER",
+        "flags": [
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.016 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.015815408258350528,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 354666.36126534146,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1071.2504531370942
+    },
+    {
+      "case_index": 17,
+      "case_id": "17_q06_hole_highvolt_esc_and_korean_cells_arm4_veriaero_stageb_tr3_030_7191",
+      "scenario_id": "q06_hole_highvolt_esc_and_korean_cells",
+      "arm_id": "arm4_veriaero",
+      "design_id": "stageb_tr3_030_7191",
+      "snap_key": "75ebe577255fb18878c2c9c9e08b15fbaabbe2ee",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_UMAC_5215",
+        "esc": "ESC_ALLIED_APD_80F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 13,
+        "batt_n_parallel": 8
+      },
+      "objectives": {
+        "verified_range_km": 226.35834524547408,
+        "domestic_bom_cost_usd": 5323.0,
+        "cold_oei_margin": 0.11480240709315268
+      },
+      "operating_point": {
+        "reynolds": 393748.442804366,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 2.9,
+        "alpha_cruise_deg": 4.660141784379933,
+        "cl_cruise": 0.777328542728449,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9635403443064349,
+        "first_layer_dy": 2.7953560797720085e-05,
+        "progression_normal": 1.0759152216688135,
+        "estimated_yplus": 0.49999904345266605
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.952232926,
+        "final_log10_rms_rhou": -3.411517177,
+        "cl_final": 0.768975345,
+        "cd_final": 0.01247481906,
+        "cl_delta_window": 0.0007157247999999283,
+        "cd_delta_window": 6.966094000000062e-05,
+        "mean_yplus": 0.33061385239259555,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.95, log10(rms[RhoU])=-3.41, dCL=7.16e-04, dCD=6.97e-05, cd_drift50=6.43e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.95, log10(rms[RhoU])=-3.41, dCL=7.16e-04, dCD=6.97e-05, cd_drift50=6.43e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8239,
+        "cd_free": 0.00929,
+        "cl_trip": 0.7497,
+        "cd_trip": 0.0161,
+        "cl_blended_80_20": 0.8090600000000001,
+        "cd_blended_80_20": 0.010652
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.01064812038084102,
+        "cl_oas": 0.777328542728449,
+        "l_over_d_h1": 12.010911960227157,
+        "alpha_2d_deg": 2.9,
+        "cl_2d_target": 0.823925440246529,
+        "xfoil_cd_free": 0.00921,
+        "xfoil_cd_tripped": 0.01648,
+        "xfoil_cd_blended": 0.010664,
+        "re_station": 403379.9916525039
+      },
+      "cl_rel_diff_vs_xfoil": 0.04954472474229368,
+      "cd_rel_diff_vs_xfoil": 0.17112458317686816,
+      "credibility_card": {
+        "design_id": "stageb_tr3_030_7191",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.010 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.009512274618371702,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 393748.442804366,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 986.0732676089974
+    },
+    {
+      "case_index": 18,
+      "case_id": "18_q01_ndaa_strict_heavy_headwind_arm1_fixed_bom_arm1_0087",
+      "scenario_id": "q01_ndaa_strict_heavy_headwind",
+      "arm_id": "arm1_fixed_bom",
+      "design_id": "arm1_0087",
+      "snap_key": "428e850a9c211b8f6f73117e3a4afef8c5267d5e",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MOLICEL_P42A",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_EPROPELLED_EM3520"
+      },
+      "topology": {
+        "batt_n_series": 10,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 108.4553191726115,
+        "domestic_bom_cost_usd": 4465.0,
+        "cold_oei_margin": 0.11186338800682223
+      },
+      "operating_point": {
+        "reynolds": 591408.3241692666,
+        "mach": 0.07346459006758742,
+        "alpha_deg": -1.102,
+        "alpha_cruise_deg": -0.5213829634779605,
+        "cl_cruise": 0.5440999600202382,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.962088618529599,
+        "first_layer_dy": 1.9159694133572324e-05,
+        "progression_normal": 1.0789280122920328,
+        "estimated_yplus": 0.5000000031401355
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.351335015,
+        "final_log10_rms_rhou": -3.593245688,
+        "cl_final": 0.4396621009,
+        "cd_final": 0.009850553007,
+        "cl_delta_window": 0.005627194599999996,
+        "cd_delta_window": 0.00037961239300000026,
+        "mean_yplus": 0.24804503095264618,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.35, log10(rms[RhoU])=-3.59, dCL=5.63e-03, dCD=3.80e-04, cd_drift50=1.07e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.35, log10(rms[RhoU])=-3.59, dCL=5.63e-03, dCD=3.80e-04, cd_drift50=1.07e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.5784,
+        "cd_free": 0.00773,
+        "cl_trip": 0.4878,
+        "cd_trip": 0.01363,
+        "cl_blended_80_20": 0.56028,
+        "cd_blended_80_20": 0.008910000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009205908953329458,
+        "cl_oas": 0.5440999600202382,
+        "l_over_d_h1": 11.49579720693299,
+        "alpha_2d_deg": -1.102,
+        "cl_2d_target": 0.5785051303307067,
+        "xfoil_cd_free": 0.00769,
+        "xfoil_cd_tripped": 0.01381,
+        "xfoil_cd_blended": 0.008914,
+        "re_station": 604769.1961500212
+      },
+      "cl_rel_diff_vs_xfoil": 0.2152814648033126,
+      "cd_rel_diff_vs_xfoil": 0.10556150471380447,
+      "credibility_card": {
+        "design_id": "arm1_0087",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.015 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.015049450439946996,
+        "local_mach": 0.07346459006758742,
+        "min_reynolds": 591408.3241692666,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1163.0759793960024
+    },
+    {
+      "case_index": 19,
+      "case_id": "19_q02_ndaa_us_prc_mfg_allowed_hot_arm2_stage_c_only_arm2_c_179",
+      "scenario_id": "q02_ndaa_us_prc_mfg_allowed_hot",
+      "arm_id": "arm2_stage_c_only",
+      "design_id": "arm2_c_179",
+      "snap_key": "5da1be7f450674b1d8593485dc2fb6a39125ed92",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_PLETTENBERG_ORBIT30",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 10,
+        "batt_n_parallel": 8
+      },
+      "objectives": {
+        "verified_range_km": 183.82233560061007,
+        "domestic_bom_cost_usd": 6520.0,
+        "cold_oei_margin": -0.03145977922386166
+      },
+      "operating_point": {
+        "reynolds": 494596.35544541356,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 4.599,
+        "alpha_cruise_deg": 5.652738216214958,
+        "cl_cruise": 0.7128035003137331,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9627402447398543,
+        "first_layer_dy": 2.2619319826826042e-05,
+        "progression_normal": 1.077604383196205,
+        "estimated_yplus": 0.4999999044604757
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.156727996,
+        "final_log10_rms_rhou": -3.622243888,
+        "cl_final": 0.7357753039,
+        "cd_final": 0.009405133928,
+        "cl_delta_window": 0.0005564879999999661,
+        "cd_delta_window": 0.0001262018040000014,
+        "mean_yplus": 0.28631388685451103,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.16, log10(rms[RhoU])=-3.62, dCL=5.56e-04, dCD=1.26e-04, cd_drift50=1.92e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.16, log10(rms[RhoU])=-3.62, dCL=5.56e-04, dCD=1.26e-04, cd_drift50=1.92e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7496,
+        "cd_free": 0.00882,
+        "cl_trip": 0.7458,
+        "cd_trip": 0.01329,
+        "cl_blended_80_20": 0.7488400000000002,
+        "cd_blended_80_20": 0.009714
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009515585278566394,
+        "cl_oas": 0.7128035003137331,
+        "l_over_d_h1": 12.271753816946198,
+        "alpha_2d_deg": 4.599,
+        "cl_2d_target": 0.749571777871152,
+        "xfoil_cd_free": 0.00881,
+        "xfoil_cd_tripped": 0.0133,
+        "xfoil_cd_blended": 0.009708000000000001,
+        "re_station": 495554.99829272984
+      },
+      "cl_rel_diff_vs_xfoil": 0.017446578841942416,
+      "cd_rel_diff_vs_xfoil": 0.03179597199917656,
+      "credibility_card": {
+        "design_id": "arm2_c_179",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.009 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.008775911925970829,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 494596.35544541356,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1096.7420965189813
+    },
+    {
+      "case_index": 20,
+      "case_id": "20_q03_ndaa_allied_high_alt_fast_arm3b_corpus_ret_stageb_tr1_027_2417",
+      "scenario_id": "q03_ndaa_allied_high_alt_fast",
+      "arm_id": "arm3b_corpus_ret",
+      "design_id": "stageb_tr1_027_2417",
+      "snap_key": "954be2133989397c2533c4191959089e12799e18",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_UMAC_5215",
+        "esc": "ESC_ALLIED_KONTRONIK_KOSMIK_160HV",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_MAXON_EC4POLE32"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 10
+      },
+      "objectives": {
+        "verified_range_km": 226.22828190046366,
+        "domestic_bom_cost_usd": 7935.0,
+        "cold_oei_margin": -0.20992925504187487
+      },
+      "operating_point": {
+        "reynolds": 489051.5812458794,
+        "mach": 0.07787246547164267,
+        "alpha_deg": 1.638,
+        "alpha_cruise_deg": 2.3207359055257157,
+        "cl_cruise": 0.7383357318436384,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9627878242584658,
+        "first_layer_dy": 2.285736096438316e-05,
+        "progression_normal": 1.0775208893913948,
+        "estimated_yplus": 0.499999942158208
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.053310036,
+        "final_log10_rms_rhou": -3.709246738,
+        "cl_final": 0.6395387426,
+        "cd_final": 0.01051927943,
+        "cl_delta_window": 0.002477163999999976,
+        "cd_delta_window": 0.00012235782000000021,
+        "mean_yplus": 0.2525936731925377,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.05, log10(rms[RhoU])=-3.71, dCL=2.48e-03, dCD=1.22e-04, cd_drift50=4.34e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.05, log10(rms[RhoU])=-3.71, dCL=2.48e-03, dCD=1.22e-04, cd_drift50=4.34e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7648,
+        "cd_free": 0.00843,
+        "cl_trip": 0.6854,
+        "cd_trip": 0.01482,
+        "cl_blended_80_20": 0.74892,
+        "cd_blended_80_20": 0.009708
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009870209870445793,
+        "cl_oas": 0.7383357318436384,
+        "l_over_d_h1": 12.70090386074697,
+        "alpha_2d_deg": 1.638,
+        "cl_2d_target": 0.7647785217452018,
+        "xfoil_cd_free": 0.00842,
+        "xfoil_cd_tripped": 0.01518,
+        "xfoil_cd_blended": 0.009772000000000001,
+        "re_station": 491641.2718680562
+      },
+      "cl_rel_diff_vs_xfoil": 0.14605199140095076,
+      "cd_rel_diff_vs_xfoil": 0.08356813246806764,
+      "credibility_card": {
+        "design_id": "stageb_tr1_027_2417",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.003 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0026622271644127973,
+        "local_mach": 0.07787246547164267,
+        "min_reynolds": 489051.5812458794,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1323.0863226049114
+    },
+    {
+      "case_index": 21,
+      "case_id": "21_q04_hole_molicel_ban_allied_arm1_fixed_bom_arm1_0328",
+      "scenario_id": "q04_hole_molicel_ban_allied",
+      "arm_id": "arm1_fixed_bom",
+      "design_id": "arm1_0328",
+      "snap_key": "b31e0e87007a591fa3d46fef1c21d1e0a0efbedf",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_MURATA_VTC6",
+        "lift_motor": "MOTOR_LIFT_ALLIED_VERTIQ_8108_G2",
+        "esc": "ESC_ALLIED_CASTLE_EDGE_HV80",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_EPROPELLED_EM3520"
+      },
+      "topology": {
+        "batt_n_series": 11,
+        "batt_n_parallel": 11
+      },
+      "objectives": {
+        "verified_range_km": 131.99782143428524,
+        "domestic_bom_cost_usd": 4683.9,
+        "cold_oei_margin": 0.18720449451676574
+      },
+      "operating_point": {
+        "reynolds": 488736.04668938526,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 4.178,
+        "alpha_cruise_deg": 3.7102027967917577,
+        "cl_cruise": 0.7030471092667363,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9627577728580499,
+        "first_layer_dy": 2.2871063671247757e-05,
+        "progression_normal": 1.0775161095561288,
+        "estimated_yplus": 0.49999994382609103
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.592187492,
+        "final_log10_rms_rhou": -3.792150813,
+        "cl_final": 0.7183840252,
+        "cd_final": 0.009174310765,
+        "cl_delta_window": 0.00016925810000001373,
+        "cd_delta_window": 8.608921600000013e-05,
+        "mean_yplus": 0.28668596317561773,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.59, log10(rms[RhoU])=-3.79, dCL=1.69e-04, dCD=8.61e-05, cd_drift50=2.43e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.59, log10(rms[RhoU])=-3.79, dCL=1.69e-04, dCD=8.61e-05, cd_drift50=2.43e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7319,
+        "cd_free": 0.01052,
+        "cl_trip": 0.7352,
+        "cd_trip": 0.01341,
+        "cl_blended_80_20": 0.7325600000000001,
+        "cd_blended_80_20": 0.011098
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.010946194427349674,
+        "cl_oas": 0.7030471092667363,
+        "l_over_d_h1": 11.894359475565437,
+        "alpha_2d_deg": 4.178,
+        "cl_2d_target": 0.7319099142563228,
+        "xfoil_cd_free": 0.01051,
+        "xfoil_cd_tripped": 0.01338,
+        "xfoil_cd_blended": 0.011084,
+        "re_station": 489951.75852790277
+      },
+      "cl_rel_diff_vs_xfoil": 0.019351281533253384,
+      "cd_rel_diff_vs_xfoil": 0.17333656830059466,
+      "credibility_card": {
+        "design_id": "arm1_0328",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.005 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.0051631207218539015,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 488736.04668938526,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1114.8992797419196
+    },
+    {
+      "case_index": 22,
+      "case_id": "22_q05_hole_epropelled_ban_arm2_stage_c_only_arm2_c_284",
+      "scenario_id": "q05_hole_epropelled_ban",
+      "arm_id": "arm2_stage_c_only",
+      "design_id": "arm2_c_284",
+      "snap_key": "5f53040d77b1e6eb51e0ff6bd85062534f257106",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_PRC_TMOTOR_MN7005_115KV",
+        "esc": "ESC_ALLIED_APD_120F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_KONTRONIK_PYRO650"
+      },
+      "topology": {
+        "batt_n_series": 12,
+        "batt_n_parallel": 6
+      },
+      "objectives": {
+        "verified_range_km": 222.6952379479526,
+        "domestic_bom_cost_usd": 4379.0,
+        "cold_oei_margin": -0.28200000000000003
+      },
+      "operating_point": {
+        "reynolds": 400824.15040374664,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 2.878,
+        "alpha_cruise_deg": 1.6565240621122408,
+        "cl_cruise": 0.6850747438406715,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9634797961643466,
+        "first_layer_dy": 2.7495108001619987e-05,
+        "progression_normal": 1.076047176195806,
+        "estimated_yplus": 0.49999998961899955
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -7.803665588,
+        "final_log10_rms_rhou": -3.825706166,
+        "cl_final": 0.6691164419,
+        "cd_final": 0.01011349182,
+        "cl_delta_window": 0.00011539780000002775,
+        "cd_delta_window": 7.999968999999885e-05,
+        "mean_yplus": 0.26928239612338634,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-7.80, log10(rms[RhoU])=-3.83, dCL=1.15e-04, dCD=8.00e-05, cd_drift50=2.41e-05"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-7.80, log10(rms[RhoU])=-3.83, dCL=1.15e-04, dCD=8.00e-05, cd_drift50=2.41e-05",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.7328,
+        "cd_free": 0.00863,
+        "cl_trip": 0.6399,
+        "cd_trip": 0.01512,
+        "cl_blended_80_20": 0.71422,
+        "cd_blended_80_20": 0.009928000000000001
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009841267454826172,
+        "cl_oas": 0.6850747438406715,
+        "l_over_d_h1": 13.77021700449705,
+        "alpha_2d_deg": 2.878,
+        "cl_2d_target": 0.7328746481576408,
+        "xfoil_cd_free": 0.00856,
+        "xfoil_cd_tripped": 0.01553,
+        "xfoil_cd_blended": 0.009954000000000001,
+        "re_station": 408945.72378357133
+      },
+      "cl_rel_diff_vs_xfoil": 0.06315079121279157,
+      "cd_rel_diff_vs_xfoil": 0.018683704673650242,
+      "credibility_card": {
+        "design_id": "arm2_c_284",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.010 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.009592329465505216,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 400824.15040374664,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 1039.1467775520869
+    },
+    {
+      "case_index": 23,
+      "case_id": "23_q06_hole_highvolt_esc_and_korean_cells_arm3b_corpus_ret_stageb_tr0_010_9638",
+      "scenario_id": "q06_hole_highvolt_esc_and_korean_cells",
+      "arm_id": "arm3b_corpus_ret",
+      "design_id": "stageb_tr0_010_9638",
+      "snap_key": "ec709e0272fc38ae1d7870a1a48768b7f8d8e536",
+      "selected_skus": {
+        "cell": "CELL_ALLIED_AMPRIUS_SA10",
+        "lift_motor": "MOTOR_LIFT_ALLIED_EPROPELLED_EM5215",
+        "esc": "ESC_ALLIED_APD_80F3X",
+        "cruise_motor": "MOTOR_CRUISE_ALLIED_PLETTENBERG_ADV30"
+      },
+      "topology": {
+        "batt_n_series": 12,
+        "batt_n_parallel": 9
+      },
+      "objectives": {
+        "verified_range_km": 229.60667016545975,
+        "domestic_bom_cost_usd": 6101.0,
+        "cold_oei_margin": 0.1665543124444909
+      },
+      "operating_point": {
+        "reynolds": 488684.65536948526,
+        "mach": 0.07052600646488393,
+        "alpha_deg": 3.501,
+        "alpha_cruise_deg": 5.001342878020221,
+        "cl_cruise": 0.7957919196153618,
+        "temperature_k": 288.15,
+        "turb2lam_visc_ratio": 5.0
+      },
+      "cgrid": {
+        "n_quads": 51852,
+        "min_scaled_jacobian": 0.9627765421925554,
+        "first_layer_dy": 2.287329705574583e-05,
+        "progression_normal": 1.0775153307684213,
+        "estimated_yplus": 0.4999999440935653
+      },
+      "su2_status": "UNRESOLVED_NUMERICAL",
+      "phase_used": "phase1_plus_phase2_mg0",
+      "su2_report": {
+        "gate_tier": "UNRESOLVED_NUMERICAL",
+        "passed": false,
+        "final_log10_rms_rho": -6.852648605,
+        "final_log10_rms_rhou": -3.338351204,
+        "cl_final": 0.7848221557,
+        "cd_final": 0.009893546165,
+        "cl_delta_window": 9.23068999999499e-05,
+        "cd_delta_window": 2.4505872999999734e-05,
+        "mean_yplus": 0.29213807399456315,
+        "iterations_completed": 2500,
+        "reason": "Failed dual low-Re gate: log10(rms[Rho])=-6.85, log10(rms[RhoU])=-3.34, dCL=9.23e-05, dCD=2.45e-05, cd_drift50=2.85e-06"
+      },
+      "su2_error": "Failed dual low-Re gate: log10(rms[Rho])=-6.85, log10(rms[RhoU])=-3.34, dCL=9.23e-05, dCD=2.45e-05, cd_drift50=2.85e-06",
+      "xfoil_crosscheck": {
+        "free_status": "RESOLVED_PASS",
+        "trip_status": "RESOLVED_PASS",
+        "cl_free": 0.8312,
+        "cd_free": 0.00806,
+        "cl_trip": 0.7834,
+        "cd_trip": 0.01444,
+        "cl_blended_80_20": 0.8216400000000001,
+        "cd_blended_80_20": 0.009336
+      },
+      "h1_xfoil_gl8_summary": {
+        "cd_wing_prof_h1": 0.009373855034577296,
+        "cl_oas": 0.7957919196153618,
+        "l_over_d_h1": 11.777126447512689,
+        "alpha_2d_deg": 3.501,
+        "cl_2d_target": 0.831159705671942,
+        "xfoil_cd_free": 0.00806,
+        "xfoil_cd_tripped": 0.01469,
+        "xfoil_cd_blended": 0.009386,
+        "re_station": 489851.0828161749
+      },
+      "cl_rel_diff_vs_xfoil": 0.04481018974246643,
+      "cd_rel_diff_vs_xfoil": 0.059720026242502014,
+      "credibility_card": {
+        "design_id": "stageb_tr0_010_9638",
+        "disclaimer": "NASA-STD-7009B (March 5, 2024) & NASA-HDBK-7009B (Feb 3, 2026) aligned project self-assessment ONLY. Does NOT constitute NASA certification, FAA airworthiness approval, or a one-shot physical build guarantee.",
+        "placard_level": "RED",
+        "flags": [
+          "RED (INCONCLUSIVE): >= 1 oracle returned UNRESOLVED_NUMERICAL",
+          "AMBER (EXTRAPOLATION): K_max_tilde=0.010 < 0.25 archive support threshold",
+          "MANDATORY_SCOPE_LIMIT: Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification."
+        ],
+        "k_max_tilde": 0.009600331338839757,
+        "local_mach": 0.07052600646488393,
+        "min_reynolds": 488684.65536948526,
+        "mandatory_scope_limit": "Unmodeled 3D unsteady rotor-wake impingement, transition flight dynamics, composite ply delamination, EMI/wiring interference, and physical flight-test airworthiness certification.",
+        "coverage_ledger": {
+          "verified_tiers_executed": [
+            "L",
+            "H1",
+            "H2"
+          ],
+          "open_virtual_test_gaps": [
+            "Tier H3a: 3D unsteady rotor-on-wing wake impingement & aeroacoustics (OpenVSP/VSPAERO + PSU-WOPWOP)",
+            "Tier H3b: 3D composite shell, joint/pin bearing, thermo-elastic & modal FEA (CalculiX 2.24)",
+            "Tier H3c: Closed-loop 6-DoF SITL virtual flight test with sensor/wind/fault injection (JSBSim + PX4/ArduPilot)"
+          ],
+          "mandatory_physical_gates_remaining": [
+            "Composite manufacturing defects (resin voids, bond-line strength, layup mass variance coupons)",
+            "Mechanical joint wear/backlash and cyclic structural fatigue rigs",
+            "High-current EMI/RF avionics interference and battery pack thermal-runaway propagation testing",
+            "Ground vibration testing (GVT) and propeller/motor harmonic balancing",
+            "Full-scale acoustic ground reflections and unconventional rotor bench validation"
+          ]
+        }
+      },
+      "wall_s": 985.4014356689295
+    }
+  ]
+}

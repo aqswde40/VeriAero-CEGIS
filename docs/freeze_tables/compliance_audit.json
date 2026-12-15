@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at_utc": "2026-12-15T05:57:43.627267+00:00",
+  "repo_name": "VeriAero-CEGIS",
+  "rubric_total_points": 100,
+  "technical_freeze_passed": true,
+  "technical_freeze_checks": {
+    "required_artifacts_present": {
+      "passed": true,
+      "details": "All 5 required freeze JSON artifacts present and valid.",
+      "missing": [],
+      "invalid": [],
+      "present": [
+        "cegis_retrain",
+        "confirmatory_ablation",
+        "confirmatory_stats",
+        "p_ops_100",
+        "su2_finalist_audit"
+      ]
+    },
+    "host_provenance_valid": {
+      "passed": true,
+      "details": "All 5 artifacts carry C2-WSL2 HostProvenance with clean committed git_commit.",
+      "observed": {
+        "cegis_retrain": {
+          "host_id": "C2-WSL2",
+          "git_commit": "1cfe8d1"
+        },
+        "confirmatory_ablation": {
+          "host_id": "C2-WSL2",
+          "git_commit": "e757c78"
+        },
+        "p_ops_100": {
+          "host_id": "C2-WSL2",
+          "git_commit": "e757c78"
+        },
+        "confirmatory_stats": {
+          "host_id": "C2-WSL2",
+          "git_commit": "e757c78"
+        },
+        "su2_finalist_audit": {
+          "host_id": "C2-WSL2",
+          "git_commit": "e757c78"
+        }
+      },
+      "errors": []
+    },
+    "tristate_budget_accounting": {
+      "passed": true,
+      "details": "Tri-state BudgetLedger accounting verified across n=12 ablation, n=100 P_ops, and 24-36 SU2 runs.",
+      "errors": []
+    },
+    "credibility_cards_intact": {
+      "passed": true,
+      "details": "Verified 24 CredibilityEvidenceCard placards with disclaimer & scope limits intact.",
+      "n_cards": 24,
+      "errors": []
+    },
+    "quarantine_ast_firewall": {
+      "passed": true,
+      "details": "AST firewall clean: zero eval_quarantine imports in src/ and zero physics/solver imports in stage_c/stage_b/baselines.",
+      "violations": []
+    },
+    "ai_disclosure_log_integrity": {
+      "passed": true,
+      "details": "7-column schema valid across 16 row(s) (7 pending student review via NO_STUDENT_RESPONSE_YET).",
+      "n_rows": 16,
+      "pending_student_rows": 7,
+      "errors": []
+    },
+    "pii_and_secrets_scan": {
+      "passed": true,
+      "details": "Scanned 90 file(s) in reporting/outputs/freeze_tables/app.py: zero secrets or PII leaked.",
+      "scanned_files": 90,
+      "findings": []
+    }
+  },
+  "post_freeze_pending": [
+    "Complete 7 pending row(s) in docs/ai_disclosure_log.csv via `python scripts/log_ai_disclosure.py verify` and pass `status --strict`.",
+    "Build and browser-verify Streamlit NDAA Swap Cockpit (`app.py`).",
+    "Compile 10-page Trailblazer PDF (1 Title Page + <= 10 body pages, >= 12-pt font, <= 30 MB) covering all 9 required sections.",
+    "Record and verify <= 4:00 (target 3:50) public no-password demonstration video (tested in incognito).",
+    "Complete ORISE team registration (by Dec 18, 5:00 p.m. ET) and upload signed Youth/Adult Consent forms before Dec 23, 5:00 p.m. ET."
+  ],
+  "summary": {
+    "checks_passed": 7,
+    "checks_total": 7,
+    "pending_student_disclosure_rows": 7
+  }
+}

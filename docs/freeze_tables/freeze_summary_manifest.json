@@ -1,0 +1,253 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-15T05:57:37.896767+00:00",
+  "inputs": {
+    "cegis": {
+      "path": "data/stage_b/cegis_retrain_metrics.json",
+      "sha256": "c46e5088f6aa01655340d2301c8e2442da9a3e57528bc6809841e1526a78d5a0",
+      "host_id": "C2-WSL2",
+      "git_commit": "1cfe8d1",
+      "captured_at_utc": "2026-12-14T21:31:19.698070+00:00"
+    },
+    "ablation": {
+      "path": "eval_quarantine/results/confirmatory_5arm_n12.json",
+      "sha256": "302dce065ac60068177af50125a92086740cddea1939be4252185e5b0ded9b6f",
+      "host_id": "C2-WSL2",
+      "git_commit": "e757c78",
+      "captured_at_utc": "2026-12-15T00:24:12.569608+00:00"
+    },
+    "pops": {
+      "path": "eval_quarantine/results/p_ops_100.json",
+      "sha256": "98593dc1a8b26a2437f95a8d221fb5bfe4ffc998451538c5c3508d48c1c9cde0",
+      "host_id": "C2-WSL2",
+      "git_commit": "e757c78",
+      "captured_at_utc": "2026-12-15T01:14:42.866044+00:00"
+    },
+    "stats": {
+      "path": "eval_quarantine/results/confirmatory_stats.json",
+      "sha256": "5a2912c5ae09905f2a29f955e1a1bdb715ab72f9c14010aa88dd2919a4eb3d53",
+      "host_id": "C2-WSL2",
+      "git_commit": "e757c78",
+      "captured_at_utc": "2026-12-15T02:09:05.573114+00:00"
+    },
+    "su2": {
+      "path": "eval_quarantine/results/su2_finalist_audit.json",
+      "sha256": "7b8757a4d5063ddc74ffb6ec82fd664623f8164e34db2ea664c6628390780487",
+      "host_id": "C2-WSL2",
+      "git_commit": "e757c78",
+      "captured_at_utc": "2026-12-15T02:09:14.649114+00:00"
+    }
+  },
+  "outputs": {
+    "md": "docs/freeze_tables/freeze_summary_tables.md",
+    "tex": "docs/freeze_tables/freeze_summary_tables.tex"
+  },
+  "headline_kpis": {
+    "n_ablation_scenarios": 12,
+    "ablation_by_arm": {
+      "arm1_fixed_bom": {
+        "n_scenarios": 12,
+        "hv_mean": 13476.854662538755,
+        "hv_std": 7485.6336192034,
+        "hv_median": 10318.511681868407,
+        "hv_iqr": 6911.627756841775,
+        "feas_mean": 23.666666666666668,
+        "feas_total": 284,
+        "boms_mean": 1.0,
+        "best_range_mean": 129.46997905582438,
+        "wall_mean_s": 127.45656696131725,
+        "h1_total_calls": 1200,
+        "h1_resolved_pass": 284,
+        "h1_resolved_violation": 762,
+        "h1_unresolved_numerical": 154,
+        "unresolved_rate_pct": 12.833333333333334,
+        "l_total_calls": 5772
+      },
+      "arm2_stage_c_only": {
+        "n_scenarios": 12,
+        "hv_mean": 21201.145774138153,
+        "hv_std": 12017.040044797655,
+        "hv_median": 20925.98577246745,
+        "hv_iqr": 11373.690514702914,
+        "feas_mean": 69.58333333333333,
+        "feas_total": 835,
+        "boms_mean": 56.75,
+        "best_range_mean": 169.1297706021314,
+        "wall_mean_s": 154.50387700491896,
+        "h1_total_calls": 1200,
+        "h1_resolved_pass": 835,
+        "h1_resolved_violation": 164,
+        "h1_unresolved_numerical": 201,
+        "unresolved_rate_pct": 16.75,
+        "l_total_calls": 3600
+      },
+      "arm3a_cold_turbo": {
+        "n_scenarios": 12,
+        "hv_mean": 42682.61738434065,
+        "hv_std": 28409.199927043945,
+        "hv_median": 34768.39460656319,
+        "hv_iqr": 13136.169095965437,
+        "feas_mean": 64.16666666666667,
+        "feas_total": 770,
+        "boms_mean": 57.166666666666664,
+        "best_range_mean": 216.33786392162435,
+        "wall_mean_s": 232.7005559396639,
+        "h1_total_calls": 1200,
+        "h1_resolved_pass": 770,
+        "h1_resolved_violation": 285,
+        "h1_unresolved_numerical": 145,
+        "unresolved_rate_pct": 12.083333333333334,
+        "l_total_calls": 48768
+      },
+      "arm3b_corpus_ret": {
+        "n_scenarios": 12,
+        "hv_mean": 44741.10713322015,
+        "hv_std": 26340.31192269211,
+        "hv_median": 40172.746027212655,
+        "hv_iqr": 14920.507325619405,
+        "feas_mean": 78.75,
+        "feas_total": 945,
+        "boms_mean": 67.91666666666667,
+        "best_range_mean": 205.12519806220868,
+        "wall_mean_s": 257.1626222973379,
+        "h1_total_calls": 1200,
+        "h1_resolved_pass": 945,
+        "h1_resolved_violation": 102,
+        "h1_unresolved_numerical": 153,
+        "unresolved_rate_pct": 12.75,
+        "l_total_calls": 49152
+      },
+      "arm4_veriaero": {
+        "n_scenarios": 12,
+        "hv_mean": 48111.82804311945,
+        "hv_std": 26461.247698167237,
+        "hv_median": 43251.85980739365,
+        "hv_iqr": 14210.814662332603,
+        "feas_mean": 82.25,
+        "feas_total": 987,
+        "boms_mean": 71.33333333333333,
+        "best_range_mean": 213.2074583639319,
+        "wall_mean_s": 247.86935142667303,
+        "h1_total_calls": 1200,
+        "h1_resolved_pass": 987,
+        "h1_resolved_violation": 79,
+        "h1_unresolved_numerical": 134,
+        "unresolved_rate_pct": 11.166666666666666,
+        "l_total_calls": 50208
+      }
+    },
+    "p_ops_summary_by_arm": {
+      "arm1_fixed_bom": {
+        "p_ops_tier_l": 0.97,
+        "p_ops_tier_l_ci95": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "p_ops_tier_h1": 0.97,
+        "p_ops_tier_h1_ci95": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "mean_zero_shot_tier_l_rate": 0.08497512437810945,
+        "mean_compat_ok_rate": 0.5395522388059701,
+        "h1_total_calls": 300,
+        "h1_resolved_pass": 251,
+        "h1_resolved_violation": 15,
+        "h1_unresolved_numerical": 34,
+        "median_wall_ms": 6743.859370064456
+      },
+      "arm2_stage_c_only": {
+        "p_ops_tier_l": 0.98,
+        "p_ops_tier_l_ci95": [
+          0.929988209271456,
+          0.9944980324498376
+        ],
+        "p_ops_tier_h1": 0.97,
+        "p_ops_tier_h1_ci95": [
+          0.9154806357094724,
+          0.9897454759759611
+        ],
+        "mean_zero_shot_tier_l_rate": 0.7288000000000001,
+        "mean_compat_ok_rate": 0.9419999999999998,
+        "h1_total_calls": 300,
+        "h1_resolved_pass": 246,
+        "h1_resolved_violation": 8,
+        "h1_unresolved_numerical": 46,
+        "median_wall_ms": 6459.509954031091
+      },
+      "arm3b_corpus_ret": {
+        "p_ops_tier_l": 1.0,
+        "p_ops_tier_l_ci95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "p_ops_tier_h1": 1.0,
+        "p_ops_tier_h1_ci95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "mean_zero_shot_tier_l_rate": 0.7876000000000001,
+        "mean_compat_ok_rate": 1.0,
+        "h1_total_calls": 300,
+        "h1_resolved_pass": 252,
+        "h1_resolved_violation": 7,
+        "h1_unresolved_numerical": 41,
+        "median_wall_ms": 5795.562561484985
+      },
+      "arm4_veriaero": {
+        "p_ops_tier_l": 1.0,
+        "p_ops_tier_l_ci95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "p_ops_tier_h1": 1.0,
+        "p_ops_tier_h1_ci95": [
+          0.9630065017930143,
+          1.0
+        ],
+        "mean_zero_shot_tier_l_rate": 0.7221999999999998,
+        "mean_compat_ok_rate": 0.9434,
+        "h1_total_calls": 300,
+        "h1_resolved_pass": 256,
+        "h1_resolved_violation": 1,
+        "h1_unresolved_numerical": 43,
+        "median_wall_ms": 6722.79420052655
+      }
+    },
+    "su2_audit": {
+      "n_runs": 24,
+      "resolved_pass": 1,
+      "resolved_violation": 0,
+      "unresolved_numerical": 23,
+      "strict_pass": 0,
+      "lsb_damped_pass": 1,
+      "placard_counts": {
+        "GREEN": 0,
+        "AMBER": 1,
+        "RED": 23
+      }
+    },
+    "cegis_dev_regimes": {
+      "dev_nominal_full": {
+        "pre_pass_rate": 0.86,
+        "post_pass_rate": 0.88
+      },
+      "dev_ndaa_allied": {
+        "pre_pass_rate": 0.92,
+        "post_pass_rate": 0.84
+      },
+      "dev_interior_hole": {
+        "pre_pass_rate": 0.86,
+        "post_pass_rate": 0.9
+      },
+      "dev_arctic_coldsoak_10c": {
+        "pre_pass_rate": 0.1,
+        "post_pass_rate": 0.38
+      },
+      "dev_hot_high_gust": {
+        "pre_pass_rate": 0.68,
+        "post_pass_rate": 0.88
+      }
+    }
+  }
+}

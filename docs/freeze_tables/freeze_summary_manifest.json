@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at_utc": "2026-12-15T05:57:37.896767+00:00",
+  "generated_at_utc": "2026-12-15T06:06:52.907086+00:00",
   "inputs": {
     "cegis": {
       "path": "data/stage_b/cegis_retrain_metrics.json",

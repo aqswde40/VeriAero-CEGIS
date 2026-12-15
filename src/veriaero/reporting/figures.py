@@ -140,16 +140,16 @@ def _render_fig1_cegis(
     rounds = cegis_data.get("rounds") or []
 
     with _rc_context():
-        fig = plt.figure(figsize=(12.2, 5.8))
-        gs = gridspec.GridSpec(1, 2, width_ratios=[1.45, 1.0], wspace=0.28, bottom=0.17, top=0.84, left=0.07, right=0.98)
+        fig = plt.figure(figsize=(12.8, 6.0))
+        gs = gridspec.GridSpec(1, 2, width_ratios=[1.55, 1.0], wspace=0.25, bottom=0.16, top=0.84, left=0.065, right=0.975)
         ax1 = fig.add_subplot(gs[0, 0])
         ax2 = fig.add_subplot(gs[0, 1])
 
         # Panel A: Dev-OOD Pass Rate Lift
         if regimes:
-            x = np.arange(len(regimes), dtype=float)
+            x = np.arange(len(regimes), dtype=float) * 1.15
             has_r1 = bool(r1_reg)
-            w = 0.25 if has_r1 else 0.34
+            w = 0.30 if has_r1 else 0.38
             pre_vals = [100.0 * float((pre_reg.get(r) or {}).get("tier_l_pass_rate", 0.0)) for r in regimes]
             post_vals = [100.0 * float((post_reg.get(r) or {}).get("tier_l_pass_rate", 0.0)) for r in regimes]
 
@@ -168,11 +168,11 @@ def _render_fig1_cegis(
                 for bar, val in zip(bars, vals):
                     ax1.text(
                         bar.get_x() + bar.get_width() / 2.0,
-                        val + 1.5,
+                        val + 1.6,
                         f"{val:.0f}%",
                         ha="center",
                         va="bottom",
-                        fontsize=10.0,
+                        fontsize=9.6,
                         color=INK_DARK,
                     )
 
@@ -180,25 +180,25 @@ def _render_fig1_cegis(
             for i, r in enumerate(regimes):
                 if "arctic" in r.lower():
                     lift = post_vals[i] - pre_vals[i]
-                    top_y = max(pre_vals[i], post_vals[i]) + 9.0
+                    top_y = max(pre_vals[i], post_vals[i]) + 11.0
                     ax1.annotate(
                         f"{lift:+.0f} pp lift",
-                        xy=(x[i] + (w if has_r1 else w / 2), post_vals[i] + 5.0),
-                        xytext=(x[i], min(top_y + 3.0, 108.0)),
+                        xy=(x[i] + (w if has_r1 else w / 2), post_vals[i] + 5.5),
+                        xytext=(x[i], min(top_y + 4.0, 92.0)),
                         ha="center",
                         fontsize=10.0,
                         fontweight="bold",
                         color=OI_BLUE,
                         bbox=dict(boxstyle="round,pad=0.25", fc="#EFF6FF", ec=OI_BLUE, lw=1.0),
                     )
-                    ax1.hlines(25.0, x[i] - 0.42, x[i] + 0.42, colors=OI_VERMILION, linestyles="--", linewidth=1.3, label="Arctic 25% gate", zorder=4)
+                    ax1.hlines(25.0, x[i] - 0.48, x[i] + 0.48, colors=OI_VERMILION, linestyles="--", linewidth=1.4, label="Arctic 25% gate", zorder=4)
 
             ax1.set_xticks(x)
             ax1.set_xticklabels([_short_regime_label(r) for r in regimes])
-        ax1.set_ylim(0, 115)
+        ax1.set_ylim(0, 128)
         ax1.set_ylabel("Zero-Shot Tier-L Pass Rate (%)")
         ax1.set_title("A. Dev-OOD Zero-Shot Feasibility (Pre vs Post CEGIS)")
-        ax1.legend(loc="upper right", frameon=True, framealpha=0.92, ncol=2)
+        ax1.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=2, fontsize=9.8)
         _style_ax(ax1, "y")
 
         # Panel B: Loss Convergence (epoch curves if present, else round summary)
@@ -225,10 +225,13 @@ def _render_fig1_cegis(
                     if 1 <= be <= len(vl):
                         ax2.scatter([be + offset], [vl[be - 1]], color=col, edgecolor=INK_DARK, s=70, zorder=5)
                 offset += max(len(vl), len(tr))
+            y_lo, y_hi = ax2.get_ylim()
+            span = max(y_hi - y_lo, 1e-4)
+            ax2.set_ylim(y_lo - 0.04 * span, y_hi + 0.36 * span)
             ax2.set_xlabel("Cumulative Fine-Tune Epoch")
             ax2.set_ylabel("CFM MSE Loss")
             ax2.set_title("B. CEGIS Replay Fine-Tune Loss")
-            ax2.legend(loc="upper right", frameon=True, ncol=2)
+            ax2.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=2, fontsize=9.8)
             _style_ax(ax2, "y")
         else:
             r_labels = [f"Round {rnd.get('round_idx', i + 1)}" for i, rnd in enumerate(rounds)] or ["Round 1"]
@@ -401,17 +404,20 @@ def _render_fig2_ablation(
         ax_status.bar(bx, unres_tot, bottom=bottom2, width=0.58, color=OI_VERMILION, edgecolor=INK_DARK, linewidth=0.6, label="UNRESOLVED_NUMERICAL", zorder=3)
         for i in range(len(arms)):
             ax_status.text(bx[i], pass_tot[i] / 2.0, str(pass_tot[i]), ha="center", va="center", fontsize=10.0, fontweight="bold", color="white" if pass_tot[i] > 60 else INK_DARK)
+        max_tot_calls = max([p + v + u for p, v, u in zip(pass_tot, viol_tot, unres_tot)] or [100])
+        ax_status.set_ylim(0, max_tot_calls * 1.40)
         ax_status.set_xticks(bx)
         ax_status.set_xticklabels([arm_display_name(a, short=True) for a in arms])
         ax_status.set_ylabel("Tier-H1 Calls")
         ax_status.set_title("B. Tri-State BudgetLedger Accounting")
-        ax_status.legend(loc="upper right", frameon=True, ncol=1, fontsize=10.0)
+        ax_status.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=2, fontsize=9.8)
         _style_ax(ax_status, "y")
 
         # Panel C: Per-Family Mean Hypervolume
         families = list(dict.fromkeys(str((scenarios_meta.get(sid) or {}).get("family", "unknown")) for sid in scenario_ids))
         fx = np.arange(len(families), dtype=float)
         bw = 0.80 / max(len(arms), 1)
+        max_fam_hv = 0.0
         for j, arm in enumerate(arms):
             fam_means = []
             for fam in families:
@@ -422,13 +428,16 @@ def _render_fig2_ablation(
                     and arm in (results.get(sid) or {})
                 ]
                 fam_means.append(float(np.mean(f_vals)) if f_vals else 0.0)
+            if fam_means:
+                max_fam_hv = max(max_fam_hv, max(fam_means))
             offset = (j - (len(arms) - 1) / 2.0) * bw
             ax_fam.bar(fx + offset, fam_means, width=bw, color=ARM_COLORS.get(arm, OI_PURPLE), edgecolor=INK_DARK, linewidth=0.5, label=arm_display_name(arm, short=True), zorder=3)
+        ax_fam.set_ylim(0, max(max_fam_hv, 1.0) * 1.38)
         ax_fam.set_xticks(fx)
         ax_fam.set_xticklabels([family_display_name(f) for f in families])
         ax_fam.set_ylabel("Mean HV (x1,000)")
         ax_fam.set_title("C. Mean Hypervolume by Shock Family")
-        ax_fam.legend(loc="upper right", frameon=True, ncol=3, fontsize=10.0)
+        ax_fam.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=3, fontsize=9.8)
         _style_ax(ax_fam, "y")
 
         fig.suptitle("Held-Out Confirmatory 5-Arm Ablation (n = 12 Quarantined Scenarios)", fontsize=13.5, fontweight="bold", color=INK_DARK)
@@ -493,10 +502,10 @@ def _render_fig3_pops(
 
         ax1.set_xticks(x)
         ax1.set_xticklabels([arm_display_name(a, short=True) for a in arms])
-        ax1.set_ylim(0, 114)
+        ax1.set_ylim(0, 128)
         ax1.set_ylabel("Operational Feasibility P_ops (%)")
         ax1.set_title(f"A. Overall P_ops (n={n_scen}) with 95% Wilson CIs")
-        ax1.legend(loc="upper left", frameon=True)
+        ax1.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=2, fontsize=9.8)
         _style_ax(ax1, "y")
 
         # Panel B: Per-family Tier-H1 P_ops (grouped bars or heatmap)
@@ -509,10 +518,10 @@ def _render_fig3_pops(
                 ax2.bar(fx + offset, fvals, width=bw, color=ARM_COLORS.get(arm, OI_PURPLE), edgecolor=INK_DARK, linewidth=0.6, label=arm_display_name(arm, short=True), zorder=3)
             ax2.set_xticks(fx)
             ax2.set_xticklabels([family_display_name(f).replace(" ", "\n") for f in families])
-            ax2.set_ylim(0, 114)
+            ax2.set_ylim(0, 124)
             ax2.set_ylabel("Tier-H1 P_ops (%)")
             ax2.set_title("B. Tier-H1 P_ops Breakdown by Shock Family")
-            ax2.legend(loc="upper right", frameon=True, ncol=2)
+            ax2.legend(loc="upper center", frameon=True, framealpha=0.95, ncol=4, fontsize=9.8)
             _style_ax(ax2, "y")
 
         fig.suptitle(f"Operational Feasibility Sweep Across {n_scen} Stratified Supply- & Weather-Shock Scenarios", fontsize=13.5, fontweight="bold", color=INK_DARK)
@@ -530,8 +539,8 @@ def _render_fig4_su2(
     runs = [_extract_su2_aero(r) for r in extract_su2_runs(su2_data)]
 
     with _rc_context():
-        fig = plt.figure(figsize=(13.0, 6.4))
-        gs = gridspec.GridSpec(2, 2, width_ratios=[1.25, 1.0], height_ratios=[1.0, 1.0], wspace=0.28, hspace=0.45, bottom=0.15, top=0.86, left=0.07, right=0.98)
+        fig = plt.figure(figsize=(13.2, 6.4))
+        gs = gridspec.GridSpec(2, 2, width_ratios=[1.25, 1.0], height_ratios=[1.0, 1.0], wspace=0.28, hspace=0.45, bottom=0.15, top=0.86, left=0.07, right=0.96)
         ax_cd = fig.add_subplot(gs[:, 0])
         ax_yp = fig.add_subplot(gs[0, 1])
         ax_cred = fig.add_subplot(gs[1, 1])
@@ -587,7 +596,7 @@ def _render_fig4_su2(
         ax_yp.set_xlabel("Surface Mean y+")
         ax_yp.set_ylabel("Run Count")
         ax_yp.set_title(f"B. Wall y+ & Dual Gate (STRICT={n_strict}, LSB={n_lsb}, UNRES={n_unr})")
-        ax_yp.legend(loc="upper right", frameon=True)
+        ax_yp.legend(loc="upper center", frameon=True, framealpha=0.95)
         _style_ax(ax_yp, "y")
 
         # Panel C: CredibilityEvidenceCard Placards & K_max_tilde
@@ -598,12 +607,12 @@ def _render_fig4_su2(
         for bar, c in zip(bars, counts):
             ax_cred.text(bar.get_x() + bar.get_width() / 2.0, c + 0.4, str(c), ha="center", va="bottom", fontsize=11.0, fontweight="bold", color=INK_DARK)
         k_vals = [float(r["k_max_tilde"]) for r in runs if r["k_max_tilde"] is not None]
-        k_txt = f"Median K_max_tilde = {np.median(k_vals):.3f}" if k_vals else "K_max_tilde N/A"
+        k_txt = f"med K_max_tilde = {np.median(k_vals):.3f}" if k_vals else "K_max_tilde N/A"
         ax_cred.set_xticks(cx)
         ax_cred.set_xticklabels(list(levels))
         ax_cred.set_ylim(0, max(counts + [1]) * 1.28)
         ax_cred.set_ylabel("Finalist Cards")
-        ax_cred.set_title(f"C. NASA-STD-7009B Placards ({k_txt})")
+        ax_cred.set_title(f"C. Credibility Placards ({k_txt})", loc="left")
         _style_ax(ax_cred, "y")
 
         fig.suptitle("Tier-H2 SU2 v8.6.0 RANS Finalist Audit & Credibility Evidence Cards", fontsize=13.5, fontweight="bold", color=INK_DARK)
